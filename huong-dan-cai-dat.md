@@ -1,4 +1,14 @@
-# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.15.1)
+# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.15.2)
+
+## Bản 8.15.2 · Săn yêu không ném đồ
+### Nâng cấp tính năng
+- **Auto Săn Yêu, Dự Kiến Thật không đạt:** ô mới "Dự Kiến Thật không đạt thì": mặc định Dừng chờ bạn (không tự ném đồ bỏ chạy), chọn Bỏ chạy thì như cũ. Chưa kiểm.
+- **Auto Săn Yêu, giữ nguyên liệu:** khi ném gói đồ bỏ chạy, không ném nguyên liệu chế tác (Phù Chỉ, Chu Sa, dược liệu, khoáng…) và món trong Nguyên Liệu Cần Săn (ô "Giữ nguyên liệu", mặc định bật). Chưa kiểm.
+- **Auto Săn Yêu, nhật ký:** dòng Vào trận ghi rõ lựa chọn đã bấm (vd › Lùng con đầu đàn), không còn lặp nhiều lần cho một trận; "đối phương tháo chạy" in màu xanh, tính là thắng. Chưa kiểm.
+
+### Sửa lỗi
+- **Dự Kiến Thật:** trận địch tháo chạy (Tinh Anh hay chạy khi gần chết) nay tính là thắng như luật game mới; trước bị tính không thắng nên báo tỉ lệ thấp oan. Có dòng "trong đó địch tháo chạy X%". Chưa kiểm.
+- **Auto Săn Yêu:** bỏ chạy xong không chọn lại đúng con vừa chạy (trước lặp đi lặp lại, mỗi lần ném một gói đồ). Chưa kiểm.
 
 ## Bản 8.15.1 · Săn đầu đàn
 ### Nâng cấp tính năng

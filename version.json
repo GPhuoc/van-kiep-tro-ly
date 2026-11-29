@@ -1,13 +1,16 @@
 {
-  "version": "8.15.1",
-  "ngay": "28/11/2026",
-  "tep": "ban/8.15.1/main.js",
-  "kich_thuoc": 2212661,
-  "sha256": "ae7544ed78834c1bceeb8fc5ad435ba629ee9b1caffbf3ef559813d25bd7db1b",
+  "version": "8.15.2",
+  "ngay": "29/11/2026",
+  "tep": "ban/8.15.2/main.js",
+  "kich_thuoc": 2217485,
+  "sha256": "331f58aced45b6b6af68eca5766747d8d91b565d53d1ced2724ef35c071d0d78",
   "nang": [
-    "<b>Auto Săn Yêu, đuổi theo:</b> ô mới \"Đuổi theo khi địch bỏ chạy\" (mặc định tắt = buông tha như cũ). Bật thì khi con mồi tháo chạy, Auto chọn Đuổi theo để nhặt đủ chiến lợi phẩm (game mới: đuổi hụt vẫn tính đã hạ). Chưa kiểm."
+    "<b>Auto Săn Yêu, Dự Kiến Thật không đạt:</b> ô mới \"Dự Kiến Thật không đạt thì\": mặc định Dừng chờ bạn (không tự ném đồ bỏ chạy), chọn Bỏ chạy thì như cũ. Chưa kiểm.",
+    "<b>Auto Săn Yêu, giữ nguyên liệu:</b> khi ném gói đồ bỏ chạy, không ném nguyên liệu chế tác (Phù Chỉ, Chu Sa, dược liệu, khoáng…) và món trong Nguyên Liệu Cần Săn (ô \"Giữ nguyên liệu\", mặc định bật). Chưa kiểm.",
+    "<b>Auto Săn Yêu, nhật ký:</b> dòng Vào trận ghi rõ lựa chọn đã bấm (vd › Lùng con đầu đàn), không còn lặp nhiều lần cho một trận; \"đối phương tháo chạy\" in màu xanh, tính là thắng. Chưa kiểm."
   ],
   "sua": [
-    "<b>Auto Săn Yêu, chỉ săn Tinh Anh:</b> bỏ tích Quái Thường, chỉ tích Tinh Anh thì Auto Lùng con đầu đàn (nhận lựa chọn chắc hơn); không có đầu đàn hợp thì chọn Thôi, không còn đi săn con thường rồi bỏ chạy. Nhật ký Auto có dòng chẩn đoán các lựa chọn. Chưa kiểm."
+    "<b>Dự Kiến Thật:</b> trận địch tháo chạy (Tinh Anh hay chạy khi gần chết) nay tính là thắng như luật game mới; trước bị tính không thắng nên báo tỉ lệ thấp oan. Có dòng \"trong đó địch tháo chạy X%\". Chưa kiểm.",
+    "<b>Auto Săn Yêu:</b> bỏ chạy xong không chọn lại đúng con vừa chạy (trước lặp đi lặp lại, mỗi lần ném một gói đồ). Chưa kiểm."
   ]
 }
