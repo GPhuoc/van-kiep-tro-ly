@@ -1,4 +1,31 @@
-# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.15.2)
+# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.16.0)
+
+## Bản 8.16.0 · Linh căn, ★ món cần, Lộ trình
+### Tính năng mới
+- **Linh Căn & Ngũ Hành (Tra Cứu):** tab mới, thông tin ngắn: vòng tương sinh / tương khắc, hệ biến dị thuộc hệ gốc nào (Băng, Ám thuộc Thủy; Lôi, Phong thuộc Mộc) và đặc trưng có số của game, bảng các phẩm linh căn, linh căn của bạn sinh / khắc hệ nào. Chưa kiểm.
+- **Lịch tông môn (Tàng Kinh Các):** chọn tông, xem còn bao lâu tới kỳ tuyển đồ, đại bỉ, Vạn Tông Đại Hội. Chưa kiểm.
+- **Dấu ★ món đang cần:** món trong Săn Đồ / Lộ trình / Đấu Giá / Món Chủ Đạo có ★ nhỏ ở góc ô ở tiệm, Bảo khố, đấu giá, túi (giữ nguyên màu phẩm), dòng ★ cuối bảng chi tiết và khung rê chuột, ★ trong các bảng của Tool. Chỉ dùng móc hiển thị nên không khóa Tỉ thí. Đã kiểm.
+- **Thư mời hộ pháp (Nhân Mạch):** thẻ người mời, nơi, còn bao lâu, đường đi; nút Nhận lời; thành việc trong Kế Hoạch Đi; Auto ghi log khi có thư mới. Chưa kiểm.
+- **Ngự Linh · Nâng huyết mạch / Tẩy dòng:** mỗi con có điểm nâng, liệu cần (đủ / thiếu), con nên nâng trước, liệu tẩy dòng xấu; nút Nạp liệu / Tẩy qua lệnh game. Chưa kiểm.
+- **Auto · Xử trí kẻ bại:** sau trận thắng tu sĩ chọn Tha / Kết liễu / Dừng hỏi (mặc định Tha); game cảnh báo hậu quả với sư môn thì dừng hỏi. Chưa kiểm.
+
+### Nâng cấp tính năng
+- **Lộ trình:** kết quả hiện dần, giữ qua ẩn / Nạp lại, tự xóa khi sang kiếp mới; nút Áp bộ này vào kinh mạch; chép / dán kết quả; còn bao lâu; kiếm món ở tông nào; Đo kỹ (đánh thử từng món, có Dừng); so tối đa 3 hướng build; giới hạn thời gian; dời món tới chỗ gần nhất khi bộ trước không vừa; báo rõ lọc nào làm không xếp được; đưa món cần kiếm vào Săn Đồ; đọc số cảnh giới từ game. Chưa kiểm.
+- **Nên mua gì? (Tàng Kinh Các):** giữ kết quả qua ẩn / đổi tab / Nạp lại, đo món Lộ trình trước, ô chỉ đo món Lộ trình, nhanh hơn khi kho nhiều món. Chưa kiểm.
+- **Thể Chất · lưới kinh mạch:** vùng tô theo màu phẩm của cảnh giới, huyệt khiếu vàng có quầng, đan điền trắng viền đỏ, chú thích tên phẩm và số ô. Chưa kiểm.
+- **Màu hệ:** Kim bạc trắng, Thổ vàng cát, Băng trắng xanh, Thủy lam đậm, Lôi tím sáng, Ám tím than: dễ phân biệt hơn. Chưa kiểm.
+- **Tìm kiếm:** thanh ◀ 1/N ▶ đi qua từng chỗ khớp trong mục (Enter / F3, Shift để lùi, Esc đóng). Chưa kiểm.
+- **Tổng Quan · Tẩy tủy · Thông mạch:** lượt mở ô chờ, từng bậc đan thông mạch với tới vùng nào, số ô tắc / tổn trong tầm, uống bây giờ được hay phí. Chưa kiểm.
+- **Nhân Mạch:** % nhận lời mời đồng hành, cả ở bảng Hảo hữu nên mời. Chưa kiểm.
+- **Thương Thế / Dự Kiến Thật:** hồi máu trong trận rút ngắn bao nhiêu năm dưỡng thương. Chưa kiểm.
+- **Cảnh báo án treo:** nhắc khi đang có án treo ở sơn môn. Chưa kiểm.
+- **Đột Phá · ải lớn:** ghi chú mỗi ải chỉ rút đạo chướng một lần mỗi kiếp (theo bản game 02/12). Chưa kiểm.
+
+### Sửa lỗi
+- **Lộ trình:** không còn mất nút Lập vĩnh viễn và không còn lập xong mà không hiện kết quả. Chưa kiểm.
+- **Auto Săn Yêu:** không còn đứng sau khi thắng tu sĩ (chưa xử trí kẻ bại); log ghi rõ ai đang truy đuổi khi dừng. Chưa kiểm.
+- **Tra cứu sự kiện:** chỉ bấm đúng ★ mới ghim, không bắt cả hàng. Chưa kiểm.
+- **Bế quan / Đột phá:** bỏ dòng chữ thừa Tool chèn dưới nút. Chưa kiểm.
 
 ## Bản 8.15.2 · Săn yêu không ném đồ
 ### Nâng cấp tính năng

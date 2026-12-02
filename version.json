@@ -1,16 +1,33 @@
 {
-  "version": "8.15.2",
-  "ngay": "29/11/2026",
-  "tep": "ban/8.15.2/main.js",
-  "kich_thuoc": 2217485,
-  "sha256": "331f58aced45b6b6af68eca5766747d8d91b565d53d1ced2724ef35c071d0d78",
+  "version": "8.16.0",
+  "ngay": "02/12/2026",
+  "tep": "ban/8.16.0/main.js",
+  "kich_thuoc": 2296163,
+  "sha256": "cf0dace082b5544165effd2507b05358c0607c1ca9653ba3dd1f1c7a423025eb",
+  "moi": [
+    "<b>Linh Căn & Ngũ Hành (Tra Cứu):</b> tab mới, thông tin ngắn: vòng tương sinh / tương khắc, hệ biến dị thuộc hệ gốc nào (Băng, Ám thuộc Thủy; Lôi, Phong thuộc Mộc) và đặc trưng có số của game, bảng các phẩm linh căn, linh căn của bạn sinh / khắc hệ nào. Chưa kiểm.",
+    "<b>Lịch tông môn (Tàng Kinh Các):</b> chọn tông, xem còn bao lâu tới kỳ tuyển đồ, đại bỉ, Vạn Tông Đại Hội. Chưa kiểm.",
+    "<b>Dấu ★ món đang cần:</b> món trong Săn Đồ / Lộ trình / Đấu Giá / Món Chủ Đạo có ★ nhỏ ở góc ô ở tiệm, Bảo khố, đấu giá, túi (giữ nguyên màu phẩm), dòng ★ cuối bảng chi tiết và khung rê chuột, ★ trong các bảng của Tool. Chỉ dùng móc hiển thị nên không khóa Tỉ thí. Đã kiểm.",
+    "<b>Thư mời hộ pháp (Nhân Mạch):</b> thẻ người mời, nơi, còn bao lâu, đường đi; nút Nhận lời; thành việc trong Kế Hoạch Đi; Auto ghi log khi có thư mới. Chưa kiểm.",
+    "<b>Ngự Linh · Nâng huyết mạch / Tẩy dòng:</b> mỗi con có điểm nâng, liệu cần (đủ / thiếu), con nên nâng trước, liệu tẩy dòng xấu; nút Nạp liệu / Tẩy qua lệnh game. Chưa kiểm.",
+    "<b>Auto · Xử trí kẻ bại:</b> sau trận thắng tu sĩ chọn Tha / Kết liễu / Dừng hỏi (mặc định Tha); game cảnh báo hậu quả với sư môn thì dừng hỏi. Chưa kiểm."
+  ],
   "nang": [
-    "<b>Auto Săn Yêu, Dự Kiến Thật không đạt:</b> ô mới \"Dự Kiến Thật không đạt thì\": mặc định Dừng chờ bạn (không tự ném đồ bỏ chạy), chọn Bỏ chạy thì như cũ. Chưa kiểm.",
-    "<b>Auto Săn Yêu, giữ nguyên liệu:</b> khi ném gói đồ bỏ chạy, không ném nguyên liệu chế tác (Phù Chỉ, Chu Sa, dược liệu, khoáng…) và món trong Nguyên Liệu Cần Săn (ô \"Giữ nguyên liệu\", mặc định bật). Chưa kiểm.",
-    "<b>Auto Săn Yêu, nhật ký:</b> dòng Vào trận ghi rõ lựa chọn đã bấm (vd › Lùng con đầu đàn), không còn lặp nhiều lần cho một trận; \"đối phương tháo chạy\" in màu xanh, tính là thắng. Chưa kiểm."
+    "<b>Lộ trình:</b> kết quả hiện dần, giữ qua ẩn / Nạp lại, tự xóa khi sang kiếp mới; nút Áp bộ này vào kinh mạch; chép / dán kết quả; còn bao lâu; kiếm món ở tông nào; Đo kỹ (đánh thử từng món, có Dừng); so tối đa 3 hướng build; giới hạn thời gian; dời món tới chỗ gần nhất khi bộ trước không vừa; báo rõ lọc nào làm không xếp được; đưa món cần kiếm vào Săn Đồ; đọc số cảnh giới từ game. Chưa kiểm.",
+    "<b>Nên mua gì? (Tàng Kinh Các):</b> giữ kết quả qua ẩn / đổi tab / Nạp lại, đo món Lộ trình trước, ô chỉ đo món Lộ trình, nhanh hơn khi kho nhiều món. Chưa kiểm.",
+    "<b>Thể Chất · lưới kinh mạch:</b> vùng tô theo màu phẩm của cảnh giới, huyệt khiếu vàng có quầng, đan điền trắng viền đỏ, chú thích tên phẩm và số ô. Chưa kiểm.",
+    "<b>Màu hệ:</b> Kim bạc trắng, Thổ vàng cát, Băng trắng xanh, Thủy lam đậm, Lôi tím sáng, Ám tím than: dễ phân biệt hơn. Chưa kiểm.",
+    "<b>Tìm kiếm:</b> thanh ◀ 1/N ▶ đi qua từng chỗ khớp trong mục (Enter / F3, Shift để lùi, Esc đóng). Chưa kiểm.",
+    "<b>Tổng Quan · Tẩy tủy · Thông mạch:</b> lượt mở ô chờ, từng bậc đan thông mạch với tới vùng nào, số ô tắc / tổn trong tầm, uống bây giờ được hay phí. Chưa kiểm.",
+    "<b>Nhân Mạch:</b> % nhận lời mời đồng hành, cả ở bảng Hảo hữu nên mời. Chưa kiểm.",
+    "<b>Thương Thế / Dự Kiến Thật:</b> hồi máu trong trận rút ngắn bao nhiêu năm dưỡng thương. Chưa kiểm.",
+    "<b>Cảnh báo án treo:</b> nhắc khi đang có án treo ở sơn môn. Chưa kiểm.",
+    "<b>Đột Phá · ải lớn:</b> ghi chú mỗi ải chỉ rút đạo chướng một lần mỗi kiếp (theo bản game 02/12). Chưa kiểm."
   ],
   "sua": [
-    "<b>Dự Kiến Thật:</b> trận địch tháo chạy (Tinh Anh hay chạy khi gần chết) nay tính là thắng như luật game mới; trước bị tính không thắng nên báo tỉ lệ thấp oan. Có dòng \"trong đó địch tháo chạy X%\". Chưa kiểm.",
-    "<b>Auto Săn Yêu:</b> bỏ chạy xong không chọn lại đúng con vừa chạy (trước lặp đi lặp lại, mỗi lần ném một gói đồ). Chưa kiểm."
+    "<b>Lộ trình:</b> không còn mất nút Lập vĩnh viễn và không còn lập xong mà không hiện kết quả. Chưa kiểm.",
+    "<b>Auto Săn Yêu:</b> không còn đứng sau khi thắng tu sĩ (chưa xử trí kẻ bại); log ghi rõ ai đang truy đuổi khi dừng. Chưa kiểm.",
+    "<b>Tra cứu sự kiện:</b> chỉ bấm đúng ★ mới ghim, không bắt cả hàng. Chưa kiểm.",
+    "<b>Bế quan / Đột phá:</b> bỏ dòng chữ thừa Tool chèn dưới nút. Chưa kiểm."
   ]
 }
