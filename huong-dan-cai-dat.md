@@ -1,4 +1,17 @@
-# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.17.0)
+# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.17.1)
+
+## Bản 8.17.1 · Chiêu Ngự Linh
+### Tính năng mới
+- **Ngự Linh · Hướng Dẫn:** thẻ Hướng Dẫn Ngự Linh (chọn & nuôi): bảng khắc 9 hệ, ngự lực, huyết mạch, Thôn phệ, tiến hóa, và mục Chiêu (vì sao con này đánh mạnh hơn: hệ số cảnh giới Luyện Khí ×1,1 … Hóa Thần ×2, bậc lĩnh ngộ ×0,85/×1/×1,2, chiêu không hệ đánh theo hệ con, hệ con chỉ quyết định lĩnh ngộ được chiêu nào). Đã kiểm.
+- **Ngự Linh · Của Tôi · Chiêu của con:** mỗi con có bảng chiêu đang có (uy thật trong trận, bậc lĩnh ngộ, hệ thật, phí, hồi, hiệu ứng) và bảng chiêu lĩnh ngộ được ở giai hiện tại (uy ước tính ở con đó, lọc theo dạng), nút Xuất chiêu (CSV). Đã kiểm.
+- **Ngự Linh · Sinh Vật · Danh mục chiêu:** mọi chiêu của sinh vật ngự được, lọc theo dạng / phạm vi / hệ / tên, cột sinh vật mang, Xuất CSV; mỗi sinh vật có dòng Chiêu (dạng · hệ · uy). Đã kiểm.
+
+### Nâng cấp tính năng
+- **Ngự Linh · Của Tôi:** gợi ý từng con: chiêu đánh mạnh vào hệ nào, thiếu chiêu khắc, Thôn phệ còn mấy lượt và pháp khí nuốt được. Đã kiểm.
+- **Ngự Linh · Sinh Vật / Tra cứu Quái Vật:** thêm dòng Ăn đòn / Kháng theo hệ của địch. Đã kiểm.
+
+### Sửa lỗi
+- **Ngự Linh · Hướng Dẫn:** câu huyết mạch ghi rõ mỗi cảnh giới nâng một bậc, tối đa 4. Đã kiểm.
 
 ## Bản 8.17.0 · Ảnh thật, gói hỗ trợ, Hư cảnh
 ### Tính năng mới
