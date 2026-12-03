@@ -1,33 +1,35 @@
 {
-  "version": "8.16.0",
-  "ngay": "02/12/2026",
-  "tep": "ban/8.16.0/main.js",
-  "kich_thuoc": 2296163,
-  "sha256": "cf0dace082b5544165effd2507b05358c0607c1ca9653ba3dd1f1c7a423025eb",
+  "version": "8.17.0",
+  "ngay": "03/12/2026",
+  "tep": "ban/8.17.0/main.js",
+  "kich_thuoc": 2404946,
+  "sha256": "b3b0f1543c9dfa2ba3d4d4b93ac1907d8f5935cb4167887905ce8ce344e32853",
   "moi": [
-    "<b>Linh Căn & Ngũ Hành (Tra Cứu):</b> tab mới, thông tin ngắn: vòng tương sinh / tương khắc, hệ biến dị thuộc hệ gốc nào (Băng, Ám thuộc Thủy; Lôi, Phong thuộc Mộc) và đặc trưng có số của game, bảng các phẩm linh căn, linh căn của bạn sinh / khắc hệ nào. Chưa kiểm.",
-    "<b>Lịch tông môn (Tàng Kinh Các):</b> chọn tông, xem còn bao lâu tới kỳ tuyển đồ, đại bỉ, Vạn Tông Đại Hội. Chưa kiểm.",
-    "<b>Dấu ★ món đang cần:</b> món trong Săn Đồ / Lộ trình / Đấu Giá / Món Chủ Đạo có ★ nhỏ ở góc ô ở tiệm, Bảo khố, đấu giá, túi (giữ nguyên màu phẩm), dòng ★ cuối bảng chi tiết và khung rê chuột, ★ trong các bảng của Tool. Chỉ dùng móc hiển thị nên không khóa Tỉ thí. Đã kiểm.",
-    "<b>Thư mời hộ pháp (Nhân Mạch):</b> thẻ người mời, nơi, còn bao lâu, đường đi; nút Nhận lời; thành việc trong Kế Hoạch Đi; Auto ghi log khi có thư mới. Chưa kiểm.",
-    "<b>Ngự Linh · Nâng huyết mạch / Tẩy dòng:</b> mỗi con có điểm nâng, liệu cần (đủ / thiếu), con nên nâng trước, liệu tẩy dòng xấu; nút Nạp liệu / Tẩy qua lệnh game. Chưa kiểm.",
-    "<b>Auto · Xử trí kẻ bại:</b> sau trận thắng tu sĩ chọn Tha / Kết liễu / Dừng hỏi (mặc định Tha); game cảnh báo hậu quả với sư môn thì dừng hỏi. Chưa kiểm."
+    "<b>Xuất Gói Hỗ Trợ Auto Build:</b> một nút xuất file gồm setting Auto Build, kết quả xếp gần nhất (từng món, vị trí, có trên huyệt), túi đồ, trang bị, bản mệnh, dị hỏa; nhập lại có nút Áp Setting. Đã kiểm.",
+    "<b>Vô Nhai Uyên Hư cảnh:</b> đánh thử thêm 4 / 8 / 16 / 32 tầng sau tầng 32, ghi hệ số khí huyết / pháp lực từng tầng. Đã kiểm.",
+    "<b>Ảnh thật:</b> quái, tu sĩ, linh vật và vật phẩm ở Tra cứu và Ngự Linh dùng ảnh của game (công pháp, đơn phương ghép ảnh như game); ảnh vật có nền theo phẩm. Đã kiểm.",
+    "<b>Gập / mở thẻ:</b> mọi thẻ trong mọi tab gập được, nhớ trạng thái, có nút Gập Hết / Mở Hết. Đã kiểm.",
+    "<b>Ngự Linh Của Tôi:</b> thêm ngự lực từng con, huyết mạch, tính khí, cấp lĩnh ngộ chiêu, đã nuôi theo hệ, tiến hóa (nhánh, tỉ lệ, liệu), dòng đặc tính, thẻ Lò Áp · Luyện. Đã kiểm.",
+    "<b>Tra cứu công thức nghề:</b> đầu 4 tab nghề có ô tra món (nguyên liệu, tỉ lệ 3 mức lửa, chỗ mua phương). Chưa kiểm.",
+    "<b>Sơ đồ ngũ hành:</b> Linh Căn & Ngũ Hành có hình sinh khắc, hệ biến dị, viền linh căn của bạn. Chưa kiểm.",
+    "<b>Báo người thân:</b> báo khi người thân chết / trọng thương, thẻ ở Nhân Mạch, tùy chọn dừng Auto. Chưa kiểm.",
+    "<b>Lệnh tự kiểm:</b> /tu-kiem-den-het cho người phát triển. Đã kiểm."
   ],
   "nang": [
-    "<b>Lộ trình:</b> kết quả hiện dần, giữ qua ẩn / Nạp lại, tự xóa khi sang kiếp mới; nút Áp bộ này vào kinh mạch; chép / dán kết quả; còn bao lâu; kiếm món ở tông nào; Đo kỹ (đánh thử từng món, có Dừng); so tối đa 3 hướng build; giới hạn thời gian; dời món tới chỗ gần nhất khi bộ trước không vừa; báo rõ lọc nào làm không xếp được; đưa món cần kiếm vào Săn Đồ; đọc số cảnh giới từ game. Chưa kiểm.",
-    "<b>Nên mua gì? (Tàng Kinh Các):</b> giữ kết quả qua ẩn / đổi tab / Nạp lại, đo món Lộ trình trước, ô chỉ đo món Lộ trình, nhanh hơn khi kho nhiều món. Chưa kiểm.",
-    "<b>Thể Chất · lưới kinh mạch:</b> vùng tô theo màu phẩm của cảnh giới, huyệt khiếu vàng có quầng, đan điền trắng viền đỏ, chú thích tên phẩm và số ô. Chưa kiểm.",
-    "<b>Màu hệ:</b> Kim bạc trắng, Thổ vàng cát, Băng trắng xanh, Thủy lam đậm, Lôi tím sáng, Ám tím than: dễ phân biệt hơn. Chưa kiểm.",
-    "<b>Tìm kiếm:</b> thanh ◀ 1/N ▶ đi qua từng chỗ khớp trong mục (Enter / F3, Shift để lùi, Esc đóng). Chưa kiểm.",
-    "<b>Tổng Quan · Tẩy tủy · Thông mạch:</b> lượt mở ô chờ, từng bậc đan thông mạch với tới vùng nào, số ô tắc / tổn trong tầm, uống bây giờ được hay phí. Chưa kiểm.",
-    "<b>Nhân Mạch:</b> % nhận lời mời đồng hành, cả ở bảng Hảo hữu nên mời. Chưa kiểm.",
-    "<b>Thương Thế / Dự Kiến Thật:</b> hồi máu trong trận rút ngắn bao nhiêu năm dưỡng thương. Chưa kiểm.",
-    "<b>Cảnh báo án treo:</b> nhắc khi đang có án treo ở sơn môn. Chưa kiểm.",
-    "<b>Đột Phá · ải lớn:</b> ghi chú mỗi ải chỉ rút đạo chướng một lần mỗi kiếp (theo bản game 02/12). Chưa kiểm."
+    "<b>Hình kinh mạch:</b> màu ô theo hệ đúng game (món nhiều hệ tô từng ô), viền sáng theo màu phẩm, Nghịch Thiên cầu vồng, huyệt nổi hơn, danh sách có phẩm tô màu. Đã kiểm.",
+    "<b>Ngự Linh:</b> danh sách dạng lưới / nhãn có ảnh, bấm tên nhảy sang Tra cứu ở cả 5 tab; món chuyên xếp theo phẩm. Đã kiểm.",
+    "<b>Tra cứu Vật Phẩm:</b> thêm nhóm Ngự Linh (trứng, đồ phổ khôi lỗi, liệu nghi thức, thức ăn, phù thu phục…), Trận bàn. Đã kiểm.",
+    "<b>Đột Phá & Thọ:</b> tính theo đúng mã game: phân rã tỉ lệ, hậu quả bại (chết / tẩu hỏa / tụt / hao), số lần thử kỳ vọng, gợi ý tâm ma / độ khó / hộ pháp, món nâng phẩm đạo cơ, thẻ đỉnh nhân giới. Chưa kiểm.",
+    "<b>Lộ trình nghề:</b> điều kiện thi bậc kế, lò đang dùng, đơn phương nên học thêm, vẫn tính món khi nơi này không có lò. Chưa kiểm.",
+    "<b>Tàng Kinh Các:</b> chia nhóm theo cảnh giới, bảo khố chia theo loại; linh điền nhân hệ số năm. Chưa kiểm.",
+    "<b>Soi Sự Kiện:</b> soi bảng việc sư môn khi chưa có sự kiện. Chưa kiểm.",
+    "<b>Cảnh giới sau Hóa Thần:</b> sẵn sàng cho mod thêm cảnh giới (không còn kẹp ở Hóa Thần). Chưa kiểm."
   ],
   "sua": [
-    "<b>Lộ trình:</b> không còn mất nút Lập vĩnh viễn và không còn lập xong mà không hiện kết quả. Chưa kiểm.",
-    "<b>Auto Săn Yêu:</b> không còn đứng sau khi thắng tu sĩ (chưa xử trí kẻ bại); log ghi rõ ai đang truy đuổi khi dừng. Chưa kiểm.",
-    "<b>Tra cứu sự kiện:</b> chỉ bấm đúng ★ mới ghim, không bắt cả hàng. Chưa kiểm.",
-    "<b>Bế quan / Đột phá:</b> bỏ dòng chữ thừa Tool chèn dưới nút. Chưa kiểm."
+    "<b>Ngự Linh Của Tôi:</b> số chỗ ngự linh đại và số lò Áp · Luyện đọc từ game (trước ghi sai 20 chỗ, 2 lò). Đã kiểm.",
+    "<b>Tra cứu Vật Phẩm:</b> mở thẻ không còn ảnh lặp; ô hình cấu trúc bỏ viền phẩm thừa; nhãn thể chất, mức quái, danh phận Nhân Mạch không còn chữ thô. Đã kiểm.",
+    "<b>Thể Chất:</b> lưới huyệt giữ như cũ. Đã kiểm.",
+    "<b>Đột Phá:</b> tỉ lệ cao nhất cho Phàm Nhân, món nâng phẩm và trùng kết khi chưa có đạo cơ. Chưa kiểm.",
+    "<b>Giao diện:</b> sửa kẹt vẽ lại khi bấm tab; kéo cỡ cửa sổ Tool không còn nhảy về 16. Chưa kiểm."
   ]
 }

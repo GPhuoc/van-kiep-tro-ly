@@ -1,4 +1,33 @@
-# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.16.0)
+# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.17.0)
+
+## Bản 8.17.0 · Ảnh thật, gói hỗ trợ, Hư cảnh
+### Tính năng mới
+- **Xuất Gói Hỗ Trợ Auto Build:** một nút xuất file gồm setting Auto Build, kết quả xếp gần nhất (từng món, vị trí, có trên huyệt), túi đồ, trang bị, bản mệnh, dị hỏa; nhập lại có nút Áp Setting. Đã kiểm.
+- **Vô Nhai Uyên Hư cảnh:** đánh thử thêm 4 / 8 / 16 / 32 tầng sau tầng 32, ghi hệ số khí huyết / pháp lực từng tầng. Đã kiểm.
+- **Ảnh thật:** quái, tu sĩ, linh vật và vật phẩm ở Tra cứu và Ngự Linh dùng ảnh của game (công pháp, đơn phương ghép ảnh như game); ảnh vật có nền theo phẩm. Đã kiểm.
+- **Gập / mở thẻ:** mọi thẻ trong mọi tab gập được, nhớ trạng thái, có nút Gập Hết / Mở Hết. Đã kiểm.
+- **Ngự Linh Của Tôi:** thêm ngự lực từng con, huyết mạch, tính khí, cấp lĩnh ngộ chiêu, đã nuôi theo hệ, tiến hóa (nhánh, tỉ lệ, liệu), dòng đặc tính, thẻ Lò Áp · Luyện. Đã kiểm.
+- **Tra cứu công thức nghề:** đầu 4 tab nghề có ô tra món (nguyên liệu, tỉ lệ 3 mức lửa, chỗ mua phương). Chưa kiểm.
+- **Sơ đồ ngũ hành:** Linh Căn & Ngũ Hành có hình sinh khắc, hệ biến dị, viền linh căn của bạn. Chưa kiểm.
+- **Báo người thân:** báo khi người thân chết / trọng thương, thẻ ở Nhân Mạch, tùy chọn dừng Auto. Chưa kiểm.
+- **Lệnh tự kiểm:** /tu-kiem-den-het cho người phát triển. Đã kiểm.
+
+### Nâng cấp tính năng
+- **Hình kinh mạch:** màu ô theo hệ đúng game (món nhiều hệ tô từng ô), viền sáng theo màu phẩm, Nghịch Thiên cầu vồng, huyệt nổi hơn, danh sách có phẩm tô màu. Đã kiểm.
+- **Ngự Linh:** danh sách dạng lưới / nhãn có ảnh, bấm tên nhảy sang Tra cứu ở cả 5 tab; món chuyên xếp theo phẩm. Đã kiểm.
+- **Tra cứu Vật Phẩm:** thêm nhóm Ngự Linh (trứng, đồ phổ khôi lỗi, liệu nghi thức, thức ăn, phù thu phục…), Trận bàn. Đã kiểm.
+- **Đột Phá & Thọ:** tính theo đúng mã game: phân rã tỉ lệ, hậu quả bại (chết / tẩu hỏa / tụt / hao), số lần thử kỳ vọng, gợi ý tâm ma / độ khó / hộ pháp, món nâng phẩm đạo cơ, thẻ đỉnh nhân giới. Chưa kiểm.
+- **Lộ trình nghề:** điều kiện thi bậc kế, lò đang dùng, đơn phương nên học thêm, vẫn tính món khi nơi này không có lò. Chưa kiểm.
+- **Tàng Kinh Các:** chia nhóm theo cảnh giới, bảo khố chia theo loại; linh điền nhân hệ số năm. Chưa kiểm.
+- **Soi Sự Kiện:** soi bảng việc sư môn khi chưa có sự kiện. Chưa kiểm.
+- **Cảnh giới sau Hóa Thần:** sẵn sàng cho mod thêm cảnh giới (không còn kẹp ở Hóa Thần). Chưa kiểm.
+
+### Sửa lỗi
+- **Ngự Linh Của Tôi:** số chỗ ngự linh đại và số lò Áp · Luyện đọc từ game (trước ghi sai 20 chỗ, 2 lò). Đã kiểm.
+- **Tra cứu Vật Phẩm:** mở thẻ không còn ảnh lặp; ô hình cấu trúc bỏ viền phẩm thừa; nhãn thể chất, mức quái, danh phận Nhân Mạch không còn chữ thô. Đã kiểm.
+- **Thể Chất:** lưới huyệt giữ như cũ. Đã kiểm.
+- **Đột Phá:** tỉ lệ cao nhất cho Phàm Nhân, món nâng phẩm và trùng kết khi chưa có đạo cơ. Chưa kiểm.
+- **Giao diện:** sửa kẹt vẽ lại khi bấm tab; kéo cỡ cửa sổ Tool không còn nhảy về 16. Chưa kiểm.
 
 ## Bản 8.16.0 · Linh căn, ★ món cần, Lộ trình
 ### Tính năng mới
