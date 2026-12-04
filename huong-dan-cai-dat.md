@@ -1,4 +1,33 @@
-# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.17.2)
+# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.18.0)
+
+## Bản 8.18.0 · Bí cảnh, bản đồ đại lục, hộp tin, bảo vệ mắt
+### Tính năng mới
+- **Tab Bản Đồ Đại Lục:** vẽ cả đại lục trên ảnh bản đồ của game, lọc nhóm, lớp Độ nguy hiểm vẽ vùng mượt có đường ranh, lớp Dị bảo và Kẻ thù, bấm chấm để Đi Đến / Truyền Tống / Ghim. Đã kiểm.
+- **Tab Bí Cảnh:** chuyến đang đi (còn mấy ngày, cửa ra gần nhất), bí cảnh đang mở trên bản đồ, Triều Khư, cẩm nang 13 bí cảnh lấy chữ từ game; Tổng Quan báo khi sắp hết ngày. Đã kiểm.
+- **Tab Sức Mạnh Từ Đâu:** chỉ số đến từ đâu, hệ số từng món trên kinh mạch, dòng 'Bỏ món này ra thì mất…'. Đã kiểm.
+- **Hộp Tin:** gom các báo ngầm (người thân, boss, cơ duyên, linh điền chín, dị bảo chờ sẵn, bí cảnh, tông môn, Auto dừng) về một chỗ, có Bỏ qua / Hiện lại / Đi Đến. Đã kiểm.
+- **Sao Lưu Kiếp:** cất bản lưu, tải file, khôi phục có xác nhận; kiếp Tuyệt Mệnh bị chặn. Đã kiểm.
+- **Giao Diện & Mắt (Hệ Thống):** chế độ đêm, lọc ánh sáng xanh (tự bật 19h-6h), tự thu nhỏ Tool khi game vào trận / sự kiện / bí cảnh, hỏi trước khi Đi Đến, mức báo nổi. Đã kiểm.
+- **Nút Luyện chế:** ở phương làm được (Luyện Đan, Chế Phù, Luyện Bảo, Trận Pháp, Chế Tạo Gộp), bấm là mở thẳng màn luyện chế của game. Chưa kiểm.
+- **Chế Tạo Gộp:** một ô tìm chung cả 4 nghề theo thành phẩm hoặc nguyên liệu, lọc nghề, xếp theo làm được / phẩm / lãi. Đã kiểm.
+- **Thuật Ngữ & Truyền Thuyết, Tìm Chỗ Linh Khí:** tab tra thuật ngữ của game; thẻ tìm nơi linh khí cao gần đây trong Kế Hoạch Đi. Đã kiểm.
+- **Ẩn mục:** rê chuột vào mục ở cây trái bấm ✕ để ẩn, bật lại ở dòng 'Mục đã ẩn' cuối cây; ẩn được cả thẻ trong tab. Đã kiểm.
+- **Tìm nơi bán:** nút 🔍 ở Tra Cứu Vật Phẩm, Chợ Quanh Đây, Auto Build; Chợ có nút Đi Đến. Đã kiểm.
+
+### Nâng cấp tính năng
+- **Auto Kinh Mạch:** kinh mạch lớn được tính lâu hơn, món chỉ lệch chỗ thì dời thẳng không gỡ ra, kiểm bận trước mỗi lệnh, thẻ xem trước nói rõ khi Auto sẽ không áp và vì sao. Đã kiểm.
+- **Tìm & Săn Đồ:** tìm theo loại / phẩm (gõ 'đan', 'phù'), món hoặc tiệm đang khóa hiện riêng kèm lý do, Xem thêm, chấm màu nguy hiểm cạnh nơi bán. Đã kiểm.
+- **Động Phủ / Dị Bảo / Tông Môn:** động phủ có đường đi, kho, giá nâng, báo luống chín; dị bảo ghi trạng thái từng nơi và có ảnh; thẻ Tông Môn Của Ta (bậc kế, việc giao, tội trạng). Đã kiểm.
+- **Nhân Mạch / Thiên Kiêu Bảng:** có mặt NPC như game; Nhân Mạch ghi NPC đang ở đâu, cách bao xa, mạnh yếu hơn mình, nút Đi Đến, lọc Thân Cận. Đã kiểm.
+- **Ngự Linh:** lời khuyên cả đàn (dồn đồ ăn, thôn phệ, tiến hóa) và cho ăn thử biết mỗi món được bao nhiêu tu vi. Chưa kiểm.
+- **Đạo Chướng:** thẻ nằm ở Đột Phá & Thọ, bảng cách phá đủ 8 chướng, chữ ngộ dễ đọc. Đã kiểm.
+- **Ô Truyền Tống nhanh:** dùng phù truyền tống ngay từ Tool. Đã kiểm.
+
+### Sửa lỗi
+- **Tự kiểm báo 1 chức năng LỖI:** bỏ hàm game đã xóa (fieldGrowthMult), linh điền tính năm chín theo luật mới. Đã kiểm.
+- **Chữ thô:** chip sự kiện bí cảnh (ngày bí cảnh, vào bí cảnh, nước về…) và Sự Kiện Vừa Gặp ([system], ev.…) nay hiện chữ Việt, sắp theo năm, gom theo kiếp. Đã kiểm.
+- **Auto và nút đi lại khi đang trong bí cảnh:** dừng chờ, không ra lệnh sai. Đã kiểm.
+- **Treo trang khi ẩn thẻ, lỗi thẻ lộ trình nghề:** đã sửa. Đã kiểm.
 
 ## Bản 8.17.2 · Số sát thương chiêu đệ
 ### Nâng cấp tính năng
