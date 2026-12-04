@@ -1,4 +1,9 @@
-# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.17.1)
+# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.17.2)
+
+## Bản 8.17.2 · Số sát thương chiêu đệ
+### Nâng cấp tính năng
+- **Ngự Linh · Của Tôi · Chiêu của con:** thêm cột "Game ghi" = đúng số sát thương game hiện trên thẻ chiêu (game đánh thử vào một con cùng loài với chính con đó: nhân sinh khắc theo hệ của loài, uy áp cảnh giới, trừ hộ thể), kèm hệ số hệ; câu giải thích vì sao số này khác uy thật (vd con hệ Phong/Mộc: chiêu Kim hiện ×1,5 dù uy như các chiêu khác). CSV có thêm cột. Đã kiểm.
+- **Ngự Linh · Hướng Dẫn · Chiêu:** thêm dòng giải thích số "sát thương" trên thẻ chiêu của game. Đã kiểm.
 
 ## Bản 8.17.1 · Chiêu Ngự Linh
 ### Tính năng mới

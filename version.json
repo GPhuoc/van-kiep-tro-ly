@@ -1,19 +1,11 @@
 {
-  "version": "8.17.1",
-  "ngay": "03/12/2026",
-  "tep": "ban/8.17.1/main.js",
-  "kich_thuoc": 2437290,
-  "sha256": "e944f3a748cd2df020d7f7bdaf6c6863a25cdfe8151a45b55292796ed10f095d",
-  "moi": [
-    "<b>Ngự Linh · Hướng Dẫn:</b> thẻ Hướng Dẫn Ngự Linh (chọn & nuôi): bảng khắc 9 hệ, ngự lực, huyết mạch, Thôn phệ, tiến hóa, và mục Chiêu (vì sao con này đánh mạnh hơn: hệ số cảnh giới Luyện Khí ×1,1 … Hóa Thần ×2, bậc lĩnh ngộ ×0,85/×1/×1,2, chiêu không hệ đánh theo hệ con, hệ con chỉ quyết định lĩnh ngộ được chiêu nào). Đã kiểm.",
-    "<b>Ngự Linh · Của Tôi · Chiêu của con:</b> mỗi con có bảng chiêu đang có (uy thật trong trận, bậc lĩnh ngộ, hệ thật, phí, hồi, hiệu ứng) và bảng chiêu lĩnh ngộ được ở giai hiện tại (uy ước tính ở con đó, lọc theo dạng), nút Xuất chiêu (CSV). Đã kiểm.",
-    "<b>Ngự Linh · Sinh Vật · Danh mục chiêu:</b> mọi chiêu của sinh vật ngự được, lọc theo dạng / phạm vi / hệ / tên, cột sinh vật mang, Xuất CSV; mỗi sinh vật có dòng Chiêu (dạng · hệ · uy). Đã kiểm."
-  ],
+  "version": "8.17.2",
+  "ngay": "04/12/2026",
+  "tep": "ban/8.17.2/main.js",
+  "kich_thuoc": 2441220,
+  "sha256": "0b78a948cbc74428e3faec0b733afdcb148aae7bbd97b3d86e64ff36ba0208aa",
   "nang": [
-    "<b>Ngự Linh · Của Tôi:</b> gợi ý từng con: chiêu đánh mạnh vào hệ nào, thiếu chiêu khắc, Thôn phệ còn mấy lượt và pháp khí nuốt được. Đã kiểm.",
-    "<b>Ngự Linh · Sinh Vật / Tra cứu Quái Vật:</b> thêm dòng Ăn đòn / Kháng theo hệ của địch. Đã kiểm."
-  ],
-  "sua": [
-    "<b>Ngự Linh · Hướng Dẫn:</b> câu huyết mạch ghi rõ mỗi cảnh giới nâng một bậc, tối đa 4. Đã kiểm."
+    "<b>Ngự Linh · Của Tôi · Chiêu của con:</b> thêm cột \"Game ghi\" = đúng số sát thương game hiện trên thẻ chiêu (game đánh thử vào một con cùng loài với chính con đó: nhân sinh khắc theo hệ của loài, uy áp cảnh giới, trừ hộ thể), kèm hệ số hệ; câu giải thích vì sao số này khác uy thật (vd con hệ Phong/Mộc: chiêu Kim hiện ×1,5 dù uy như các chiêu khác). CSV có thêm cột. Đã kiểm.",
+    "<b>Ngự Linh · Hướng Dẫn · Chiêu:</b> thêm dòng giải thích số \"sát thương\" trên thẻ chiêu của game. Đã kiểm."
   ]
 }

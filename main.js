@@ -1,10 +1,10 @@
-/* Vạn Kiếp Tu Tiên Tool · Trợ Lý · Bản Mod 8.17.1
+/* Vạn Kiếp Tu Tiên Tool · Trợ Lý · Bản Mod 8.17.2
  * Viết bởi Minhndt3 và Shgphuoc cùng Kỹ Sư Claude. Mod cho Vạn Kiếp Tu Tiên (apiVersion 1): cài file .zip ở Cấu hình → Mods.
  * Toàn bộ phép tính gọi lõi game qua window.tuTien.core (tên hàm gốc, không dò regex). */
 (function () { // bọc để Nạp lại nhiều lần không báo khai báo trùng
 /* ── Bộ nạp bản tự cập nhật (8.1.0-thu.3): nếu trình duyệt đang giữ bản main.js mới hơn bản cài (lưu ở localStorage) thì chạy bản đó thay cho bản cài.
  * Lỗi / chạy hỏng 2 lần thì đánh dấu hỏng và quay về bản cài. Khóa: mod:van_kiep_tro_ly:cn_* (xem khối TỰ CẬP NHẬT trong ready). */
-const VKX_BAN_CAI = '8.17.1';
+const VKX_BAN_CAI = '8.17.2';
 function vkxSoBan(a, b) { // so X.Y.Z[-thu.N]: >0 nếu a mới hơn b; bản có đuôi -thu.N nhỏ hơn bản không đuôi cùng số
   const p = (v) => { const m = /^(\d+)\.(\d+)\.(\d+)(?:-thu\.(\d+))?/.exec(String(v || '')); return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1e9 : +m[4]] : [0, 0, 0, 0]; };
   const x = p(a), y = p(b);
@@ -150,7 +150,7 @@ function vkxNapBanMoi(tt, mod, chay) { // true = bộ nạp nhận việc chạy
 (window.tuTienMods ??= []).push({
   id: 'van_kiep_tro_ly',
   name: 'Vạn Kiếp Tu Tiên Tool · Trợ Lý',
-  version: '8.17.1',
+  version: '8.17.2',
   author: 'Minhndt3 · Shgphuoc · Kỹ Sư Claude',
   // Đồng tác giả: Minhndt3 & Shgphuoc (ngang hàng).
   apiVersion: 1,
@@ -165,7 +165,7 @@ function vkxNapBanMoi(tt, mod, chay) { // true = bộ nạp nhận việc chạy
     const vkxMoc = (n) => { try { const ms = Math.round(performance.now() - vkxT0); vkxMocL.push(n + " " + ms); if (n === "xong") console.info("[VKX] khởi động", ms + " ms", "(" + vkxMocL.join(" · ") + ")"); } catch (e) { /* bỏ qua */ } };
     try { (function (TT, MOD) { MOD = vkxGhiDk(MOD); // ghi danh sách đăng ký giao diện vào cn_dk (bộ nạp dùng để đăng ký trước)
   var gWin = window;
-  var TOOL_VER = '8.17.1';
+  var TOOL_VER = '8.17.2';
   if (gWin.__vkxMerged) {
     try { gWin.__vkxMerged.open(); } catch (e) {}
     // 8.7.1-thu.6: nạp lại mod không F5 mà số bản khác: bản cũ vẫn chạy (không tự dọn: nhiều listener), nhắc F5 thay vì lặng lẽ mở bản cũ
@@ -11147,6 +11147,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
         <table class="vk-t" style="margin-top:6px"><tr><th>Cảnh giới con</th><th>Hệ số uy chiêu</th></tr>${hs.join('')}</table>
         <ul class="vpc-ul"><li><b>Hệ chiêu:</b> chiêu không có hệ riêng đánh theo hệ của con; chiêu có hệ giữ hệ riêng. Hệ của con <b>không</b> làm chiêu cùng hệ mạnh hơn; hệ con chỉ quyết định con lĩnh ngộ được chiêu nào (lấy từ sinh vật cùng loài có hệ đó, cảnh giới không cao hơn con, và dòng tiến hóa của con).</li>
         <li><b>Sát thương theo địch:</b> hệ số khắc tính theo từng hệ của mục tiêu: địch hai hệ đều bị khắc thì ×${num(adv, 2)} × ${num(adv, 2)}, rồi kẹp ${num(fmin, 2)}–${num(fmax, 2)}; Lôi đánh Ám thêm ×1,3; trần ${num(hkBal('balance/combat', 'HE_SO_HE_TOI_DA', 1.6), 1)}. Vì vậy cùng một chiêu đánh địch một hệ và địch hai hệ có thể chênh nhau nhiều.</li>
+        <li><b>Số "sát thương" trên thẻ chiêu của game:</b> game đánh thử vào một con cùng loài với chính con đó (cùng hệ của loài), nên chiêu khắc hệ của loài mình hiện số lớn hơn (vd con hệ Phong/Mộc: chiêu Kim ×${num(fmax, 2)}, chiêu Thổ ×${num(fmin, 2)}) dù uy thật như nhau. Xem cột "Game ghi" và "Uy trong trận" ở thẻ từng con (tab Của Tôi).</li>
         <li><b>Dạng chiêu:</b> khống chế uy thấp vì đổi lấy khống chế; hộ thể và hồi phục không gây sát thương nên uy là độ mạnh của lá chắn / lượng hồi.</li></ul>
         ${mb.length ? '<table class="vk-t" style="margin-top:6px"><tr><th>Dạng · phạm vi</th><th>Số chiêu</th><th>Uy gốc trung vị</th><th>Thấp – cao</th></tr>' + mb.map((r) => '<tr><td>' + esc((CL_DANG[r.dg] || tcWord(String(r.dg).replace(/_/g, ' '))) + ' · ' + (CL_SCOPE[r.s] || tcWord(String(r.s).replace(/_/g, ' ')))) + '</td><td>' + r.n + '</td><td>' + num(r.med, 2) + '</td><td>' + num(r.lo, 2) + ' – ' + num(r.hi, 2) + '</td></tr>').join('') + '</table>' : ''}
         <ul class="vpc-ul" style="margin-top:6px"><li><b>Cách lấy chiêu:</b> lĩnh ngộ khi lên cảnh giới (chọn trong danh sách "Lĩnh ngộ được" ở thẻ từng con, tab Của Tôi), Thôn phệ con khác hoặc pháp khí. Mỗi con có số ô chiêu giới hạn.</li></ul>`;
@@ -11587,6 +11588,31 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
         let u = null; try { const b = fmod('buildFamiliarUnit') || (TT.core.index || {}).buildFamiliarUnit; if (typeof b === 'function') u = b(Cc, nv, f); } catch (e) { u = null; }
         const uc = new Map(); try { if (u && Array.isArray(u.chieu)) u.chieu.forEach((c) => { if (c && c.id != null) uc.set(c.id, c); }); } catch (e) { /* bỏ qua */ }
         const sup = clTierUy(), pf = clPieceF(f.realm || 0);
+        // 8.17.2-thu.1: dựng trận thử y như thẻ chiêu của game (đánh thử vào một con cùng loài) để hiện số "Game ghi". Chỉ đọc.
+        let thu = null; const I = TT.core.index || {};
+        try {
+          const fd = I.familiarDef, tb = I.taoBenDich, tt = I.taoBenTa, tr = I.taoTran;
+          const a = fd && fd(Cc, f);
+          if (a && tb && tt && tr && u && I.satThuong) {
+            const cao = (nv.canhGioi || 0) > (f.realm || 0) || ((nv.canhGioi || 0) === (f.realm || 0) && (nv.tieuCanhGioi || 0) > (f.stage || 0));
+            const dg = cao ? [nv.canhGioi || 0, nv.tieuCanhGioi || 0] : [f.realm || 0, f.stage || 0];
+            const m = tb({ ...a, canh_gioi: dg[0], tieu_canh_gioi: dg[1] }, Cc, { muc: 'thuong' });
+            const s = tr(tt(nv, Cc), m, { enemyId: a.id }, 1, [u]);
+            thu = { tran: s, unit: (s.dongMinh && s.dongMinh[0]) || u, tgt: s.dich && s.dich[0], ten: a.ten, he: (m.he || a.he || []), cg: dg[0] };
+            if (!thu.tgt) thu = null;
+          }
+        } catch (e) { thu = null; }
+        const soGame = (c) => {
+          try {
+            if (!thu || !c || (c.dang !== 'cong' && c.dang !== 'khong_che')) return null;
+            const sk = (thu.unit.chieu || []).find((x) => x && x.id === c.id) || uc.get(c.id) || c;
+            let g = 1; try { const mt = I.mucTieuChieu && I.mucTieuChieu(thu.tran, thu.unit, sk, thu.tgt); if (mt && mt[0] && Number.isFinite(+mt[0][1])) g = +mt[0][1]; } catch (e) { g = 1; }
+            const n = I.satThuong(thu.tran, thu.unit, thu.tgt, sk.uy * g * (sk.dang === 'khong_che' ? 0.5 : 1), sk.he, sk.body, sk.id, true);
+            if (!Number.isFinite(+n)) return null;
+            let k = 1; try { k = I.heSoHe(sk.he, thu.tgt); } catch (e) { k = 1; }
+            return { n: +n, k: Number.isFinite(+k) ? +k : 1 };
+          } catch (e) { return null; }
+        };
         let fST = null; try { fST = fmod('skillTier'); } catch (e) { fST = null; }
         const co = [], seen = new Set();
         for (const id of f.skills || []) {
@@ -11598,7 +11624,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
           else co.push({ id, d: null, pk: it });
         }
         for (const [k, c] of uc) if (!seen.has(k) && /^innate/.test(String(k))) co.push({ id: k, d: Cc.chieuDich.get(c.id) || c, c, bs: true });
-        const csv = [['Nhóm', 'Chiêu', 'Dạng', 'Phạm vi', 'Hệ', 'Uy gốc', 'Uy trong trận / ước tính', 'Phí', 'Hồi', 'Hiệu ứng']];
+        const csv = [['Nhóm', 'Chiêu', 'Dạng', 'Phạm vi', 'Hệ', 'Uy gốc', 'Uy trong trận / ước tính', 'Game ghi (đánh thử)', 'Phí', 'Hồi', 'Hiệu ứng']];
         const tenCh = (x) => { const d = x.d; let t = tcWord((d && d.ten) || (x.pk ? '' : String(x.id).replace(/^(chieu|innate)\./, '').replace(/[._#]/g, ' '))); if (x.pk) t = 'Pháp khí ' + tcWord(x.pk.ten) + (t ? ' · ' + t : ''); return t || 'Chiêu'; };
         const rowsCo = co.map((x) => {
           const d = x.d, c = x.c, hsGoc = clHes(d), hsTran = c ? clHes(c) : [], theoCon = !hsGoc.length;
@@ -11608,8 +11634,9 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
           tier = Math.max(1, Math.min(sup.length, Math.round(tier)));
           const bac = x.pk || x.bs ? '–' : (CL_BAC[tier - 1] || 'Bậc ' + tier) + ' ×' + num(Number(sup[tier - 1]) || 1, 2);
           const uyT = c && Number.isFinite(+c.uy) ? +c.uy : NaN, uyG = d && !(x.bs && d === c) && Number.isFinite(+d.uy) ? +d.uy : NaN, hoi = d && d.hoi != null ? d.hoi : (c && c.hoi != null ? c.hoi : null), phi = c && c.phi != null ? c.phi : null;
-          csv.push(['Đang có', tenCh(x) + (x.bs ? ' (bẩm sinh)' : ''), clDang(d), clScope(d), clHeTxt(hs, theoCon && !!heCon), clNum(uyG, 2), clNum(uyT, 0), clNum(phi, 0), clNum(hoi, 0), clHieu(d, true)]);
-          return { s: Number.isFinite(uyT) ? uyT : (Number.isFinite(uyG) ? uyG : -1), h: '<tr><td><b>' + esc(tenCh(x)) + '</b>' + (x.bs ? ' <span class="vk-mu">(bẩm sinh)</span>' : '') + '</td><td>' + esc(clDang(d)) + '</td><td>' + esc(clScope(d)) + '</td><td>' + clHeHtml(hs, theoCon && !!heCon) + '</td><td>' + clNum(uyG, 2) + '</td><td style="font-size:12px">' + esc(bac) + '</td><td><b>' + clNum(uyT, 0) + '</b></td><td>' + clNum(phi, 0) + '</td><td>' + clNum(hoi, 0) + '</td><td style="font-size:12px">' + (clHieu(d, false) || '<span class="vk-mu">–</span>') + '</td></tr>' };
+          const gg = soGame(c || d);
+          csv.push(['Đang có', tenCh(x) + (x.bs ? ' (bẩm sinh)' : ''), clDang(d), clScope(d), clHeTxt(hs, theoCon && !!heCon), clNum(uyG, 2), clNum(uyT, 0), gg ? clNum(gg.n, 0) : '', clNum(phi, 0), clNum(hoi, 0), clHieu(d, true)]);
+          return { s: Number.isFinite(uyT) ? uyT : (Number.isFinite(uyG) ? uyG : -1), h: '<tr><td><b>' + esc(tenCh(x)) + '</b>' + (x.bs ? ' <span class="vk-mu">(bẩm sinh)</span>' : '') + '</td><td>' + esc(clDang(d)) + '</td><td>' + esc(clScope(d)) + '</td><td>' + clHeHtml(hs, theoCon && !!heCon) + '</td><td>' + clNum(uyG, 2) + '</td><td style="font-size:12px">' + esc(bac) + '</td><td><b>' + clNum(uyT, 0) + '</b></td>' + (thu ? '<td>' + (gg ? '<b>' + clNum(gg.n, 0) + '</b>' + (Math.abs(gg.k - 1) > 0.001 ? ' <span class="vk-mu" style="font-size:11px">(×' + num(gg.k, 2) + ' hệ)</span>' : '') : '<span class="vk-mu">–</span>') + '</td>' : '') + '<td>' + clNum(phi, 0) + '</td><td>' + clNum(hoi, 0) + '</td><td style="font-size:12px">' + (clHieu(d, false) || '<span class="vk-mu">–</span>') + '</td></tr>' };
         }).sort((a, b) => b.s - a.s);
         let pool = []; try { const ip = fmod('insightPool') || (TT.core.index || {}).insightPool; if (typeof ip === 'function') pool = (ip(Cc, f, 'skill') || []).map((x) => (x && x.id) || x).filter((id) => typeof id === 'string'); } catch (e) { pool = []; }
         const sp = u && Number.isFinite(+u.spellPower) ? +u.spellPower : NaN;
@@ -11623,8 +11650,9 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
         clCsvMap.set(f.id, csv);
         const dangs = Object.keys(CL_DANG).map((k) => '<option value="' + k + '">' + CL_DANG[k] + '</option>').join('');
         return '<details style="margin-top:6px"><summary><b>Chiêu của con</b> <span class="vk-mu" style="font-size:12px">· ' + rowsCo.length + ' đang có · ' + rowsLn.length + ' lĩnh ngộ được</span></summary>'
-          + (rowsCo.length ? '<div style="font-size:12.5px;margin-top:4px"><b>Đang có</b></div><div style="overflow-x:auto"><table class="vk-t"><tr><th>Chiêu</th><th>Dạng</th><th>Phạm vi</th><th>Hệ</th><th>Uy gốc</th><th>Bậc</th><th>Uy trong trận</th><th>Phí</th><th>Hồi</th><th>Hiệu ứng</th></tr>' + rowsCo.map((r) => r.h).join('') + '</table></div>'
-            + '<div class="vk-mu" style="font-size:12px;margin-top:4px">Uy trong trận = uy gốc × hệ số cảnh giới con (×' + num(pf, 2) + ' ở ' + esc(realmName(f.realm || 0)) + ') × bậc lĩnh ngộ × sức pháp của con. Chiêu không hệ đánh theo hệ con (' + esc(heConTen) + ').</div>' : '')
+          + (rowsCo.length ? '<div style="font-size:12.5px;margin-top:4px"><b>Đang có</b></div><div style="overflow-x:auto"><table class="vk-t"><tr><th>Chiêu</th><th>Dạng</th><th>Phạm vi</th><th>Hệ</th><th>Uy gốc</th><th>Bậc</th><th>Uy trong trận</th>' + (thu ? '<th>Game ghi</th>' : '') + '<th>Phí</th><th>Hồi</th><th>Hiệu ứng</th></tr>' + rowsCo.map((r) => r.h).join('') + '</table></div>'
+            + '<div class="vk-mu" style="font-size:12px;margin-top:4px">Uy trong trận = uy gốc × hệ số cảnh giới con (×' + num(pf, 2) + ' ở ' + esc(realmName(f.realm || 0)) + ') × bậc lĩnh ngộ × sức pháp của con. Chiêu không hệ đánh theo hệ con (' + esc(heConTen) + ').</div>'
+              + (thu ? '<div class="vk-mu" style="font-size:12px;margin-top:2px">Cột "Game ghi" = số sát thương game hiện trên thẻ chiêu: đó là đòn thử đánh vào một con ' + esc(tcWord(thu.ten || '')) + ' (chính loài này, hệ ' + esc((thu.he || []).map((h) => heTen(h)).join('/')) + ', ' + esc(realmName(thu.cg)) + '): có nhân sinh khắc theo hệ của loài này, uy áp cảnh giới (con thử đứng ở cảnh giới của ngươi nếu ngươi cao hơn con) và trừ hộ thể của con thử, nên số này khác cột "Uy trong trận". Chiêu khắc hệ của chính loài con trông mạnh hơn (tối đa ×1,5 khi khắc cả hai hệ), chiêu bị khắc trông yếu hơn (thấp nhất ×0,5). Uy thật vẫn như cột "Uy trong trận"; trong trận, hệ số tính theo hệ của địch đang đánh.</div>' : '') : '')
           + (rowsLn.length ? '<div style="font-size:12.5px;margin-top:8px"><b>Lĩnh ngộ được ở giai hiện tại (' + rowsLn.length + ')</b> <select class="vk-sel" data-clloc="1" style="font-size:12px"><option value="">Tất cả dạng</option>' + dangs + '</select></div>'
             + '<div class="vk-mu" style="font-size:12px">Lấy từ sinh vật cùng loài có hệ ' + esc(heConTen) + ', cảnh giới ≤ ' + esc(realmName(f.realm || 0)) + ', và dòng tiến hóa. Hệ của con quyết định con lĩnh ngộ được chiêu nào, không làm chiêu mạnh hơn.</div>'
             + '<div style="overflow:auto;max-height:340px"><table class="vk-t"><tr><th>Chiêu</th><th>Dạng</th><th>Phạm vi</th><th>Hệ</th><th>Uy gốc</th><th>Uy ước tính ở con này</th><th>Hồi</th><th>Hiệu ứng</th></tr>' + rowsLn.map((r) => r.h).join('') + '</table></div>' : '')
@@ -22358,7 +22386,13 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     var HINT = 'Bản Mod chạy trong game, chỉ gồm phần Trợ Lý; số bản của Trợ Lý (Bản 2.x) được đánh riêng, độc lập với số Phiên Bản của Tool.';
 
     var LOG = [
-            { t: 'Phiên Bản 8.17.1 · Bản Mod', d: '03/12/2026', now: true,
+            { t: 'Phiên Bản 8.17.2 · Bản Mod', d: '04/12/2026', now: true,
+            nang: [
+                '<b>Ngự Linh · Của Tôi · Chiêu của con:</b> thêm cột "Game ghi" = đúng số sát thương game hiện trên thẻ chiêu (game đánh thử vào một con cùng loài với chính con đó: nhân sinh khắc theo hệ của loài, uy áp cảnh giới, trừ hộ thể), kèm hệ số hệ; câu giải thích vì sao số này khác uy thật (vd con hệ Phong/Mộc: chiêu Kim hiện ×1,5 dù uy như các chiêu khác). CSV có thêm cột. Đã kiểm.',
+                '<b>Ngự Linh · Hướng Dẫn · Chiêu:</b> thêm dòng giải thích số "sát thương" trên thẻ chiêu của game. Đã kiểm.'
+            ]
+            },
+            { t: 'Phiên Bản 8.17.1 · Bản Mod', d: '03/12/2026', now: false,
             moi: [
                 '<b>Ngự Linh · Hướng Dẫn:</b> thẻ Hướng Dẫn Ngự Linh (chọn & nuôi): bảng khắc 9 hệ, ngự lực, huyết mạch, Thôn phệ, tiến hóa, và mục Chiêu (vì sao con này đánh mạnh hơn: hệ số cảnh giới Luyện Khí ×1,1 … Hóa Thần ×2, bậc lĩnh ngộ ×0,85/×1/×1,2, chiêu không hệ đánh theo hệ con, hệ con chỉ quyết định lĩnh ngộ được chiêu nào). Đã kiểm.',
                 '<b>Ngự Linh · Của Tôi · Chiêu của con:</b> mỗi con có bảng chiêu đang có (uy thật trong trận, bậc lĩnh ngộ, hệ thật, phí, hồi, hiệu ứng) và bảng chiêu lĩnh ngộ được ở giai hiện tại (uy ước tính ở con đó, lọc theo dạng), nút Xuất chiêu (CSV). Đã kiểm.',
