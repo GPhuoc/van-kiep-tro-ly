@@ -1,4 +1,9 @@
-# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.18.0)
+# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.18.1)
+
+## Bản 8.18.1 · Ảnh dị bảo, mặt NPC
+### Sửa lỗi
+- **Dị Bảo:** các dị bảo là công pháp (Phong Thiên Ấn, Luân Hồi Chân Kinh…) nay có ảnh như ở Tra Cứu. Đã kiểm.
+- **Mặt NPC ở Thiên Kiêu Bảng / Nhân Mạch:** nền ảnh sáng cố định, giao diện tối vẫn thấy rõ mặt. Chưa kiểm.
 
 ## Bản 8.18.0 · Bí cảnh, bản đồ đại lục, hộp tin, bảo vệ mắt
 ### Tính năng mới

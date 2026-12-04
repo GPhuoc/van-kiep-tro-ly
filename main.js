@@ -1,10 +1,10 @@
-/* Vạn Kiếp Tu Tiên Tool · Trợ Lý · Bản Mod 8.18.0
+/* Vạn Kiếp Tu Tiên Tool · Trợ Lý · Bản Mod 8.18.1
  * Viết bởi Minhndt3 và Shgphuoc cùng Kỹ Sư Claude. Mod cho Vạn Kiếp Tu Tiên (apiVersion 1): cài file .zip ở Cấu hình → Mods.
  * Toàn bộ phép tính gọi lõi game qua window.tuTien.core (tên hàm gốc, không dò regex). */
 (function () { // bọc để Nạp lại nhiều lần không báo khai báo trùng
 /* ── Bộ nạp bản tự cập nhật (8.1.0-thu.3): nếu trình duyệt đang giữ bản main.js mới hơn bản cài (lưu ở localStorage) thì chạy bản đó thay cho bản cài.
  * Lỗi / chạy hỏng 2 lần thì đánh dấu hỏng và quay về bản cài. Khóa: mod:van_kiep_tro_ly:cn_* (xem khối TỰ CẬP NHẬT trong ready). */
-const VKX_BAN_CAI = '8.18.0';
+const VKX_BAN_CAI = '8.18.1';
 function vkxSoBan(a, b) { // so X.Y.Z[-thu.N]: >0 nếu a mới hơn b; bản có đuôi -thu.N nhỏ hơn bản không đuôi cùng số
   const p = (v) => { const m = /^(\d+)\.(\d+)\.(\d+)(?:-thu\.(\d+))?/.exec(String(v || '')); return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1e9 : +m[4]] : [0, 0, 0, 0]; };
   const x = p(a), y = p(b);
@@ -150,7 +150,7 @@ function vkxNapBanMoi(tt, mod, chay) { // true = bộ nạp nhận việc chạy
 (window.tuTienMods ??= []).push({
   id: 'van_kiep_tro_ly',
   name: 'Vạn Kiếp Tu Tiên Tool · Trợ Lý',
-  version: '8.18.0',
+  version: '8.18.1',
   author: 'Minhndt3 · Shgphuoc · Kỹ Sư Claude',
   // Đồng tác giả: Minhndt3 & Shgphuoc (ngang hàng).
   apiVersion: 1,
@@ -165,7 +165,7 @@ function vkxNapBanMoi(tt, mod, chay) { // true = bộ nạp nhận việc chạy
     const vkxMoc = (n) => { try { const ms = Math.round(performance.now() - vkxT0); vkxMocL.push(n + " " + ms); if (n === "xong") console.info("[VKX] khởi động", ms + " ms", "(" + vkxMocL.join(" · ") + ")"); } catch (e) { /* bỏ qua */ } };
     try { (function (TT, MOD) { MOD = vkxGhiDk(MOD); // ghi danh sách đăng ký giao diện vào cn_dk (bộ nạp dùng để đăng ký trước)
   var gWin = window;
-  var TOOL_VER = '8.18.0';
+  var TOOL_VER = '8.18.1';
   if (gWin.__vkxMerged) {
     try { gWin.__vkxMerged.open(); } catch (e) {}
     // 8.7.1-thu.6: nạp lại mod không F5 mà số bản khác: bản cũ vẫn chạy (không tự dọn: nhiều listener), nhắc F5 thay vì lặng lẽ mở bản cũ
@@ -4701,7 +4701,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       if (r.stt === 'lock') return `<span class="vk-bad">Chưa đủ cảnh giới${r.e.gate ? ' (cần ' + esc(realmName(r.e.gate[0])) + ')' : ''}</span>`;
       return '<span class="vk-mu">Đã nhận</span>';
     };
-    const dbAnh = (id, px) => { try { const u = anhVat(id); return u ? anhHtml(u, px, '', true) : ''; } catch (e) { return ''; } };   // 8.17.3-thu.19
+    const dbAnh = (id, px) => { try { const it = C().items.get(id); if (it) { const h = anhVatHtml(it, px); if (h) return h; } const u = anhVat(id); return u ? anhHtml(u, px, '', true) : ''; } catch (e) { return ''; } };   // 8.18.1-thu.1: công pháp không có ảnh thì dùng ảnh ghép như Tra cứu
     const card = (r) => {
       const e = r.e, i = r.info, bits = [];
       bits.push(esc(LOAI_VI[i.loai] || i.loai || '') + (i.gia ? ' · giá ' + i.gia : ''));
@@ -23226,7 +23226,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       const ck = [key, gioi, age, n.danhPhan || '', grp || '', tribe ? JSON.stringify(tribe) : ''].join('|');
       let u = NM_MAT.get(ck);
       if (u === undefined) { try { u = (tribe ? TT.assets.npcFace(key, gioi, age, n.danhPhan, grp, tribe) : TT.assets.npcFace(key, gioi, age, n.danhPhan, grp)) || ''; } catch (e) { u = ''; } if (NM_MAT.size > 600) NM_MAT.clear(); NM_MAT.set(ck, u); }
-      return u ? `<img src="${esc(u)}" width="${px}" height="${px}" loading="lazy" alt="" style="flex:none;border-radius:8px;object-fit:cover;border:1px solid var(--line);background:var(--bg2)" onerror="this.remove()">` : '';
+      return u ? `<img src="${esc(u)}" width="${px}" height="${px}" loading="lazy" alt="" style="flex:none;border-radius:8px;object-fit:cover;border:1px solid var(--line);background:#efe6d0" onerror="this.remove()">` : '';
     } catch (e) { return ''; }
   }
   function tabThienKieu() {
@@ -24201,7 +24201,13 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     var HINT = 'Bản Mod chạy trong game, chỉ gồm phần Trợ Lý; số bản của Trợ Lý (Bản 2.x) được đánh riêng, độc lập với số Phiên Bản của Tool.';
 
     var LOG = [
-            { t: 'Phiên Bản 8.18.0 · Bản Mod', d: '04/12/2026', now: true,
+            { t: 'Phiên Bản 8.18.1 · Bản Mod', d: '04/12/2026', now: true,
+            sua: [
+                '<b>Dị Bảo:</b> các dị bảo là công pháp (Phong Thiên Ấn, Luân Hồi Chân Kinh…) nay có ảnh như ở Tra Cứu. Đã kiểm.',
+                '<b>Mặt NPC ở Thiên Kiêu Bảng / Nhân Mạch:</b> nền ảnh sáng cố định, giao diện tối vẫn thấy rõ mặt. Chưa kiểm.'
+            ]
+            },
+            { t: 'Phiên Bản 8.18.0 · Bản Mod', d: '04/12/2026', now: false,
             moi: [
                 '<b>Tab Bản Đồ Đại Lục:</b> vẽ cả đại lục trên ảnh bản đồ của game, lọc nhóm, lớp Độ nguy hiểm vẽ vùng mượt có đường ranh, lớp Dị bảo và Kẻ thù, bấm chấm để Đi Đến / Truyền Tống / Ghim. Đã kiểm.',
                 '<b>Tab Bí Cảnh:</b> chuyến đang đi (còn mấy ngày, cửa ra gần nhất), bí cảnh đang mở trên bản đồ, Triều Khư, cẩm nang 13 bí cảnh lấy chữ từ game; Tổng Quan báo khi sắp hết ngày. Đã kiểm.',

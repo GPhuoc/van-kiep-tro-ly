@@ -1,35 +1,11 @@
 {
-  "version": "8.18.0",
+  "version": "8.18.1",
   "ngay": "04/12/2026",
-  "tep": "ban/8.18.0/main.js",
-  "kich_thuoc": 2627613,
-  "sha256": "9d05f151c29bd446c2c8da671f0f0e3e4d49f36fc5ae6507b4149b553d74871b",
-  "moi": [
-    "<b>Tab Bản Đồ Đại Lục:</b> vẽ cả đại lục trên ảnh bản đồ của game, lọc nhóm, lớp Độ nguy hiểm vẽ vùng mượt có đường ranh, lớp Dị bảo và Kẻ thù, bấm chấm để Đi Đến / Truyền Tống / Ghim. Đã kiểm.",
-    "<b>Tab Bí Cảnh:</b> chuyến đang đi (còn mấy ngày, cửa ra gần nhất), bí cảnh đang mở trên bản đồ, Triều Khư, cẩm nang 13 bí cảnh lấy chữ từ game; Tổng Quan báo khi sắp hết ngày. Đã kiểm.",
-    "<b>Tab Sức Mạnh Từ Đâu:</b> chỉ số đến từ đâu, hệ số từng món trên kinh mạch, dòng 'Bỏ món này ra thì mất…'. Đã kiểm.",
-    "<b>Hộp Tin:</b> gom các báo ngầm (người thân, boss, cơ duyên, linh điền chín, dị bảo chờ sẵn, bí cảnh, tông môn, Auto dừng) về một chỗ, có Bỏ qua / Hiện lại / Đi Đến. Đã kiểm.",
-    "<b>Sao Lưu Kiếp:</b> cất bản lưu, tải file, khôi phục có xác nhận; kiếp Tuyệt Mệnh bị chặn. Đã kiểm.",
-    "<b>Giao Diện & Mắt (Hệ Thống):</b> chế độ đêm, lọc ánh sáng xanh (tự bật 19h-6h), tự thu nhỏ Tool khi game vào trận / sự kiện / bí cảnh, hỏi trước khi Đi Đến, mức báo nổi. Đã kiểm.",
-    "<b>Nút Luyện chế:</b> ở phương làm được (Luyện Đan, Chế Phù, Luyện Bảo, Trận Pháp, Chế Tạo Gộp), bấm là mở thẳng màn luyện chế của game. Chưa kiểm.",
-    "<b>Chế Tạo Gộp:</b> một ô tìm chung cả 4 nghề theo thành phẩm hoặc nguyên liệu, lọc nghề, xếp theo làm được / phẩm / lãi. Đã kiểm.",
-    "<b>Thuật Ngữ & Truyền Thuyết, Tìm Chỗ Linh Khí:</b> tab tra thuật ngữ của game; thẻ tìm nơi linh khí cao gần đây trong Kế Hoạch Đi. Đã kiểm.",
-    "<b>Ẩn mục:</b> rê chuột vào mục ở cây trái bấm ✕ để ẩn, bật lại ở dòng 'Mục đã ẩn' cuối cây; ẩn được cả thẻ trong tab. Đã kiểm.",
-    "<b>Tìm nơi bán:</b> nút 🔍 ở Tra Cứu Vật Phẩm, Chợ Quanh Đây, Auto Build; Chợ có nút Đi Đến. Đã kiểm."
-  ],
-  "nang": [
-    "<b>Auto Kinh Mạch:</b> kinh mạch lớn được tính lâu hơn, món chỉ lệch chỗ thì dời thẳng không gỡ ra, kiểm bận trước mỗi lệnh, thẻ xem trước nói rõ khi Auto sẽ không áp và vì sao. Đã kiểm.",
-    "<b>Tìm & Săn Đồ:</b> tìm theo loại / phẩm (gõ 'đan', 'phù'), món hoặc tiệm đang khóa hiện riêng kèm lý do, Xem thêm, chấm màu nguy hiểm cạnh nơi bán. Đã kiểm.",
-    "<b>Động Phủ / Dị Bảo / Tông Môn:</b> động phủ có đường đi, kho, giá nâng, báo luống chín; dị bảo ghi trạng thái từng nơi và có ảnh; thẻ Tông Môn Của Ta (bậc kế, việc giao, tội trạng). Đã kiểm.",
-    "<b>Nhân Mạch / Thiên Kiêu Bảng:</b> có mặt NPC như game; Nhân Mạch ghi NPC đang ở đâu, cách bao xa, mạnh yếu hơn mình, nút Đi Đến, lọc Thân Cận. Đã kiểm.",
-    "<b>Ngự Linh:</b> lời khuyên cả đàn (dồn đồ ăn, thôn phệ, tiến hóa) và cho ăn thử biết mỗi món được bao nhiêu tu vi. Chưa kiểm.",
-    "<b>Đạo Chướng:</b> thẻ nằm ở Đột Phá & Thọ, bảng cách phá đủ 8 chướng, chữ ngộ dễ đọc. Đã kiểm.",
-    "<b>Ô Truyền Tống nhanh:</b> dùng phù truyền tống ngay từ Tool. Đã kiểm."
-  ],
+  "tep": "ban/8.18.1/main.js",
+  "kich_thuoc": 2628135,
+  "sha256": "773ea66fb31cee238e071371379d9631a2dbf95312dd36d193dfef239692077b",
   "sua": [
-    "<b>Tự kiểm báo 1 chức năng LỖI:</b> bỏ hàm game đã xóa (fieldGrowthMult), linh điền tính năm chín theo luật mới. Đã kiểm.",
-    "<b>Chữ thô:</b> chip sự kiện bí cảnh (ngày bí cảnh, vào bí cảnh, nước về…) và Sự Kiện Vừa Gặp ([system], ev.…) nay hiện chữ Việt, sắp theo năm, gom theo kiếp. Đã kiểm.",
-    "<b>Auto và nút đi lại khi đang trong bí cảnh:</b> dừng chờ, không ra lệnh sai. Đã kiểm.",
-    "<b>Treo trang khi ẩn thẻ, lỗi thẻ lộ trình nghề:</b> đã sửa. Đã kiểm."
+    "<b>Dị Bảo:</b> các dị bảo là công pháp (Phong Thiên Ấn, Luân Hồi Chân Kinh…) nay có ảnh như ở Tra Cứu. Đã kiểm.",
+    "<b>Mặt NPC ở Thiên Kiêu Bảng / Nhân Mạch:</b> nền ảnh sáng cố định, giao diện tối vẫn thấy rõ mặt. Chưa kiểm."
   ]
 }
