@@ -1,4 +1,20 @@
-# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.18.1)
+# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.19.0)
+
+## Bản 8.19.0 · Tiếng Anh & tiếng Trung
+### Tính năng mới
+- **Tiếng Anh và tiếng Trung (giản thể):** Tool tự đổi theo ngôn ngữ đang chọn trong game (Cấu hình → Ngôn ngữ). Tên tab, nút, mô tả, sự kiện, chỉ dẫn đều được dịch, tên nội dung dùng đúng tên chính thức của game (Familiars/御灵, Sparring/切磋…). Chọn Tiếng Việt thì Tool y như cũ. Bản dịch do máy làm, chỗ nào dịch chưa hay cứ báo. Đã kiểm.
+- **Kiểm chữ chưa dịch:** khi chơi tiếng Anh/Trung, Tra Cứu → Sự Kiện có nút liệt kê chữ còn tiếng Việt để báo lại. Đã kiểm.
+
+### Nâng cấp tính năng
+- **Chữ sự kiện:** điều kiện và kết quả lựa chọn đọc dễ hơn: tên thật NPC, danh vọng có số và của ai, nghề, nơi, cách năm, chức đường, chuỗi sự kiện; không còn in tên khóa thô. Đã kiểm.
+- **Chỉ dẫn đường:** gợi ý truyền tống rồi đi bộ khi nhanh hơn, xét cả đi bộ tới trận truyền tống đã biết; nút truyền tống có xác nhận. Chưa kiểm.
+- **Tìm tông môn:** thêm nước và quy mô (có màu), hai bộ lọc; mô tả tông ở Địa Danh có tên nước. Chưa kiểm.
+- **Hướng dẫn nhanh trên điện thoại:** có nút ✕, chạm nền tối để đóng, không tự chạy trên điện thoại. Chưa kiểm.
+- **Báo lỗi:** nhắc điền ô Liên lạc (Discord/tên) trước khi gửi để mình trả lời được. Chưa kiểm.
+
+### Sửa lỗi
+- **Bản app máy tính / Android:** Tool đọc file trong gói qua mod.assetUrl theo cách mới của game. Đã kiểm trên web.
+- **Khung ★ Trợ Lý: đang cần** và vài chỗ lỗi nhỏ do bộ soát tự động bắt được. Chưa kiểm.
 
 ## Bản 8.18.1 · Ảnh dị bảo, mặt NPC
 ### Sửa lỗi

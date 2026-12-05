@@ -1,11 +1,22 @@
 {
-  "version": "8.18.1",
-  "ngay": "04/12/2026",
-  "tep": "ban/8.18.1/main.js",
-  "kich_thuoc": 2628135,
-  "sha256": "773ea66fb31cee238e071371379d9631a2dbf95312dd36d193dfef239692077b",
+  "version": "8.19.0",
+  "ngay": "05/12/2026",
+  "tep": "ban/8.19.0/main.js",
+  "kich_thuoc": 2696321,
+  "sha256": "7f5eb8f191e181b94a895581d91e03df72e6e77b7b5f6d73653bac0541eb3c6e",
+  "moi": [
+    "<b>Tiếng Anh và tiếng Trung (giản thể):</b> Tool tự đổi theo ngôn ngữ đang chọn trong game (Cấu hình → Ngôn ngữ). Tên tab, nút, mô tả, sự kiện, chỉ dẫn đều được dịch, tên nội dung dùng đúng tên chính thức của game (Familiars/御灵, Sparring/切磋…). Chọn Tiếng Việt thì Tool y như cũ. Bản dịch do máy làm, chỗ nào dịch chưa hay cứ báo. Đã kiểm.",
+    "<b>Kiểm chữ chưa dịch:</b> khi chơi tiếng Anh/Trung, Tra Cứu → Sự Kiện có nút liệt kê chữ còn tiếng Việt để báo lại. Đã kiểm."
+  ],
+  "nang": [
+    "<b>Chữ sự kiện:</b> điều kiện và kết quả lựa chọn đọc dễ hơn: tên thật NPC, danh vọng có số và của ai, nghề, nơi, cách năm, chức đường, chuỗi sự kiện; không còn in tên khóa thô. Đã kiểm.",
+    "<b>Chỉ dẫn đường:</b> gợi ý truyền tống rồi đi bộ khi nhanh hơn, xét cả đi bộ tới trận truyền tống đã biết; nút truyền tống có xác nhận. Chưa kiểm.",
+    "<b>Tìm tông môn:</b> thêm nước và quy mô (có màu), hai bộ lọc; mô tả tông ở Địa Danh có tên nước. Chưa kiểm.",
+    "<b>Hướng dẫn nhanh trên điện thoại:</b> có nút ✕, chạm nền tối để đóng, không tự chạy trên điện thoại. Chưa kiểm.",
+    "<b>Báo lỗi:</b> nhắc điền ô Liên lạc (Discord/tên) trước khi gửi để mình trả lời được. Chưa kiểm."
+  ],
   "sua": [
-    "<b>Dị Bảo:</b> các dị bảo là công pháp (Phong Thiên Ấn, Luân Hồi Chân Kinh…) nay có ảnh như ở Tra Cứu. Đã kiểm.",
-    "<b>Mặt NPC ở Thiên Kiêu Bảng / Nhân Mạch:</b> nền ảnh sáng cố định, giao diện tối vẫn thấy rõ mặt. Chưa kiểm."
+    "<b>Bản app máy tính / Android:</b> Tool đọc file trong gói qua mod.assetUrl theo cách mới của game. Đã kiểm trên web.",
+    "<b>Khung ★ Trợ Lý: đang cần</b> và vài chỗ lỗi nhỏ do bộ soát tự động bắt được. Chưa kiểm."
   ]
 }
