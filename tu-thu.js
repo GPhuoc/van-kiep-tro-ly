@@ -66,6 +66,12 @@
     const s = T.skDkVi('cach_nam', { flag: 'x', nam: 10, pham_vi: 'noi' });
     return [co(s, '10 năm'), khongCo(s, 'flag')];
   });
+  for (const [k, v, mong] of [['gan_the_cuc', 'world.huyet_nguyet', 'Huyết nguyệt'], ['lo_cua', true, 'báu vật'], ['co_thu', true, 'thù địch'], ['co_hop_muu', true, 'mưu phản'], ['nhiep_chinh', true, 'nhiếp chính'], ['thu_trieu', true, 'thú triều'], ['ky_tuyen', true, 'tuyển tông chủ'], ['tong_cu_kem', true, 'suy yếu']]) {
+    await ca(SK, 'skDkVi ' + k + ' ra chữ có "' + mong + '", không còn "_"', () => {
+      const s = T.skDkVi(k, v);
+      return [co(s, mong), khongCo(s, '_')];
+    });
+  }
   await ca(SK, 'skItems danh_vong {huyen_vu:5} có "Huyền Vũ Môn" và "+5"', () => {
     const s = txtMuc(T.skItems('danh_vong', { huyen_vu: 5 }, {}, null, { id: 'thu' }, {}));
     return [co(s, 'Huyền Vũ Môn'), co(s, '+5')];
