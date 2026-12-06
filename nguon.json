@@ -10060,6 +10060,7 @@
   "manh": [
    "140-8-10-1-thu-8-tran-mau-moi-auto-build-3-d",
    "180-8-17-3-thu-18-che-tao-gop-the-dau-tab-lu",
+   "190-tra-cuu-dia-danh-di-den-dich-chuyen-den",
    "220-xuat-du-lieu-game-ra-excel-7-17-4-thu-37",
    "250-7-17-4-thu-33-do-suc-doi-hinh-linh-thu-r",
    "300-tra-cuu-vat-pham-quai-vat"
@@ -10542,6 +10543,7 @@
   "loai": "co_dinh",
   "manh": [
    "140-8-10-1-thu-8-tran-mau-moi-auto-build-3-d",
+   "180-8-17-3-thu-18-che-tao-gop-the-dau-tab-lu",
    "210-tra-cuu-bi-canh-tab-tbc-ban-8-17-3-thu-1",
    "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
   ]
@@ -17734,7 +17736,7 @@
   ]
  },
  {
-  "vi": "· bình cảnh, bồi thành {0}{1}",
+  "vi": "bình cảnh, bồi thành {0}",
   "loai": "mau",
   "manh": [
    "180-8-17-3-thu-18-che-tao-gop-the-dau-tab-lu"
@@ -17748,7 +17750,7 @@
   ]
  },
  {
-  "vi": "· Dị văn",
+  "vi": "Dị văn",
   "loai": "co_dinh",
   "manh": [
    "180-8-17-3-thu-18-che-tao-gop-the-dau-tab-lu"
@@ -18048,22 +18050,24 @@
   ]
  },
  {
-  "vi": "Đổi {0} → {1}",
-  "loai": "mau",
+  "vi": "Khắc thêm",
+  "loai": "co_dinh",
   "manh": [
    "180-8-17-3-thu-18-che-tao-gop-the-dau-tab-lu"
   ]
  },
  {
-  "vi": "Khắc thêm {0}",
-  "loai": "mau",
+  "vi": "Bỏ",
+  "loai": "co_dinh",
   "manh": [
-   "180-8-17-3-thu-18-che-tao-gop-the-dau-tab-lu"
+   "180-8-17-3-thu-18-che-tao-gop-the-dau-tab-lu",
+   "280-ban-7-4-0-kiem-tra-luoi-kinh-mach",
+   "330-su-kien-doi-chieu-ket-qua-that-7-13-0-th"
   ]
  },
  {
-  "vi": "Bỏ {0} (không thêm giá trị)",
-  "loai": "mau",
+  "vi": "(không thêm giá trị)",
+  "loai": "co_dinh",
   "manh": [
    "180-8-17-3-thu-18-che-tao-gop-the-dau-tab-lu"
   ]
@@ -18118,6 +18122,13 @@
   ]
  },
  {
+  "vi": "· Dị văn",
+  "loai": "co_dinh",
+  "manh": [
+   "180-8-17-3-thu-18-che-tao-gop-the-dau-tab-lu"
+  ]
+ },
+ {
   "vi": "{0} · cấp {1}{2}",
   "loai": "mau",
   "manh": [
@@ -18132,7 +18143,7 @@
   ]
  },
  {
-  "vi": "· đang khắc",
+  "vi": "đang khắc",
   "loai": "co_dinh",
   "manh": [
    "180-8-17-3-thu-18-che-tao-gop-the-dau-tab-lu"
@@ -18666,15 +18677,15 @@
   ]
  },
  {
-  "vi": ": không cộng điểm mà bồi bằng xác suất ({0}), hụt thì lần sau dễ hơn; món phải không thấp hơn bản mệnh quá {1} phẩm. Mỗi lần văn lên cấp có {2} hóa",
-  "loai": "mau",
+  "vi": ": không cộng điểm mà bồi bằng xác suất (",
+  "loai": "co_dinh",
   "manh": [
    "180-8-17-3-thu-18-che-tao-gop-the-dau-tab-lu"
   ]
  },
  {
-  "vi": "Dị văn",
-  "loai": "co_dinh",
+  "vi": "), hụt thì lần sau dễ hơn; món phải không thấp hơn bản mệnh quá {0} phẩm. Mỗi lần văn lên cấp có {1} hóa",
+  "loai": "mau",
   "manh": [
    "180-8-17-3-thu-18-che-tao-gop-the-dau-tab-lu"
   ]
@@ -19802,15 +19813,6 @@
   "loai": "co_dinh",
   "manh": [
    "190-tra-cuu-dia-danh-di-den-dich-chuyen-den"
-  ]
- },
- {
-  "vi": "Hệ {0}",
-  "loai": "mau",
-  "manh": [
-   "190-tra-cuu-dia-danh-di-den-dich-chuyen-den",
-   "250-7-17-4-thu-33-do-suc-doi-hinh-linh-thu-r",
-   "280-ban-7-4-0-kiem-tra-luoi-kinh-mach"
   ]
  },
  {
@@ -28889,6 +28891,14 @@
   ]
  },
  {
+  "vi": "Hệ {0}",
+  "loai": "mau",
+  "manh": [
+   "250-7-17-4-thu-33-do-suc-doi-hinh-linh-thu-r",
+   "280-ban-7-4-0-kiem-tra-luoi-kinh-mach"
+  ]
+ },
+ {
   "vi": "Kinh nghiệm {0} · Kỹ năng {1}/{2} · Đặc tính {3}/{4}{5}",
   "loai": "mau",
   "manh": [
@@ -33768,14 +33778,6 @@
   "loai": "co_dinh",
   "manh": [
    "280-ban-7-4-0-kiem-tra-luoi-kinh-mach"
-  ]
- },
- {
-  "vi": "Bỏ",
-  "loai": "co_dinh",
-  "manh": [
-   "280-ban-7-4-0-kiem-tra-luoi-kinh-mach",
-   "330-su-kien-doi-chieu-ket-qua-that-7-13-0-th"
   ]
  },
  {
@@ -41840,6 +41842,13 @@
  },
  {
   "vi": "{0} lối tắt",
+  "loai": "mau",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "truy đuổi {0}",
   "loai": "mau",
   "manh": [
    "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
@@ -54548,8 +54557,7 @@
   "vi": "đã có (ở {0})",
   "loai": "mau",
   "manh": [
-   "400-luu-phai-dao-thong-nhom-dot-pha",
-   "410-tim-san-do-nhom-tu-dong"
+   "400-luu-phai-dao-thong-nhom-dot-pha"
   ]
  },
  {
@@ -55659,6 +55667,13 @@
  },
  {
   "vi": "kinh mạch đang gắn",
+  "loai": "co_dinh",
+  "manh": [
+   "410-tim-san-do-nhom-tu-dong"
+  ]
+ },
+ {
+  "vi": "đã có ở",
   "loai": "co_dinh",
   "manh": [
    "410-tim-san-do-nhom-tu-dong"
