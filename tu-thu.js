@@ -259,6 +259,43 @@
   }, 'chưa có ca số cụ thể (dữ liệu mẫu Trúc Đô thắng tổng 1,91 năm ở sua-sau-kiem-thu5 §3 cần mảng giả của game); Opus bổ sung nếu dựng được');
 
   // ═══ CUỐI: không ghi vào save ═══
+  // ── Gói HTT 2 (thu.50-52): chế độ Gọn, đếm sự kiện lặp, nền tự tắt ──
+  await ca(SK, 'Gọn: skNoiTom giữ ít mục hơn và chỉ còn mục hại / chắc chắn / khó thắng / tỉ lệ bại', () => {
+    const C = T.C(), c = T.ctx(), gon0 = T.SKC.soi.gon; let tong0 = 0, tong1 = 0, sai = 0, mau = '';
+    const tinh = () => { let t = 0; for (const [id, d] of C.encounters) { if (!d.choices) continue; let tom; try { const a = T.skPhanTich(d, {}); c.enc = { id, slot: c.run.viTri, vars: {}, nodeFlags: {} }; c.noi = c.run.viTri; tom = T.skNoiTom(a, c, 99); } catch (e) { continue; } for (const l of tom) for (const p of (l.parts || []).concat(l.kin || [])) { t++; if (T.SKC.soi.gon && !(p.loi < 0 || p.chac || p.key === 'kho_thang' || p.key === 'ti_le_bai')) { sai++; mau = id + ': ' + p.t; } } } return t; };
+    try { T.SKC.soi.gon = false; tong0 = tinh(); T.SKC.soi.gon = true; tong1 = tinh(); } finally { T.SKC.soi.gon = gon0; }
+    return [dk(tong1 < tong0, { tong0, tong1 }, 'Gọn có ít mục hơn'), dk(sai === 0, mau, 'không còn mục ngoài bốn loại')];
+  });
+  await ca(SK, 'skGapDem: đếm 1,2,3 theo id; cùng bộ (id, năm, nơi) không đếm thêm; seed khác đặt lại', () => {
+    const luu = localStorage.getItem('vkx_sk_gap');
+    try {
+      localStorage.removeItem('vkx_sk_gap');
+      const r = { seed: 'tu-thu-x', nam: 1, viTri: 'a' }, a = T.skGapDem('ev.x', r), b = T.skGapDem('ev.x', r);
+      r.nam = 2; const c2 = T.skGapDem('ev.x', r); r.nam = 3; const c3 = T.skGapDem('ev.x', r);
+      const y = T.skGapDem('ev.y', r), moi = T.skGapDem('ev.x', { seed: 'tu-thu-y', nam: 1, viTri: 'a' });
+      return bang([a, b, c2, c3, y, moi], [1, 1, 2, 3, 1, 1]);
+    } finally { if (luu === null) localStorage.removeItem('vkx_sk_gap'); else localStorage.setItem('vkx_sk_gap', luu); }
+  });
+  await ca(SK, 'Nền lỗi: 3 lỗi liên tiếp chưa tắt, lỗi thứ 4 tự tắt, thành công giữa chừng đặt lại đếm', () => {
+    const id = 'skauto', thua = [];   // id có nen: true để chạy cả khi trang ẩn
+    let n = 0, loi = true; const f = T.nenBoc(id, () => { n++; if (loi) throw new Error('x'); });
+    const chay = () => { try { f(); } catch (e) { /* mong đợi */ } };
+    try {
+      chay(); chay(); chay(); thua.push(!!T.VKX_TUTAT[id]);
+      loi = false; chay(); thua.push(!!T.VKX_TUTAT[id]);   // thành công: đặt lại
+      loi = true; chay(); chay(); chay(); thua.push(!!T.VKX_TUTAT[id]); chay(); thua.push(!!T.VKX_TUTAT[id]);
+      const m = n; chay(); thua.push(n === m);   // đã tắt: không chạy nữa
+      return bang(thua, [false, false, false, true, true]);
+    } finally { delete T.VKX_TUTAT[id]; loi = false; chay(); }   // gọi thành công một lần để đặt lại đếm lỗi liên tiếp
+  });
+
+  await ca(SK, 'Tìm toàn mod: gõ "linh dien" ra thẻ Linh điền (nhóm Thẻ Trong Mục, tab Kiếm Linh Thạch); gõ "dot pha" vẫn ra mục', () => {
+    const a = T.UI.timMod('linh dien'), b = T.UI.timMod('dot pha');
+    const the = a.filter((x) => /^Thẻ Trong Mục/.test(x.nhom) && /linh đi/i.test(x.ten) && /Kiếm Linh Thạch/.test(x.ten));
+    return [dk(the.length >= 1 && typeof the[0].go === 'function', a.map((x) => x.nhom + ': ' + x.ten).slice(0, 5), 'có thẻ Linh điền ở tab Kiếm Linh Thạch'),
+      dk(b.some((x) => /^Mục/.test(x.nhom)), b.length, '"dot pha" vẫn ra mục'),
+      dk(Object.keys(T.TIM_THE_GIEO).length >= 40, Object.keys(T.TIM_THE_GIEO).length, 'chỉ mục gieo đủ số tab')];
+  });
   const h1 = hash();
   await ca('Chung', 'bộ thử không ghi vào save (băm state trước = sau)', () => bang(h1, h0));
 

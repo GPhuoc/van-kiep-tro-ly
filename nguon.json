@@ -176,6 +176,7 @@
    "270-ban-6-14-phuong-an-huong-build-doi-chieu",
    "360-auto-kinh-mach",
    "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab",
    "430-thu-34-tim-trong-mod-nut-o-thanh-tren"
   ]
  },
@@ -313,6 +314,35 @@
   ]
  },
  {
+  "vi": "Tự thu linh điền",
+  "loai": "co_dinh",
+  "manh": [
+   "010-dau-file-bo-nap-tu-cap-nhat",
+   "350-vuc-vo-nhai-uyen-danh-thu-tung-tang-7-17"
+  ]
+ },
+ {
+  "vi": "Nghe state và đồng hồ 5 giây: đứng ở động phủ mà luống đã chín thì tự thu vào túi (chỉ làm việc khi bạn bật ô ở thẻ Linh điền).",
+  "loai": "co_dinh",
+  "manh": [
+   "010-dau-file-bo-nap-tu-cap-nhat"
+  ]
+ },
+ {
+  "vi": "Hỏi săn tiếp khi mở lại game",
+  "loai": "co_dinh",
+  "manh": [
+   "010-dau-file-bo-nap-tu-cap-nhat"
+  ]
+ },
+ {
+  "vi": "Nếu lần trước thoát game lúc Auto Săn Yêu đang chạy thì hiện thanh hỏi Săn tiếp / Thôi (không tự chạy).",
+  "loai": "co_dinh",
+  "manh": [
+   "010-dau-file-bo-nap-tu-cap-nhat"
+  ]
+ },
+ {
   "vi": "Auto Sự Kiện",
   "loai": "co_dinh",
   "manh": [
@@ -323,12 +353,20 @@
    "350-vuc-vo-nhai-uyen-danh-thu-tung-tang-7-17",
    "390-auto-reroll-tu-chat-linh-can-the-chat",
    "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab",
    "430-thu-34-tim-trong-mod-nut-o-thanh-tren"
   ]
  },
  {
   "vi": "Nghe state và đồng hồ 4 giây để tự chọn trong sự kiện (chỉ làm việc khi bạn bật).",
   "loai": "co_dinh",
+  "manh": [
+   "010-dau-file-bo-nap-tu-cap-nhat"
+  ]
+ },
+ {
+  "vi": "Tool tự tắt tạm \"{0}\" vì lỗi liên tiếp. Xem tab Báo Lỗi để bật lại.",
+  "loai": "mau",
   "manh": [
    "010-dau-file-bo-nap-tu-cap-nhat"
   ]
@@ -3005,7 +3043,8 @@
   "vi": "Treo Thưởng",
   "loai": "co_dinh",
   "manh": [
-   "090-thu-1-chen-mon-vao-o-trong-thu-chen"
+   "090-thu-1-chen-mon-vao-o-trong-thu-chen",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -3070,7 +3109,8 @@
   "manh": [
    "090-thu-1-chen-mon-vao-o-trong-thu-chen",
    "180-8-17-3-thu-18-che-tao-gop-the-dau-tab-lu",
-   "220-xuat-du-lieu-game-ra-excel-7-17-4-thu-37"
+   "220-xuat-du-lieu-game-ra-excel-7-17-4-thu-37",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -3101,6 +3141,7 @@
    "090-thu-1-chen-mon-vao-o-trong-thu-chen",
    "350-vuc-vo-nhai-uyen-danh-thu-tung-tang-7-17",
    "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab",
    "430-thu-34-tim-trong-mod-nut-o-thanh-tren"
   ]
  },
@@ -3111,6 +3152,7 @@
    "090-thu-1-chen-mon-vao-o-trong-thu-chen",
    "350-vuc-vo-nhai-uyen-danh-thu-tung-tang-7-17",
    "390-auto-reroll-tu-chat-linh-can-the-chat",
+   "425-chi-muc-the-tab",
    "430-thu-34-tim-trong-mod-nut-o-thanh-tren"
   ]
  },
@@ -3120,7 +3162,8 @@
   "manh": [
    "090-thu-1-chen-mon-vao-o-trong-thu-chen",
    "350-vuc-vo-nhai-uyen-danh-thu-tung-tang-7-17",
-   "390-auto-reroll-tu-chat-linh-can-the-chat"
+   "390-auto-reroll-tu-chat-linh-can-the-chat",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -3137,7 +3180,8 @@
    "090-thu-1-chen-mon-vao-o-trong-thu-chen",
    "350-vuc-vo-nhai-uyen-danh-thu-tung-tang-7-17",
    "380-7-17-4-thu-30-auto-dau-gia-bang-nha-dau",
-   "410-tim-san-do-nhom-tu-dong"
+   "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -3146,7 +3190,8 @@
   "manh": [
    "090-thu-1-chen-mon-vao-o-trong-thu-chen",
    "350-vuc-vo-nhai-uyen-danh-thu-tung-tang-7-17",
-   "380-7-17-4-thu-30-auto-dau-gia-bang-nha-dau"
+   "380-7-17-4-thu-30-auto-dau-gia-bang-nha-dau",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -3168,7 +3213,8 @@
   "loai": "co_dinh",
   "manh": [
    "090-thu-1-chen-mon-vao-o-trong-thu-chen",
-   "420-ke-hoach-di-nhom-tra-cuu-canh-ban-do"
+   "420-ke-hoach-di-nhom-tra-cuu-canh-ban-do",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -3188,6 +3234,7 @@
    "280-ban-7-4-0-kiem-tra-luoi-kinh-mach",
    "390-auto-reroll-tu-chat-linh-can-the-chat",
    "400-luu-phai-dao-thong-nhom-dot-pha",
+   "425-chi-muc-the-tab",
    "430-thu-34-tim-trong-mod-nut-o-thanh-tren"
   ]
  },
@@ -3213,7 +3260,8 @@
   "loai": "co_dinh",
   "manh": [
    "090-thu-1-chen-mon-vao-o-trong-thu-chen",
-   "150-ban-8-17-3-thu-1-suc-manh-tu-dau-tab-ssd"
+   "150-ban-8-17-3-thu-1-suc-manh-tu-dau-tab-ssd",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -3245,7 +3293,8 @@
   "loai": "co_dinh",
   "manh": [
    "090-thu-1-chen-mon-vao-o-trong-thu-chen",
-   "210-tra-cuu-bi-canh-tab-tbc-ban-8-17-3-thu-1"
+   "210-tra-cuu-bi-canh-tab-tbc-ban-8-17-3-thu-1",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -3269,7 +3318,8 @@
   "loai": "co_dinh",
   "manh": [
    "090-thu-1-chen-mon-vao-o-trong-thu-chen",
-   "410-tim-san-do-nhom-tu-dong"
+   "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -3285,6 +3335,7 @@
   "manh": [
    "090-thu-1-chen-mon-vao-o-trong-thu-chen",
    "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab",
    "430-thu-34-tim-trong-mod-nut-o-thanh-tren"
   ]
  },
@@ -3294,6 +3345,7 @@
   "manh": [
    "090-thu-1-chen-mon-vao-o-trong-thu-chen",
    "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab",
    "430-thu-34-tim-trong-mod-nut-o-thanh-tren"
   ]
  },
@@ -5669,7 +5721,8 @@
   "vi": "Ý Cảnh",
   "loai": "co_dinh",
   "manh": [
-   "110-8-9-2-thu-11-khung-meo-o-dau-moi-tab"
+   "110-8-9-2-thu-11-khung-meo-o-dau-moi-tab",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -5721,7 +5774,8 @@
    "110-8-9-2-thu-11-khung-meo-o-dau-moi-tab",
    "300-tra-cuu-vat-pham-quai-vat",
    "390-auto-reroll-tu-chat-linh-can-the-chat",
-   "400-luu-phai-dao-thong-nhom-dot-pha"
+   "400-luu-phai-dao-thong-nhom-dot-pha",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -7037,7 +7091,8 @@
   "vi": "Cách Xếp Trước",
   "loai": "co_dinh",
   "manh": [
-   "120-doan-tu-dong-4605"
+   "120-doan-tu-dong-4605",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -9066,7 +9121,8 @@
   "vi": "Xếp Từ Đồ Trong Túi",
   "loai": "co_dinh",
   "manh": [
-   "140-8-10-1-thu-8-tran-mau-moi-auto-build-3-d"
+   "140-8-10-1-thu-8-tran-mau-moi-auto-build-3-d",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -9172,7 +9228,8 @@
   "vi": "Phép Tính Giả Định",
   "loai": "co_dinh",
   "manh": [
-   "140-8-10-1-thu-8-tran-mau-moi-auto-build-3-d"
+   "140-8-10-1-thu-8-tran-mau-moi-auto-build-3-d",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -9260,7 +9317,8 @@
   "vi": "Xuất / Nhập Bộ Kinh Mạch (JSON)",
   "loai": "co_dinh",
   "manh": [
-   "140-8-10-1-thu-8-tran-mau-moi-auto-build-3-d"
+   "140-8-10-1-thu-8-tran-mau-moi-auto-build-3-d",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -10761,7 +10819,8 @@
    "300-tra-cuu-vat-pham-quai-vat",
    "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha",
    "390-auto-reroll-tu-chat-linh-can-the-chat",
-   "410-tim-san-do-nhom-tu-dong"
+   "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -12628,7 +12687,8 @@
   "vi": "Tự Phá Bình Cảnh Tiểu Cảnh",
   "loai": "co_dinh",
   "manh": [
-   "150-ban-8-17-3-thu-1-suc-manh-tu-dau-tab-ssd"
+   "150-ban-8-17-3-thu-1-suc-manh-tu-dau-tab-ssd",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -13194,7 +13254,8 @@
    "190-tra-cuu-dia-danh-di-den-dich-chuyen-den",
    "240-ban-2-1-uoc-luong-tran-bang-chinh-ham-cu",
    "280-ban-7-4-0-kiem-tra-luoi-kinh-mach",
-   "410-tim-san-do-nhom-tu-dong"
+   "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -13587,7 +13648,8 @@
   "vi": "Tìm tông môn khác (chỉ xem)",
   "loai": "co_dinh",
   "manh": [
-   "160-7-17-4-thu-27-bao-kho-bo-nen-doi-voi-n-c"
+   "160-7-17-4-thu-27-bao-kho-bo-nen-doi-voi-n-c",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -14538,6 +14600,7 @@
    "170-ban-2-0-cac-tinh-nang-moi",
    "390-auto-reroll-tu-chat-linh-can-the-chat",
    "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab",
    "430-thu-34-tim-trong-mod-nut-o-thanh-tren"
   ]
  },
@@ -16414,6 +16477,7 @@
   "loai": "co_dinh",
   "manh": [
    "170-ban-2-0-cac-tinh-nang-moi",
+   "250-7-17-4-thu-33-do-suc-doi-hinh-linh-thu-r",
    "410-tim-san-do-nhom-tu-dong",
    "420-ke-hoach-di-nhom-tra-cuu-canh-ban-do"
   ]
@@ -16905,7 +16969,8 @@
   "vi": "Chế Tạo Gộp",
   "loai": "co_dinh",
   "manh": [
-   "180-8-17-3-thu-18-che-tao-gop-the-dau-tab-lu"
+   "180-8-17-3-thu-18-che-tao-gop-the-dau-tab-lu",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -17919,7 +17984,8 @@
   "vi": "Gợi Ý Pháp Khí Làm Bản Mệnh",
   "loai": "co_dinh",
   "manh": [
-   "180-8-17-3-thu-18-che-tao-gop-the-dau-tab-lu"
+   "180-8-17-3-thu-18-che-tao-gop-the-dau-tab-lu",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -18576,7 +18642,8 @@
   "vi": "Món Trong Túi Tế Luyện Được",
   "loai": "co_dinh",
   "manh": [
-   "180-8-17-3-thu-18-che-tao-gop-the-dau-tab-lu"
+   "180-8-17-3-thu-18-che-tao-gop-the-dau-tab-lu",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -18793,7 +18860,8 @@
   "vi": "Cách Bản Mệnh Lớn Lên",
   "loai": "co_dinh",
   "manh": [
-   "180-8-17-3-thu-18-che-tao-gop-the-dau-tab-lu"
+   "180-8-17-3-thu-18-che-tao-gop-the-dau-tab-lu",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -18877,7 +18945,8 @@
   "vi": "Bảng Văn Và Hiệu Quả",
   "loai": "co_dinh",
   "manh": [
-   "180-8-17-3-thu-18-che-tao-gop-the-dau-tab-lu"
+   "180-8-17-3-thu-18-che-tao-gop-the-dau-tab-lu",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -19684,7 +19753,8 @@
   "manh": [
    "190-tra-cuu-dia-danh-di-den-dich-chuyen-den",
    "300-tra-cuu-vat-pham-quai-vat",
-   "410-tim-san-do-nhom-tu-dong"
+   "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -20072,7 +20142,8 @@
   "vi": "Tra Cứu Địa Danh",
   "loai": "co_dinh",
   "manh": [
-   "190-tra-cuu-dia-danh-di-den-dich-chuyen-den"
+   "190-tra-cuu-dia-danh-di-den-dich-chuyen-den",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -21336,7 +21407,8 @@
   "vi": "Đại Bí Cảnh · Triều Khư",
   "loai": "co_dinh",
   "manh": [
-   "210-tra-cuu-bi-canh-tab-tbc-ban-8-17-3-thu-1"
+   "210-tra-cuu-bi-canh-tab-tbc-ban-8-17-3-thu-1",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -21385,7 +21457,8 @@
   "vi": "Cẩm Nang Bí Cảnh",
   "loai": "co_dinh",
   "manh": [
-   "210-tra-cuu-bi-canh-tab-tbc-ban-8-17-3-thu-1"
+   "210-tra-cuu-bi-canh-tab-tbc-ban-8-17-3-thu-1",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -21399,7 +21472,8 @@
   "vi": "Bí Cảnh Trên Bản Đồ",
   "loai": "co_dinh",
   "manh": [
-   "210-tra-cuu-bi-canh-tab-tbc-ban-8-17-3-thu-1"
+   "210-tra-cuu-bi-canh-tab-tbc-ban-8-17-3-thu-1",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -21509,7 +21583,8 @@
   "manh": [
    "210-tra-cuu-bi-canh-tab-tbc-ban-8-17-3-thu-1",
    "390-auto-reroll-tu-chat-linh-can-the-chat",
-   "410-tim-san-do-nhom-tu-dong"
+   "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -22920,7 +22995,8 @@
   "vi": "Mod Khác Đang Chạy",
   "loai": "co_dinh",
   "manh": [
-   "220-xuat-du-lieu-game-ra-excel-7-17-4-thu-37"
+   "220-xuat-du-lieu-game-ra-excel-7-17-4-thu-37",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -24388,7 +24464,8 @@
   "vi": "Chuyển Máy",
   "loai": "co_dinh",
   "manh": [
-   "230-tab-he-thong-7-17-4-thu-41"
+   "230-tab-he-thong-7-17-4-thu-41",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -24589,7 +24666,8 @@
   "vi": "Sao Lưu Kiếp",
   "loai": "co_dinh",
   "manh": [
-   "230-tab-he-thong-7-17-4-thu-41"
+   "230-tab-he-thong-7-17-4-thu-41",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -24683,7 +24761,8 @@
   "vi": "Giao Diện & Mắt",
   "loai": "co_dinh",
   "manh": [
-   "230-tab-he-thong-7-17-4-thu-41"
+   "230-tab-he-thong-7-17-4-thu-41",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -25020,7 +25099,8 @@
   "vi": "Ẩn Mục",
   "loai": "co_dinh",
   "manh": [
-   "230-tab-he-thong-7-17-4-thu-41"
+   "230-tab-he-thong-7-17-4-thu-41",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -25059,6 +25139,20 @@
   ]
  },
  {
+  "vi": "Nhóm Facebook",
+  "loai": "co_dinh",
+  "manh": [
+   "230-tab-he-thong-7-17-4-thu-41"
+  ]
+ },
+ {
+  "vi": "Góp ý Discord",
+  "loai": "co_dinh",
+  "manh": [
+   "230-tab-he-thong-7-17-4-thu-41"
+  ]
+ },
+ {
   "vi": "Ủng hộ người làm Tool",
   "loai": "co_dinh",
   "manh": [
@@ -25080,7 +25174,63 @@
   ]
  },
  {
+  "vi": "Ủng hộ tác giả game",
+  "loai": "co_dinh",
+  "manh": [
+   "230-tab-he-thong-7-17-4-thu-41"
+  ]
+ },
+ {
+  "vi": "Mở bảng ủng hộ của chính game Vạn Kiếp Tu Tiên (Hải Quân, Bấc Team).",
+  "loai": "co_dinh",
+  "manh": [
+   "230-tab-he-thong-7-17-4-thu-41"
+  ]
+ },
+ {
+  "vi": "Cảm ơn",
+  "loai": "co_dinh",
+  "manh": [
+   "230-tab-he-thong-7-17-4-thu-41"
+  ]
+ },
+ {
+  "vi": "Hải Quân · Bấc Team: làm ra game Vạn Kiếp Tu Tiên và mở cửa cho mod.",
+  "loai": "co_dinh",
+  "manh": [
+   "230-tab-he-thong-7-17-4-thu-41"
+  ]
+ },
+ {
+  "vi": "Minhndt3: tác giả khởi đầu của Tool này.",
+  "loai": "co_dinh",
+  "manh": [
+   "230-tab-he-thong-7-17-4-thu-41"
+  ]
+ },
+ {
+  "vi": "Các đạo hữu đã góp ý và thử lỗi giúp Tool tốt dần.",
+  "loai": "co_dinh",
+  "manh": [
+   "230-tab-he-thong-7-17-4-thu-41"
+  ]
+ },
+ {
+  "vi": "Tool chạy trong máy bạn; chỉ gửi dữ liệu khi bạn bấm Báo lỗi.",
+  "loai": "co_dinh",
+  "manh": [
+   "230-tab-he-thong-7-17-4-thu-41"
+  ]
+ },
+ {
   "vi": "Tool do Minhndt3 khởi đầu, nay được tiếp tục phát triển và cập nhật.",
+  "loai": "co_dinh",
+  "manh": [
+   "230-tab-he-thong-7-17-4-thu-41"
+  ]
+ },
+ {
+  "vi": "Mở ở màn đầu game: nút Ủng hộ tác giả",
   "loai": "co_dinh",
   "manh": [
    "230-tab-he-thong-7-17-4-thu-41"
@@ -25178,6 +25328,34 @@
   ]
  },
  {
+  "vi": "Có thể do mod {0}",
+  "loai": "mau",
+  "manh": [
+   "230-tab-he-thong-7-17-4-thu-41"
+  ]
+ },
+ {
+  "vi": "Bật lại việc này",
+  "loai": "co_dinh",
+  "manh": [
+   "230-tab-he-thong-7-17-4-thu-41"
+  ]
+ },
+ {
+  "vi": "Việc chạy ngầm đã tự tắt ({0})",
+  "loai": "mau",
+  "manh": [
+   "230-tab-he-thong-7-17-4-thu-41"
+  ]
+ },
+ {
+  "vi": "Mỗi việc dưới đây báo lỗi liên tiếp nên Tool tạm tắt riêng nó (các tính năng khác vẫn chạy). Bấm Bật lại việc này để thử lần nữa; vẫn lỗi thì chép dán kèm báo lỗi.",
+  "loai": "co_dinh",
+  "manh": [
+   "230-tab-he-thong-7-17-4-thu-41"
+  ]
+ },
+ {
   "vi": "Chép danh sách lỗi",
   "loai": "co_dinh",
   "manh": [
@@ -25195,7 +25373,8 @@
   "vi": "Báo Lỗi / Góp Ý",
   "loai": "co_dinh",
   "manh": [
-   "230-tab-he-thong-7-17-4-thu-41"
+   "230-tab-he-thong-7-17-4-thu-41",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -25270,6 +25449,13 @@
  },
  {
   "vi": "Tên Discord để mình trả lời (để trống thì không hỏi lại / trả lời bạn được)",
+  "loai": "co_dinh",
+  "manh": [
+   "230-tab-he-thong-7-17-4-thu-41"
+  ]
+ },
+ {
+  "vi": "Đã bật lại",
   "loai": "co_dinh",
   "manh": [
    "230-tab-he-thong-7-17-4-thu-41"
@@ -27479,7 +27665,8 @@
   "vi": "📖 Hướng Dẫn Ngự Linh: Chọn & Nuôi",
   "loai": "co_dinh",
   "manh": [
-   "240-ban-2-1-uoc-luong-tran-bang-chinh-ham-cu"
+   "240-ban-2-1-uoc-luong-tran-bang-chinh-ham-cu",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -27563,7 +27750,8 @@
   "vi": "🐾 Wiki Ngự Linh",
   "loai": "co_dinh",
   "manh": [
-   "240-ban-2-1-uoc-luong-tran-bang-chinh-ham-cu"
+   "240-ban-2-1-uoc-luong-tran-bang-chinh-ham-cu",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -28434,6 +28622,13 @@
   ]
  },
  {
+  "vi": "Tìm ở Tìm & Săn Đồ",
+  "loai": "co_dinh",
+  "manh": [
+   "250-7-17-4-thu-33-do-suc-doi-hinh-linh-thu-r"
+  ]
+ },
+ {
   "vi": "· liệu: {0}",
   "loai": "mau",
   "manh": [
@@ -28663,7 +28858,8 @@
   "vi": "Lò Áp · Luyện",
   "loai": "co_dinh",
   "manh": [
-   "250-7-17-4-thu-33-do-suc-doi-hinh-linh-thu-r"
+   "250-7-17-4-thu-33-do-suc-doi-hinh-linh-thu-r",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -28987,7 +29183,8 @@
   "vi": "Lời Khuyên Cả Đàn",
   "loai": "co_dinh",
   "manh": [
-   "250-7-17-4-thu-33-do-suc-doi-hinh-linh-thu-r"
+   "250-7-17-4-thu-33-do-suc-doi-hinh-linh-thu-r",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -29036,7 +29233,8 @@
   "vi": "🐾 Linh Vật Của Tôi",
   "loai": "co_dinh",
   "manh": [
-   "250-7-17-4-thu-33-do-suc-doi-hinh-linh-thu-r"
+   "250-7-17-4-thu-33-do-suc-doi-hinh-linh-thu-r",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -29127,7 +29325,8 @@
   "vi": "Sinh Vật Có Thể Ngự",
   "loai": "co_dinh",
   "manh": [
-   "250-7-17-4-thu-33-do-suc-doi-hinh-linh-thu-r"
+   "250-7-17-4-thu-33-do-suc-doi-hinh-linh-thu-r",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -29296,7 +29495,8 @@
   "vi": "Vật Phẩm Ngự Linh",
   "loai": "co_dinh",
   "manh": [
-   "250-7-17-4-thu-33-do-suc-doi-hinh-linh-thu-r"
+   "250-7-17-4-thu-33-do-suc-doi-hinh-linh-thu-r",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -29459,7 +29659,8 @@
   "vi": "★ Đang Quan Tâm",
   "loai": "co_dinh",
   "manh": [
-   "260-quan-tam-su-kien-8-5-1-thu-1-ghi-chu-ke"
+   "260-quan-tam-su-kien-8-5-1-thu-1-ghi-chu-ke",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -29564,7 +29765,8 @@
   "vi": "Cơ Duyên Ngự Linh",
   "loai": "co_dinh",
   "manh": [
-   "260-quan-tam-su-kien-8-5-1-thu-1-ghi-chu-ke"
+   "260-quan-tam-su-kien-8-5-1-thu-1-ghi-chu-ke",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -31616,7 +31818,8 @@
   "vi": "Ô màu nào dùng được hệ nào",
   "loai": "co_dinh",
   "manh": [
-   "270-ban-6-14-phuong-an-huong-build-doi-chieu"
+   "270-ban-6-14-phuong-an-huong-build-doi-chieu",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -32216,7 +32419,8 @@
   "vi": "Quét Kỹ Năng Trước Khi Xếp",
   "loai": "co_dinh",
   "manh": [
-   "270-ban-6-14-phuong-an-huong-build-doi-chieu"
+   "270-ban-6-14-phuong-an-huong-build-doi-chieu",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -32454,7 +32658,8 @@
   "vi": "Kiểm Tra Lưới Kinh Mạch",
   "loai": "co_dinh",
   "manh": [
-   "280-ban-7-4-0-kiem-tra-luoi-kinh-mach"
+   "280-ban-7-4-0-kiem-tra-luoi-kinh-mach",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -32711,14 +32916,16 @@
   "vi": "Màu Ô Đang Thông",
   "loai": "co_dinh",
   "manh": [
-   "280-ban-7-4-0-kiem-tra-luoi-kinh-mach"
+   "280-ban-7-4-0-kiem-tra-luoi-kinh-mach",
+   "425-chi-muc-the-tab"
   ]
  },
  {
   "vi": "Món Mạnh Nhất Trên Lưới",
   "loai": "co_dinh",
   "manh": [
-   "280-ban-7-4-0-kiem-tra-luoi-kinh-mach"
+   "280-ban-7-4-0-kiem-tra-luoi-kinh-mach",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -32846,7 +33053,8 @@
   "loai": "co_dinh",
   "manh": [
    "280-ban-7-4-0-kiem-tra-luoi-kinh-mach",
-   "290-ban-7-17-4-thu-13-lo-trinh-theo-canh-gio"
+   "290-ban-7-17-4-thu-13-lo-trinh-theo-canh-gio",
+   "370-auto-buon-ban"
   ]
  },
  {
@@ -35918,7 +36126,8 @@
   "loai": "co_dinh",
   "manh": [
    "290-ban-7-17-4-thu-13-lo-trinh-theo-canh-gio",
-   "360-auto-kinh-mach"
+   "360-auto-kinh-mach",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -36019,7 +36228,8 @@
   "loai": "co_dinh",
   "manh": [
    "290-ban-7-17-4-thu-13-lo-trinh-theo-canh-gio",
-   "380-7-17-4-thu-30-auto-dau-gia-bang-nha-dau"
+   "380-7-17-4-thu-30-auto-dau-gia-bang-nha-dau",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -36027,14 +36237,16 @@
   "loai": "co_dinh",
   "manh": [
    "290-ban-7-17-4-thu-13-lo-trinh-theo-canh-gio",
-   "380-7-17-4-thu-30-auto-dau-gia-bang-nha-dau"
+   "380-7-17-4-thu-30-auto-dau-gia-bang-nha-dau",
+   "425-chi-muc-the-tab"
   ]
  },
  {
   "vi": "Xếp Theo Cảnh Giới Và Bộ Lọc Đồ",
   "loai": "co_dinh",
   "manh": [
-   "290-ban-7-17-4-thu-13-lo-trinh-theo-canh-gio"
+   "290-ban-7-17-4-thu-13-lo-trinh-theo-canh-gio",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -36048,7 +36260,8 @@
   "vi": "Xếp Kinh Mạch Theo Hướng Này",
   "loai": "co_dinh",
   "manh": [
-   "290-ban-7-17-4-thu-13-lo-trinh-theo-canh-gio"
+   "290-ban-7-17-4-thu-13-lo-trinh-theo-canh-gio",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -36069,7 +36282,8 @@
   "vi": "Hướng Build Khả Dụng (Quét Từ Game)",
   "loai": "co_dinh",
   "manh": [
-   "290-ban-7-17-4-thu-13-lo-trinh-theo-canh-gio"
+   "290-ban-7-17-4-thu-13-lo-trinh-theo-canh-gio",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -36160,7 +36374,8 @@
   "vi": "Luật Chung (Đọc Từ Code Game)",
   "loai": "co_dinh",
   "manh": [
-   "290-ban-7-17-4-thu-13-lo-trinh-theo-canh-gio"
+   "290-ban-7-17-4-thu-13-lo-trinh-theo-canh-gio",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -37501,7 +37716,8 @@
   "loai": "co_dinh",
   "manh": [
    "300-tra-cuu-vat-pham-quai-vat",
-   "410-tim-san-do-nhom-tu-dong"
+   "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -38431,7 +38647,8 @@
   "loai": "co_dinh",
   "manh": [
    "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha",
-   "320-su-kien-tra-cuu-tab-su-kien-trong-nhom-t"
+   "320-su-kien-tra-cuu-tab-su-kien-trong-nhom-t",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -42550,6 +42767,13 @@
   ]
  },
  {
+  "vi": "· {0} năm",
+  "loai": "mau",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
   "vi": "Hỏa hầu: ổn = chắc tay (an toàn), thường, liều = được nhiều mà dễ hỏng (nghề đốt thọ nguyên khi dùng liều)",
   "loai": "co_dinh",
   "manh": [
@@ -44964,6 +45188,13 @@
   ]
  },
  {
+  "vi": "Gọn: chỉ giữ thưởng chắc chắn, cái hại, đối thủ mạnh, tỉ lệ bại cao",
+  "loai": "co_dinh",
+  "manh": [
+   "320-su-kien-tra-cuu-tab-su-kien-trong-nhom-t"
+  ]
+ },
+ {
   "vi": "Auto Sự Kiện:",
   "loai": "co_dinh",
   "manh": [
@@ -45345,6 +45576,20 @@
  },
  {
   "vi": "dòng nhỏ dưới mỗi nút trong cửa sổ sự kiện và khung Sự kiện ở đây",
+  "loai": "co_dinh",
+  "manh": [
+   "320-su-kien-tra-cuu-tab-su-kien-trong-nhom-t"
+  ]
+ },
+ {
+  "vi": "Gọn",
+  "loai": "co_dinh",
+  "manh": [
+   "320-su-kien-tra-cuu-tab-su-kien-trong-nhom-t"
+  ]
+ },
+ {
+  "vi": "chỉ thưởng chắc chắn, cái hại, đối thủ mạnh, tỉ lệ bại cao",
   "loai": "co_dinh",
   "manh": [
    "320-su-kien-tra-cuu-tab-su-kien-trong-nhom-t"
@@ -45998,6 +46243,13 @@
   ]
  },
  {
+  "vi": "tỉ lệ thành {0}%",
+  "loai": "mau",
+  "manh": [
+   "330-su-kien-doi-chieu-ket-qua-that-7-13-0-th"
+  ]
+ },
+ {
   "vi": "thành{0}:",
   "loai": "mau",
   "manh": [
@@ -46076,6 +46328,13 @@
  },
  {
   "vi": "Không liệt kê được: {0}",
+  "loai": "mau",
+  "manh": [
+   "330-su-kien-doi-chieu-ket-qua-that-7-13-0-th"
+  ]
+ },
+ {
+  "vi": "đã gặp {0} lần, chạm để xem",
   "loai": "mau",
   "manh": [
    "330-su-kien-doi-chieu-ket-qua-that-7-13-0-th"
@@ -48365,7 +48624,22 @@
   "manh": [
    "350-vuc-vo-nhai-uyen-danh-thu-tung-tang-7-17",
    "410-tim-san-do-nhom-tu-dong",
-   "420-ke-hoach-di-nhom-tra-cuu-canh-ban-do"
+   "420-ke-hoach-di-nhom-tra-cuu-canh-ban-do",
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Tự Phá Bình Cảnh",
+  "loai": "co_dinh",
+  "manh": [
+   "350-vuc-vo-nhai-uyen-danh-thu-tung-tang-7-17"
+  ]
+ },
+ {
+  "vi": "Đã tắt hết Auto",
+  "loai": "co_dinh",
+  "manh": [
+   "350-vuc-vo-nhai-uyen-danh-thu-tung-tang-7-17"
   ]
  },
  {
@@ -48378,6 +48652,13 @@
  {
   "vi": "· nền {0}",
   "loai": "mau",
+  "manh": [
+   "350-vuc-vo-nhai-uyen-danh-thu-tung-tang-7-17"
+  ]
+ },
+ {
+  "vi": "⏹ Tắt hết auto",
+  "loai": "co_dinh",
   "manh": [
    "350-vuc-vo-nhai-uyen-danh-thu-tung-tang-7-17"
   ]
@@ -48397,7 +48678,21 @@
   ]
  },
  {
-  "vi": "Auto đi lại chỉ chạy một cái mỗi lúc vì nhân vật chỉ ở một nơi; Auto nền (Auto Build, Săn Đồ, Auto Sự Kiện) chạy cùng được.",
+  "vi": "Auto đi lại chỉ chạy một cái mỗi lúc vì nhân vật chỉ ở một nơi; Auto nền (Auto Build, Săn Đồ, Auto Sự Kiện, thu linh điền, phá bình cảnh) chạy cùng được.",
+  "loai": "co_dinh",
+  "manh": [
+   "350-vuc-vo-nhai-uyen-danh-thu-tung-tang-7-17"
+  ]
+ },
+ {
+  "vi": "Lần trước Auto Săn Yêu còn đang chạy khi bạn thoát. Săn tiếp?",
+  "loai": "co_dinh",
+  "manh": [
+   "350-vuc-vo-nhai-uyen-danh-thu-tung-tang-7-17"
+  ]
+ },
+ {
+  "vi": "Săn tiếp",
   "loai": "co_dinh",
   "manh": [
    "350-vuc-vo-nhai-uyen-danh-thu-tung-tang-7-17"
@@ -50331,6 +50626,34 @@
   ]
  },
  {
+  "vi": "Thứ Tự Uống Đan Chữa Thương",
+  "loai": "co_dinh",
+  "manh": [
+   "370-auto-buon-ban"
+  ]
+ },
+ {
+  "vi": "Nhỏ trước, lớn sau",
+  "loai": "co_dinh",
+  "manh": [
+   "370-auto-buon-ban"
+  ]
+ },
+ {
+  "vi": "Lớn trước, nhỏ sau",
+  "loai": "co_dinh",
+  "manh": [
+   "370-auto-buon-ban"
+  ]
+ },
+ {
+  "vi": "Phẩm Đan Tối Đa",
+  "loai": "co_dinh",
+  "manh": [
+   "370-auto-buon-ban"
+  ]
+ },
+ {
   "vi": "Gặp Loại Quái Không Tích",
   "loai": "co_dinh",
   "manh": [
@@ -52136,7 +52459,8 @@
   "vi": "Lịch Đấu Giá Sắp Tới",
   "loai": "co_dinh",
   "manh": [
-   "380-7-17-4-thu-30-auto-dau-gia-bang-nha-dau"
+   "380-7-17-4-thu-30-auto-dau-gia-bang-nha-dau",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -52193,7 +52517,8 @@
   "vi": "Nhà Đấu Giá Đã Biết",
   "loai": "co_dinh",
   "manh": [
-   "380-7-17-4-thu-30-auto-dau-gia-bang-nha-dau"
+   "380-7-17-4-thu-30-auto-dau-gia-bang-nha-dau",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -52214,7 +52539,8 @@
   "vi": "Thế Cục Đang Biết",
   "loai": "co_dinh",
   "manh": [
-   "380-7-17-4-thu-30-auto-dau-gia-bang-nha-dau"
+   "380-7-17-4-thu-30-auto-dau-gia-bang-nha-dau",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -53446,7 +53772,8 @@
   "loai": "co_dinh",
   "manh": [
    "390-auto-reroll-tu-chat-linh-can-the-chat",
-   "410-tim-san-do-nhom-tu-dong"
+   "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -53460,7 +53787,8 @@
   "vi": "Giải Thích Thiên Mệnh",
   "loai": "co_dinh",
   "manh": [
-   "390-auto-reroll-tu-chat-linh-can-the-chat"
+   "390-auto-reroll-tu-chat-linh-can-the-chat",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -53544,7 +53872,8 @@
   "vi": "Xem Mô Tả Các Thể Chất",
   "loai": "co_dinh",
   "manh": [
-   "390-auto-reroll-tu-chat-linh-can-the-chat"
+   "390-auto-reroll-tu-chat-linh-can-the-chat",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -53593,7 +53922,8 @@
   "vi": "Chọn Mục Muốn Mua",
   "loai": "co_dinh",
   "manh": [
-   "390-auto-reroll-tu-chat-linh-can-the-chat"
+   "390-auto-reroll-tu-chat-linh-can-the-chat",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -53643,7 +53973,8 @@
   "loai": "co_dinh",
   "manh": [
    "390-auto-reroll-tu-chat-linh-can-the-chat",
-   "410-tim-san-do-nhom-tu-dong"
+   "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -54564,7 +54895,8 @@
   "vi": "Phái Của Bạn",
   "loai": "co_dinh",
   "manh": [
-   "400-luu-phai-dao-thong-nhom-dot-pha"
+   "400-luu-phai-dao-thong-nhom-dot-pha",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -54634,7 +54966,8 @@
   "vi": "Khuyến Cáo Cho Bạn",
   "loai": "co_dinh",
   "manh": [
-   "400-luu-phai-dao-thong-nhom-dot-pha"
+   "400-luu-phai-dao-thong-nhom-dot-pha",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -54676,7 +55009,8 @@
   "vi": "Các Phái Và Ảnh Hưởng",
   "loai": "co_dinh",
   "manh": [
-   "400-luu-phai-dao-thong-nhom-dot-pha"
+   "400-luu-phai-dao-thong-nhom-dot-pha",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -55482,28 +55816,32 @@
   "vi": "Linh Căn Của Bạn",
   "loai": "co_dinh",
   "manh": [
-   "400-luu-phai-dao-thong-nhom-dot-pha"
+   "400-luu-phai-dao-thong-nhom-dot-pha",
+   "425-chi-muc-the-tab"
   ]
  },
  {
   "vi": "Hệ Biến Dị",
   "loai": "co_dinh",
   "manh": [
-   "400-luu-phai-dao-thong-nhom-dot-pha"
+   "400-luu-phai-dao-thong-nhom-dot-pha",
+   "425-chi-muc-the-tab"
   ]
  },
  {
   "vi": "Các Phẩm Linh Căn",
   "loai": "co_dinh",
   "manh": [
-   "400-luu-phai-dao-thong-nhom-dot-pha"
+   "400-luu-phai-dao-thong-nhom-dot-pha",
+   "425-chi-muc-the-tab"
   ]
  },
  {
   "vi": "Tra Cứu Bộ Món",
   "loai": "co_dinh",
   "manh": [
-   "400-luu-phai-dao-thong-nhom-dot-pha"
+   "400-luu-phai-dao-thong-nhom-dot-pha",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -56820,7 +57158,8 @@
   "vi": "Tìm Đồ",
   "loai": "co_dinh",
   "manh": [
-   "410-tim-san-do-nhom-tu-dong"
+   "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -57096,7 +57435,8 @@
   "vi": "Chợ Ngập Hàng",
   "loai": "co_dinh",
   "manh": [
-   "410-tim-san-do-nhom-tu-dong"
+   "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -57201,56 +57541,64 @@
   "vi": "Căn Cốt Vĩnh Viễn",
   "loai": "co_dinh",
   "manh": [
-   "410-tim-san-do-nhom-tu-dong"
+   "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab"
   ]
  },
  {
   "vi": "Mở Xuất Thân",
   "loai": "co_dinh",
   "manh": [
-   "410-tim-san-do-nhom-tu-dong"
+   "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab"
   ]
  },
  {
   "vi": "Lộ Phí Qua Sông (Dùng Một Kiếp)",
   "loai": "co_dinh",
   "manh": [
-   "410-tim-san-do-nhom-tu-dong"
+   "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab"
   ]
  },
  {
   "vi": "Phẩm Chất",
   "loai": "co_dinh",
   "manh": [
-   "410-tim-san-do-nhom-tu-dong"
+   "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab"
   ]
  },
  {
   "vi": "Trúc Cơ Theo Nước",
   "loai": "co_dinh",
   "manh": [
-   "410-tim-san-do-nhom-tu-dong"
+   "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab"
   ]
  },
  {
   "vi": "Cách Chết",
   "loai": "co_dinh",
   "manh": [
-   "410-tim-san-do-nhom-tu-dong"
+   "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab"
   ]
  },
  {
   "vi": "Nghề Luyện Chế",
   "loai": "co_dinh",
   "manh": [
-   "410-tim-san-do-nhom-tu-dong"
+   "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab"
   ]
  },
  {
   "vi": "Bảo Lục",
   "loai": "co_dinh",
   "manh": [
-   "410-tim-san-do-nhom-tu-dong"
+   "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -57453,7 +57801,8 @@
   "vi": "Điểm Luân Hồi",
   "loai": "co_dinh",
   "manh": [
-   "410-tim-san-do-nhom-tu-dong"
+   "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -57649,7 +57998,8 @@
   "vi": "Dự Tính Điểm Luân Hồi",
   "loai": "co_dinh",
   "manh": [
-   "410-tim-san-do-nhom-tu-dong"
+   "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -57719,7 +58069,8 @@
   "vi": "Sẽ Mua Được Thêm",
   "loai": "co_dinh",
   "manh": [
-   "410-tim-san-do-nhom-tu-dong"
+   "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -57740,7 +58091,8 @@
   "vi": "Xem Bí Mật (Lộ Cốt Truyện)",
   "loai": "co_dinh",
   "manh": [
-   "410-tim-san-do-nhom-tu-dong"
+   "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -57824,14 +58176,16 @@
   "vi": "Bảng Hiện Tại",
   "loai": "co_dinh",
   "manh": [
-   "410-tim-san-do-nhom-tu-dong"
+   "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab"
   ]
  },
  {
   "vi": "Nếu Bảng Cập Nhật Ngay Bây Giờ",
   "loai": "co_dinh",
   "manh": [
-   "410-tim-san-do-nhom-tu-dong"
+   "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -57992,7 +58346,8 @@
   "vi": "Danh Sách",
   "loai": "co_dinh",
   "manh": [
-   "410-tim-san-do-nhom-tu-dong"
+   "410-tim-san-do-nhom-tu-dong",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -58454,7 +58809,8 @@
   "vi": "Tìm Chỗ Linh Khí",
   "loai": "co_dinh",
   "manh": [
-   "420-ke-hoach-di-nhom-tra-cuu-canh-ban-do"
+   "420-ke-hoach-di-nhom-tra-cuu-canh-ban-do",
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -59321,7 +59677,7 @@
   ]
  },
  {
-  "vi": "Linh điền ở {0} có {1} luống đã chín: về thu (Tiền → Linh điền có nút Đi Đến).",
+  "vi": "Linh điền ở {0} có {1} luống đã chín: về thu ({2} → Linh điền có nút Đi Đến).",
   "loai": "mau",
   "manh": [
    "420-ke-hoach-di-nhom-tra-cuu-canh-ban-do"
@@ -59447,6 +59803,27 @@
   ]
  },
  {
+  "vi": "Đã thu {0} luống linh điền",
+  "loai": "mau",
+  "manh": [
+   "420-ke-hoach-di-nhom-tra-cuu-canh-ban-do"
+  ]
+ },
+ {
+  "vi": "Tự thu linh điền khi đứng ở động phủ mà luống đã chín",
+  "loai": "co_dinh",
+  "manh": [
+   "420-ke-hoach-di-nhom-tra-cuu-canh-ban-do"
+  ]
+ },
+ {
+  "vi": "(mặc định tắt; không thu khi đang trận / sự kiện; game chỉ cho thu tại động phủ)",
+  "loai": "co_dinh",
+  "manh": [
+   "420-ke-hoach-di-nhom-tra-cuu-canh-ban-do"
+  ]
+ },
+ {
   "vi": "Dọn kho",
   "loai": "co_dinh",
   "manh": [
@@ -59465,6 +59842,810 @@
   "loai": "co_dinh",
   "manh": [
    "420-ke-hoach-di-nhom-tra-cuu-canh-ban-do"
+  ]
+ },
+ {
+  "vi": "Cảnh Báo",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Cách Tích Điểm",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Sư Môn",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Cơ Duyên Sắp Hết Hạn",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Độ Mạnh Chung",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Ngưỡng Chỉ Số",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Tẩy Tủy · Thông Mạch",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Tàng Kinh Các (Công Pháp)",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Tông Môn Của Ta",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Nên Mua Gì?",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Bảo Khố (Pháp Khí)",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Đồ Mượn Của Tông",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Đạo Chướng",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Kế Hoạch Tới Đại Viên Mãn",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Chỗ Bế Quan Tốt Nhất Gần Đây",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Hạn Mức Đan Trong Cảnh Giới Này",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Đan Giúp Tu Vi Và Thọ",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Trùng Kết Đạo Cơ · Ôn Dưỡng",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Khảo Hạch Thăng Cấp Tông Môn",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Nhiệm Vụ",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Thử Đánh Quái Bất Kỳ",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Vực Vô Nhai Uyên — Đánh Thử Tuần Này",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Cách Kiếm Linh Thạch",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Đồ Trong Túi Bán Được",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Dọn Kho",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Bán Ở Đâu Lời Nhất",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Linh Điền",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Đồ Đáng Mua Bằng Linh Thạch",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Điểm Của Bạn (Cao Hơn Thì Đỗ Dễ Hơn)",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Tra Cứu Luyện Đan",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Đan Phương Đã Thuộc",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Lên Bậc Luyện Đan Nhanh Nhất",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Tra Cứu Chế Phù",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Công Thức Chế Phù Đã Thuộc",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Lên Bậc Chế Phù Nhanh Nhất",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Tra Cứu Luyện Bảo",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Công Thức Luyện Bảo Đã Thuộc",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Lên Bậc Luyện Bảo Nhanh Nhất",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Tra Cứu Trận Pháp",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Công Thức Trận Pháp Đã Thuộc",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Lên Bậc Trận Pháp Nhanh Nhất",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Việc Đang Nhận",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Bảng Treo Thưởng Quanh Đây",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Đồ Nên Săn (Cả Game)",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Cơ Duyên Và Sự Kiện Trên Bản Đồ",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Đường Đi An Toàn",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Bất Chiết Kiếm",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab",
+   "du-lieu/dibao"
+  ]
+ },
+ {
+  "vi": "Thái Cổ Long Lân",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab",
+   "du-lieu/dibao"
+  ]
+ },
+ {
+  "vi": "Luân Hồi Chân Kinh",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab",
+   "du-lieu/dibao"
+  ]
+ },
+ {
+  "vi": "Toái Thiên Kiếm",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab",
+   "du-lieu/dibao"
+  ]
+ },
+ {
+  "vi": "Cam Lộ Tịnh Bình",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab",
+   "du-lieu/dibao"
+  ]
+ },
+ {
+  "vi": "Tụ Linh Châu",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab",
+   "du-lieu/dibao"
+  ]
+ },
+ {
+  "vi": "Tụ Bảo Bồn",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab",
+   "du-lieu/dibao"
+  ]
+ },
+ {
+  "vi": "Yêu Hoàng Huyết Kinh",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab",
+   "du-lieu/dibao"
+  ]
+ },
+ {
+  "vi": "Tam Sinh Thạch",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab",
+   "du-lieu/dibao"
+  ]
+ },
+ {
+  "vi": "Cửu U Hoàng Hỏa",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab",
+   "du-lieu/dibao"
+  ]
+ },
+ {
+  "vi": "Đoạn Thiên Chiến Kỳ",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab",
+   "du-lieu/dibao"
+  ]
+ },
+ {
+  "vi": "Phong Thiên Ấn",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab",
+   "du-lieu/dibao"
+  ]
+ },
+ {
+  "vi": "Thái Hư Chu",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab",
+   "du-lieu/dibao"
+  ]
+ },
+ {
+  "vi": "Vạn Kiếp Hồn Đăng",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab",
+   "du-lieu/dibao"
+  ]
+ },
+ {
+  "vi": "Càn Khôn Giới",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab",
+   "du-lieu/dibao"
+  ]
+ },
+ {
+  "vi": "Nghịch Mệnh Đan",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab",
+   "du-lieu/dibao"
+  ]
+ },
+ {
+  "vi": "Thần Nông Bách Thảo Kinh",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab",
+   "du-lieu/dibao"
+  ]
+ },
+ {
+  "vi": "Hỗn Nguyên Đan Đỉnh",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab",
+   "du-lieu/dibao"
+  ]
+ },
+ {
+  "vi": "Độ Hồn Linh",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab",
+   "du-lieu/dibao"
+  ]
+ },
+ {
+  "vi": "Chỉ Rơi Từ Boss Hóa Thần",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Cơ Duyên Tích Dần",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Ấp Trứng: Tỉ Lệ Ra Phẩm",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Đo Sức Linh Vật · Gợi Ý Ra Sân",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Bảng Điểm Chi Tiết",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Phương Án",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Ở Hóa Thần Cần Làm Gì",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Trần Chỉ Số Của Game (đọc từ game)",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Đang Xếp Trong Game",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Hai Bộ Kinh Mạch: Bế Quan Và Đánh",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Ô Kinh Mạch Nên Mở",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Lộ Trình Theo Cảnh Giới",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Chép / Dán Kết Quả",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Giải Thích Đạo Lộ Đang Chọn",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Thu Được Theo Nguồn (Kiếp Này)",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Mở Để Kiểm Tra Từng Thế Cục Ghi Việc Gì",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Lộ Trình",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Săn Yêu: Các Bãi Quanh Đây",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Hái Thuốc: Ổ Thuốc Mùa Này",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Từng Món Trên Kinh Mạch",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Kho Dữ Liệu Game (API Sống)",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Chi Tiết Đối Chiếu Lần Này",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Hướng Dẫn & Hỏi Đáp",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Làm Sao Biết Có Bản Mới, Cập Nhật Thế Nào?",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Bản Mình Đang Dùng Là Bản Mấy?",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Chấm Đỏ, Chấm Cam Là Gì?",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Thu Gọn Và Mở Lại Tool?",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Tool Có Khóa Tỉ Thí, Có Gian Lận Không?",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Tân Thủ Và Thành Thạo Khác Gì?",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Auto Nằm Đâu, Tắt Thế Nào?",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Trên Điện Thoại Các Nút Nằm Đâu?",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Gặp Lỗi Thì Làm Gì?",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Cập Nhật Rồi Mà Không Thấy Đổi?",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Cập Nhật",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Khung Mẹo",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Chế Độ Hiển Thị",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Tính Năng Chạy Ngầm",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Tự Kiểm Tra",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab",
+   "430-thu-34-tim-trong-mod-nut-o-thanh-tren"
+  ]
+ },
+ {
+  "vi": "Xuất & Tải",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Phím Tắt",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Ủng Hộ Người Làm Tool",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Cảm Ơn",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Tùy Chọn",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Sự Kiện Bỏ Qua",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Nhật Ký Auto Sự Kiện",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Báo Người Thân Gặp Nạn",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
+  ]
+ },
+ {
+  "vi": "Nên Mời Ai Đồng Hành",
+  "loai": "co_dinh",
+  "manh": [
+   "425-chi-muc-the-tab"
   ]
  },
  {
@@ -59490,6 +60671,13 @@
  },
  {
   "vi": "· đang ẩn",
+  "loai": "co_dinh",
+  "manh": [
+   "430-thu-34-tim-trong-mod-nut-o-thanh-tren"
+  ]
+ },
+ {
+  "vi": "Thẻ Trong Mục",
   "loai": "co_dinh",
   "manh": [
    "430-thu-34-tim-trong-mod-nut-o-thanh-tren"
@@ -67615,13 +68803,6 @@
   ]
  },
  {
-  "vi": "Tự Kiểm Tra",
-  "loai": "co_dinh",
-  "manh": [
-   "430-thu-34-tim-trong-mod-nut-o-thanh-tren"
-  ]
- },
- {
   "vi": "thêm dòng kiểm Bản Mệnh Pháp Bảo: bảng số liệu, chi phí tế luyện và số hàm của game đọc được.",
   "loai": "co_dinh",
   "manh": [
@@ -69475,86 +70656,6 @@
   "nguon": "du-lieu"
  },
  {
-  "vi": "Luân Hồi Chân Kinh",
-  "loai": "co_dinh",
-  "manh": [
-   "du-lieu/dibao"
-  ],
-  "nguon": "du-lieu"
- },
- {
-  "vi": "Nghịch Mệnh Đan",
-  "loai": "co_dinh",
-  "manh": [
-   "du-lieu/dibao"
-  ],
-  "nguon": "du-lieu"
- },
- {
-  "vi": "Yêu Hoàng Huyết Kinh",
-  "loai": "co_dinh",
-  "manh": [
-   "du-lieu/dibao"
-  ],
-  "nguon": "du-lieu"
- },
- {
-  "vi": "Phong Thiên Ấn",
-  "loai": "co_dinh",
-  "manh": [
-   "du-lieu/dibao"
-  ],
-  "nguon": "du-lieu"
- },
- {
-  "vi": "Bất Chiết Kiếm",
-  "loai": "co_dinh",
-  "manh": [
-   "du-lieu/dibao"
-  ],
-  "nguon": "du-lieu"
- },
- {
-  "vi": "Tam Sinh Thạch",
-  "loai": "co_dinh",
-  "manh": [
-   "du-lieu/dibao"
-  ],
-  "nguon": "du-lieu"
- },
- {
-  "vi": "Thái Hư Chu",
-  "loai": "co_dinh",
-  "manh": [
-   "du-lieu/dibao"
-  ],
-  "nguon": "du-lieu"
- },
- {
-  "vi": "Cửu U Hoàng Hỏa",
-  "loai": "co_dinh",
-  "manh": [
-   "du-lieu/dibao"
-  ],
-  "nguon": "du-lieu"
- },
- {
-  "vi": "Thái Cổ Long Lân",
-  "loai": "co_dinh",
-  "manh": [
-   "du-lieu/dibao"
-  ],
-  "nguon": "du-lieu"
- },
- {
-  "vi": "Đoạn Thiên Chiến Kỳ",
-  "loai": "co_dinh",
-  "manh": [
-   "du-lieu/dibao"
-  ],
-  "nguon": "du-lieu"
- },
- {
   "vi": "Nghịch Lân Thuẫn",
   "loai": "co_dinh",
   "manh": [
@@ -69564,78 +70665,6 @@
  },
  {
   "vi": "Thiên Diễn Đan",
-  "loai": "co_dinh",
-  "manh": [
-   "du-lieu/dibao"
-  ],
-  "nguon": "du-lieu"
- },
- {
-  "vi": "Cam Lộ Tịnh Bình",
-  "loai": "co_dinh",
-  "manh": [
-   "du-lieu/dibao"
-  ],
-  "nguon": "du-lieu"
- },
- {
-  "vi": "Thần Nông Bách Thảo Kinh",
-  "loai": "co_dinh",
-  "manh": [
-   "du-lieu/dibao"
-  ],
-  "nguon": "du-lieu"
- },
- {
-  "vi": "Hỗn Nguyên Đan Đỉnh",
-  "loai": "co_dinh",
-  "manh": [
-   "du-lieu/dibao"
-  ],
-  "nguon": "du-lieu"
- },
- {
-  "vi": "Tụ Linh Châu",
-  "loai": "co_dinh",
-  "manh": [
-   "du-lieu/dibao"
-  ],
-  "nguon": "du-lieu"
- },
- {
-  "vi": "Tụ Bảo Bồn",
-  "loai": "co_dinh",
-  "manh": [
-   "du-lieu/dibao"
-  ],
-  "nguon": "du-lieu"
- },
- {
-  "vi": "Độ Hồn Linh",
-  "loai": "co_dinh",
-  "manh": [
-   "du-lieu/dibao"
-  ],
-  "nguon": "du-lieu"
- },
- {
-  "vi": "Vạn Kiếp Hồn Đăng",
-  "loai": "co_dinh",
-  "manh": [
-   "du-lieu/dibao"
-  ],
-  "nguon": "du-lieu"
- },
- {
-  "vi": "Toái Thiên Kiếm",
-  "loai": "co_dinh",
-  "manh": [
-   "du-lieu/dibao"
-  ],
-  "nguon": "du-lieu"
- },
- {
-  "vi": "Càn Khôn Giới",
   "loai": "co_dinh",
   "manh": [
    "du-lieu/dibao"
