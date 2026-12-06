@@ -111,11 +111,11 @@
       el.value = q; el.dispatchEvent(new Event('input', { bubbles: true })); await cho(900);
       return [...document.querySelectorAll(sel)].map((x) => x.textContent.replace(/s+/g, ' '));
     };
-    await ca(SK, 'tab Bí Cảnh: gõ "đoạn tinh phủ" ra Thử Luyện Tháp (khi có nơi đó trên bản đồ)', async () => {
+    await ca(SK, 'tab Bí Cảnh: gõ "đoạn tinh phủ" chỉ ra bí cảnh tên Đoạn Tinh Phủ (loại bí cảnh tùy save)', async () => {
       const tat = document.getElementById('tbc-hop'); if (tat && tat.checked) { tat.click(); await cho(500); }
-      const a = await tim('tbc', 'tbc-q', '#tbc-ds .vk-t tr td', 'đoạn tinh phủ');
+      const a = await tim('tbc', 'tbc-q', '#tbc-ds .vk-t tr', 'đoạn tinh phủ');
       if (!a) return bo('không thấy ô tìm tab Bí Cảnh');
-      return dk(a.length >= 1 && a.every((x) => /Đoạn Tinh Phủ/.test(x)) && a.some((x) => /Thử Luyện Tháp/.test(x)), a.map((x) => x.slice(0, 50)), 'mọi dòng là Đoạn Tinh Phủ · Thử Luyện Tháp');
+      return dk(a.length >= 1 && a.every((x) => /Đoạn Tinh Phủ/.test(x)), a.map((x) => x.slice(0, 50)), 'mọi dòng là Đoạn Tinh Phủ (không còn nơi khác)');
     });
     await ca(SK, 'tab Sự Kiện: gõ "đoạn tinh phủ" không ra "Tĩnh Thất Hậu Viện", có sự kiện Thử Luyện Tháp', async () => {
       const a = await tim('tce', 'tc-q', '#tc-list > details > summary', 'đoạn tinh phủ');
