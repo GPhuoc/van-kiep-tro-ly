@@ -1,4 +1,29 @@
-# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.19.0)
+# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.20.0)
+
+## Bản 8.20.0 · Ủng hộ, Tìm toàn mod, Hé lộ Gọn
+### Tính năng mới
+- **Ủng hộ:** tab con Ủng hộ ở Hệ Thống có QR (nút Lưu ảnh QR), nút Ủng hộ qua PayPal (dùng được ở nước ngoài; bản tiếng Anh/Trung đặt PayPal lên trước), nút Ủng hộ tác giả game mở bảng ủng hộ của chính game, mục Cảm ơn kèm link nhóm Facebook và Discord. Đã kiểm.
+- **Chế độ Tân thủ / Thành thạo:** nút 🌱/🎓 ở thanh trên; Tân thủ chỉ hiện các mục cần cho người mới, đổi lại trong Hệ Thống. Đã kiểm.
+- **Tự thu linh điền:** ô tích ở thẻ Linh điền (Kiếm Lời → Kiếm Linh Thạch), mặc định tắt; đứng ở động phủ có luống chín thì tự thu vào túi. Chưa kiểm.
+- **Hé lộ sự kiện · chế độ Gọn:** dòng gợi ý dưới lựa chọn chỉ giữ thưởng chắc chắn, cái hại, đối thủ mạnh và tỉ lệ thành dưới 50%. Đã kiểm.
+- **Tìm toàn mod:** nút 🔍 tìm được cả tên thẻ trong mọi mục (kể cả mục chưa mở), bấm là tới đúng thẻ; ô Tìm mục bên trái vẫn tìm mục. Đã kiểm.
+- **Mở lại game hỏi Săn tiếp:** đang chạy Auto Săn Yêu mà tải lại trang thì hiện thanh Săn tiếp / Thôi. Đã kiểm.
+
+### Nâng cấp tính năng
+- **Hé lộ sự kiện:** tên đồ tô màu theo phẩm; lựa chọn phải đánh trận nguy hiểm có chip đỏ khó thắng / tử địa; sự kiện gặp từ lần thứ 4 thu gọn thành một dòng, chạm để xem. Chưa kiểm.
+- **Auto:** nút ⏹ Tắt hết auto; Auto Săn Yêu chọn thứ tự uống đan chữa thương (nhỏ trước / lớn trước) và phẩm đan tối đa. Đã kiểm.
+- **Ngự Linh:** liệu tiến hóa còn thiếu có nút Tìm, nhảy sang Tìm & Săn Đồ với tên món điền sẵn. Đã kiểm.
+- **Hệ Thống:** chia tab con Cài đặt / Dữ liệu / Hướng dẫn / Ủng hộ cho dễ tìm. Đã kiểm.
+- **Nút nổi trên điện thoại:** nhỏ lại ở màn hẹp, tự mờ sau vài giây, kéo thả bám mép và nhớ vị trí. Đã kiểm.
+- **Đột Phá · trùng kết:** bảng trùng kết có cột Chạy thử ra và dấu ★ cho kết quả sẽ ra. Đã kiểm.
+- **Chuyển mục nhanh hơn:** bớt tính lại khi chuyển tab, đỡ giật trên save lớn. Đã kiểm.
+- **Bản tiếng Anh / Trung:** dịch thêm rất nhiều chỗ còn sót (Sự Kiện, Ngự Linh, Bản Mệnh, Auto Build, Auto Reroll, Đột Phá, Hướng build…); tên người và tên tông theo ngôn ngữ game; nhãn sự kiện có dấu đúng thay vì chữ không dấu. Đã kiểm.
+- **Chạy cùng mod khác:** một việc chạy ngầm lỗi liên tục thì chỉ việc đó tự tắt, tab Báo Lỗi ghi lại (kèm mod có thể gây lỗi) và có nút Bật lại. Đã kiểm.
+- **Theo bản game 06/12:** chip Luyện thử / Việc nghề hiện thêm số năm khi sự kiện có thời gian cố định. Chưa kiểm.
+
+### Sửa lỗi
+- **Nút dạng link khó đọc:** chữ nút PayPal, Facebook, Discord không còn trùng màu nền. Chưa kiểm.
+- **Lời nhắc linh điền:** Hộp Tin ghi đúng tên mục Kiếm Linh Thạch → Linh điền. Chưa kiểm.
 
 ## Bản 8.19.0 · Tiếng Anh & tiếng Trung
 ### Tính năng mới

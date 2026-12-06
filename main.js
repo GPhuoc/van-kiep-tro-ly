@@ -1,10 +1,10 @@
-/* Vạn Kiếp Tu Tiên Tool · Trợ Lý · Bản Mod 8.19.0
+/* Vạn Kiếp Tu Tiên Tool · Trợ Lý · Bản Mod 8.20.0
  * Viết bởi Minhndt3 và Shgphuoc cùng Kỹ Sư Claude. Mod cho Vạn Kiếp Tu Tiên (apiVersion 1): cài file .zip ở Cấu hình → Mods.
  * Toàn bộ phép tính gọi lõi game qua window.tuTien.core (tên hàm gốc, không dò regex). */
 (function () { // bọc để Nạp lại nhiều lần không báo khai báo trùng
 /* ── Bộ nạp bản tự cập nhật (8.1.0-thu.3): nếu trình duyệt đang giữ bản main.js mới hơn bản cài (lưu ở localStorage) thì chạy bản đó thay cho bản cài.
  * Lỗi / chạy hỏng 2 lần thì đánh dấu hỏng và quay về bản cài. Khóa: mod:van_kiep_tro_ly:cn_* (xem khối TỰ CẬP NHẬT trong ready). */
-const VKX_BAN_CAI = '8.19.0';
+const VKX_BAN_CAI = '8.20.0';
 function vkxSoBan(a, b) { // so X.Y.Z[-thu.N]: >0 nếu a mới hơn b; bản có đuôi -thu.N nhỏ hơn bản không đuôi cùng số
   const p = (v) => { const m = /^(\d+)\.(\d+)\.(\d+)(?:-thu\.(\d+))?/.exec(String(v || '')); return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1e9 : +m[4]] : [0, 0, 0, 0]; };
   const x = p(a), y = p(b);
@@ -150,7 +150,7 @@ function vkxNapBanMoi(tt, mod, chay) { // true = bộ nạp nhận việc chạy
 (window.tuTienMods ??= []).push({
   id: 'van_kiep_tro_ly',
   name: 'Vạn Kiếp Tu Tiên Tool · Trợ Lý',
-  version: '8.19.0',
+  version: '8.20.0',
   author: 'Minhndt3 · Shgphuoc · Kỹ Sư Claude',
   // Đồng tác giả: Minhndt3 & Shgphuoc (ngang hàng).
   apiVersion: 1,
@@ -165,7 +165,7 @@ function vkxNapBanMoi(tt, mod, chay) { // true = bộ nạp nhận việc chạy
     const vkxMoc = (n) => { try { const ms = Math.round(performance.now() - vkxT0); vkxMocL.push(n + " " + ms); if (n === "xong") console.info("[VKX] khởi động", ms + " ms", "(" + vkxMocL.join(" · ") + ")"); } catch (e) { /* bỏ qua */ } };
     try { (function (TT, MOD) { MOD = vkxGhiDk(MOD); // ghi danh sách đăng ký giao diện vào cn_dk (bộ nạp dùng để đăng ký trước)
   var gWin = window;
-  var TOOL_VER = '8.19.0';
+  var TOOL_VER = '8.20.0';
   if (gWin.__vkxMerged) {
     try { gWin.__vkxMerged.open(); } catch (e) {}
     // 8.7.1-thu.6: nạp lại mod không F5 mà số bản khác: bản cũ vẫn chạy (không tự dọn: nhiều listener), nhắc F5 thay vì lặng lẽ mở bản cũ
@@ -198,6 +198,8 @@ function vkxNapBanMoi(tt, mod, chay) { // true = bộ nạp nhận việc chạy
     { id: 'nguoithan', ten: 'Báo người thân gặp nạn', nhom: 'Nhân Vật', nhe: true, nen: true, mo_ta: 'Nghe sự kiện NPC chết và quét người thân trọng thương mỗi khi thời gian trôi, để báo nổi và ghi sổ (mặc định bật, tắt trong thẻ ở tab Nhân Mạch).' },
     { id: 'bc', ten: 'Auto phá bình cảnh', nhom: 'Tự Động', nen: true, auto: true, mo_ta: 'Mỗi 20 giây xem có kẹt ải bình cảnh để dùng đan / yêu tài phá một phần ải (chỉ làm việc khi bạn bật).' },
     { id: 'sd', ten: 'Auto săn đồ', nhom: 'Tự Động', nen: true, auto: true, mo_ta: 'Nghe state và đồng hồ 4 giây để tự mua món săn (chỉ làm việc khi bạn bật).' },
+    { id: 'tdien', ten: 'Tự thu linh điền', nhom: 'Tự Động', nen: true, auto: true, mo_ta: 'Nghe state và đồng hồ 5 giây: đứng ở động phủ mà luống đã chín thì tự thu vào túi (chỉ làm việc khi bạn bật ô ở thẻ Linh điền).' },
+    { id: 'santiep', ten: 'Hỏi săn tiếp khi mở lại game', nhom: 'Tự Động', nhe: true, mo_ta: 'Nếu lần trước thoát game lúc Auto Săn Yêu đang chạy thì hiện thanh hỏi Săn tiếp / Thôi (không tự chạy).' },
     { id: 'skauto', ten: 'Auto Sự Kiện', nhom: 'Tự Động', nen: true, auto: true, mo_ta: 'Nghe state và đồng hồ 4 giây để tự chọn trong sự kiện (chỉ làm việc khi bạn bật).' }
   ];
   const VKX_NEN_KEY = 'mod:van_kiep_tro_ly:tat';
@@ -212,12 +214,29 @@ function vkxNapBanMoi(tt, mod, chay) { // true = bộ nạp nhận việc chạy
     o.ms += ms; if (ms > o.max) o.max = ms;
   }
   function nenDo(id, fn) { const t = performance.now(); try { return fn(); } finally { nenGhi(id, performance.now() - t, false); } } // đo phần nặng thật (chỉ cộng ms, không cộng lần)
+  // 8.19.1-thu.53: một nền ném lỗi quá 3 lần liên tiếp thì tự tắt riêng nền đó (không tắt cả Tool); tab Báo Lỗi liệt kê kèm nút "Bật lại".
+  // Stack lỗi nhắc tới mod khác (đối chiếu tuTien.mods) thì ghi "có thể do mod X".
+  const VKX_TUTAT = {}, VKX_LOI_LIEN = {}, VKX_LOI_NGUONG = 3;
+  function nenLoiLien(id, e) {
+    const n = (VKX_LOI_LIEN[id] = (VKX_LOI_LIEN[id] || 0) + 1);
+    if (n <= VKX_LOI_NGUONG || VKX_TUTAT[id]) return;
+    let mod = '';
+    try {
+      const st = String((e && e.stack) || '').toLowerCase();
+      const o = (typeof modxOthers === 'function' ? modxOthers() : []).find((m) => (m.id && st.includes(String(m.id).toLowerCase())) || (m.name && String(m.name).length > 2 && st.includes(String(m.name).toLowerCase())));
+      if (o) mod = String(o.name || o.id);
+    } catch (x) { /* bỏ qua */ }
+    VKX_TUTAT[id] = { gio: new Date().toLocaleTimeString('vi-VN'), ly: String((e && e.message) || e).slice(0, 200), mod };
+    try { console.warn('[VKX] nền "' + id + '" lỗi ' + n + ' lần liên tiếp, tự tắt' + (mod ? ' (có thể do mod ' + mod + ')' : '')); } catch (x) { /* bỏ qua */ }
+    try { const m = VKX_NEN.find((q) => q.id === id); if (UI && UI.notify) UI.notify('Tool tự tắt tạm "' + (m ? m.ten : id) + '" vì lỗi liên tiếp. Xem tab Báo Lỗi để bật lại.', 6000); } catch (x) { /* bỏ qua */ }
+  }
   function nenBoc(id, fn) {
     const m = VKX_NEN.find((x) => x.id === id);
     return function () {
+      if (VKX_TUTAT[id]) return;
       if (document.hidden && !(m && m.nen)) { nenGhi(id, 0, 'bo'); return; }
       const t = performance.now();
-      try { return fn.apply(this, arguments); } catch (e) { vkxLoi('nền:' + id, e); throw e; } finally { nenGhi(id, performance.now() - t, true); }
+      try { const r = fn.apply(this, arguments); VKX_LOI_LIEN[id] = 0; return r; } catch (e) { vkxLoi('nền:' + id, e); nenLoiLien(id, e); throw e; } finally { nenGhi(id, performance.now() - t, true); }
     };
   }
   // 8.9.2-thu.5: sổ "lỗi Tool đã bắt" (≤ 50 mục, mỗi nhãn chỉ console.warn một lần), hiện ở tab Báo Lỗi
@@ -302,6 +321,9 @@ var MOD_CSS_EXTRA = `
 .vkx-subbar #vkx-tabs { gap:2px; }
 .vkx-subbar #vkx-tabs button { border:0; border-bottom:2px solid transparent; border-radius:0; background:none; padding:7px 10px; font-size:13px; }
 .vkx-subbar #vkx-tabs button.on { background:none; color:var(--acc); border-bottom-color:var(--acc); }
+.vkx-tc { display:flex; gap:6px; margin:0 0 8px; }
+.vkx-tc button { flex:1; border:1px solid var(--line); background:var(--bg2); color:var(--mut); font-weight:600; font-size:12.5px; padding:8px 4px; border-radius:999px; cursor:pointer; }
+.vkx-tc button.on { background:var(--acc); border-color:var(--acc); color:var(--ink); }
 .tc-lk { color:var(--acc2); text-decoration:underline; text-underline-offset:2px; cursor:pointer; }
 .tc-sec { margin-top:8px; font-size:13px; line-height:1.55; }
 .tc-sec > b { display:block; color:var(--acc); font-size:12.5px; margin-bottom:2px; }
@@ -427,6 +449,9 @@ var UI_V7_CSS = `
 table.vk-t { border-radius:12px; }
 table.vk-t th { text-transform:none; letter-spacing:.2px; }
 .vk-btn { font-weight:800; letter-spacing:.2px; }
+/* thẻ <a> kiểu nút: #vkx-win a (màu link) đè .vk-btn → chữ trùng nền; ép lại màu như <button> */
+#vkx-win a.vk-btn, #vkx-win a.vk-btn:link, #vkx-win a.vk-btn:visited, #vkx-win a.vk-btn:hover, #vkx-win a.vk-btn:active { color:var(--ink); text-decoration:none; }
+#vkx-win a.vk-btn.sec, #vkx-win a.vk-btn.sec:link, #vkx-win a.vk-btn.sec:visited, #vkx-win a.vk-btn.sec:hover, #vkx-win a.vk-btn.sec:active { color:var(--txt); }
 .vk-row { gap:10px; }
 #vkx-win input[type=text], #vkx-win input[type=number], #vkx-win select { border-radius:12px; }
 
@@ -520,6 +545,7 @@ table.vk-t th { text-transform:none; letter-spacing:.2px; }
             '<button class="vkx-ib" id="vkx-theme" title="Đổi giao diện">🎨</button>' +
             '<button class="vkx-ib" id="vkx-find" title="Tìm trong mod (tên mục, vật phẩm, quái, địa danh, sự kiện, chữ trong các mục đã mở)" aria-label="Tìm trong mod">🔍</button>' +
             '<button class="vkx-ib" id="vkx-zoom" title="Cỡ giao diện (kéo thanh 50% – 200%)" aria-label="Cỡ giao diện">📐</button>' +
+            '<button class="vkx-ib" id="vkx-che" title="Chế độ Tân thủ / Thành thạo" aria-label="Chế độ Tân thủ / Thành thạo">🎓</button>' +
             '<button class="vkx-ib" id="vkx-log" title="Nhật Ký Cập Nhật" aria-label="Nhật Ký Cập Nhật">📜</button>' +
             '<button class="vkx-ib" id="vkx-tach" title="Tách ra cửa sổ riêng (kéo sang màn hình khác)" aria-label="Tách ra cửa sổ riêng">⧉</button>' +
             '<button class="vkx-ib x" id="vkx-close" title="Thu gọn">✕</button>' +
@@ -568,7 +594,27 @@ table.vk-t th { text-transform:none; letter-spacing:.2px; }
             var tk = { luot: 0, ms: 0, max: 0, node: 0, hit: 0, miss: 0, cham: 0 };
             try { var dl = String(document.documentElement.lang || '').toLowerCase(); dichLang = dl.indexOf('en') === 0 ? 'en' : dl.indexOf('zh') === 0 ? 'zh' : ''; } catch (e) { /* bỏ qua */ }
             try { dichDev = localStorage.getItem('vkx_dev') === '1'; } catch (e) { /* bỏ qua */ }
+            // 8.19.1-thu.13: chữ Việt KHÔNG dấu có trong từ điển (Kim, Trung, Song…, mẫu "mua ×{0}"): dựng khi nạp từ điển; viCo = có chữ có dấu HOẶC có một từ như vậy đứng riêng.
+            var viAsRe = null;
+            function viCo(s) { return DAU_VI.test(s) || (viAsRe !== null && viAsRe.test(s)); }
+            var RE_CJK = /[㐀-鿿豈-﫿　-〿＀-￯]/;
             function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+            // 8.19.1-thu.13: mẫu có các {n} LIỀN NHAU ("Canh giữ: {0}{1}", "Có Thể Thu Phục: {0}{1}{2}{3}": code ghép nhiều biến sát nhau): gộp mỗi dãy thành MỘT phần bắt,
+            // đánh số lại theo thứ tự bắt; chỉ gộp khi bản dịch cũng giữ đúng dãy đó liền nhau (nếu không thì để nguyên). Hết lỗi regex lười chia giữa từ.
+            function gopMau(k, dv) {
+                if (!/{\d+}{\d+}/.test(k)) return null;
+                var toks = k.split(/({\d+})/), k2 = '', nx = 0, lab = {}, dropped = {}, runs = [], cur = null, i;
+                for (i = 0; i < toks.length; i++) {
+                    if (i % 2 === 0) { k2 += toks[i]; continue; }
+                    if (i >= 2 && toks[i - 1] === '' && cur) { cur.push(toks[i]); dropped[toks[i]] = 1; continue; }
+                    lab[toks[i]] = '{' + nx + '}'; k2 += '{' + nx + '}'; nx++; cur = [toks[i]]; runs.push(cur);
+                }
+                var dv2 = dv;
+                for (i = 0; i < runs.length; i++) { if (runs[i].length < 2) continue; var rs = runs[i].join(''); if (dv2.indexOf(rs) < 0) return null; dv2 = dv2.split(rs).join(runs[i][0]); }
+                var bad = false;
+                dv2 = dv2.replace(/{\d+}/g, function (x) { if (dropped[x]) { bad = true; return x; } return lab[x] !== undefined ? lab[x] : x; });
+                return bad ? null : [k2, dv2];
+            }
             function dichDung(d) {
                 co = new Map(); coLow = new Map(); bTruoc = {}; bSau = {}; bKhac = []; nMau = 0; dichCache = new Map(); dichCacheCon = new Map(); nTienTo = 0;
                 var a = d.co_dinh || {}, k;
@@ -576,10 +622,12 @@ table.vk-t th { text-transform:none; letter-spacing:.2px; }
                 var m = d.mau || {};
                 for (k in m) {
                     var dv = m[k]; if (typeof dv !== 'string' || !dv) continue;
-                    var parts = k.split(/\{(\d+)\}/), src = '^', fixed = 0, dai = '';
+                    var kk0 = k, gp = gopMau(k, dv); if (gp) { kk0 = gp[0]; dv = gp[1]; }
+                    var parts = kk0.split(/\{(\d+)\}/), src = '^', fixed = 0, dai = '';
                     for (var i = 0; i < parts.length; i++) {
                         if (i % 2 === 0) { src += escRe(parts[i]).replace(/ /g, '\\s+'); fixed += parts[i].length; if (parts[i].length > dai.length) dai = parts[i]; }
-                        else src += '([\\s\\S]+?)';
+                        // {n} cuối cùng của mẫu có thể rỗng ("năm{2}" khi biến cuối là chuỗi rỗng): cho phép khớp rỗng.
+                        else src += (i === parts.length - 2 && parts[i + 1] === '') ? '([\\s\\S]*?)' : '([\\s\\S]+?)';
                     }
                     var rec, bien = false, chuCd = '';
                     for (var bi = 0; bi < parts.length; bi += 2) {
@@ -609,6 +657,11 @@ table.vk-t th { text-transform:none; letter-spacing:.2px; }
                     if (X.length < 2 || !Y || co.has(X)) continue;
                     co.set(X, Y); nTienTo++; var xl = X.toLowerCase(); if (!coLow.has(xl)) coLow.set(xl, Y);
                 }
+                var asW = {};
+                co.forEach(function (dv3, k3) { if (!DAU_VI.test(k3) && dv3 !== k3 && /[a-z]/.test(k3) && /^[A-Za-zĐ]{2,12}( [A-Za-z]{1,12}){0,2}$/.test(k3)) asW[k3] = 1; });
+                for (k in m) { if (DAU_VI.test(k)) continue; var mw = /^([A-Za-z]{2,12})(?= ?[×:]? ?\{)/.exec(k); if (mw) asW[mw[1]] = 1; }
+                var asL = Object.keys(asW);
+                viAsRe = asL.length ? new RegExp('(?<![\\p{L}\\p{N}_])(?:' + asL.map(escRe).join('|') + ')(?![\\p{L}\\p{N}_])', 'u') : null;
             }
             // Giống tên riêng: <= 4 chữ, chữ nào cũng viết hoa chữ đầu, <= 32 ký tự, không dấu câu.
             function giongTen(tc2) {
@@ -659,7 +712,7 @@ table.vk-t th { text-transform:none; letter-spacing:.2px; }
                     }
                     for (i = 1; i < bm.length && !loai; i++) {
                         var cv = bm[i], tc2 = cv.trim();
-                        if (!tc2 || !/\p{L}/u.test(tc2) || !DAU_VI.test(tc2)) { vals.push(cv); continue; }
+                        if (!tc2 || !/\p{L}/u.test(tc2) || !viCo(tc2) || /^[a-z0-9_.:]+$/.test(tc2)) { vals.push(cv); continue; }
                         // Mẫu ngắn: phần {n} chỉ nhận bản dịch tra chính xác, không qua mẫu khác.
                         var rr = kq[k].r.ngan ? dichChinhXac(tc2) : sau < 3 ? dichTra(tc2, sau + 1) : null;
                         if (rr != null && !conViet(rr)) { var p0 = cv.indexOf(tc2); vals.push(cv.slice(0, p0) + rr + cv.slice(p0 + tc2.length)); continue; }
@@ -685,9 +738,11 @@ table.vk-t th { text-transform:none; letter-spacing:.2px; }
                 if (r !== undefined) return r;
                 var kh = dichKh(t);
                 if (kh) { var rc = co.get(kh[2]); if (rc === undefined) rc = coLow.get(kh[2].toLowerCase()); if (rc !== undefined) return kh[1] + rc + kh[3]; }
-                if (!DAU_VI.test(t)) return null;
+                if (!viCo(t)) return null;
                 r = dichMau(t, sau); if (r !== null) return r;
                 if (kh && DAU_VI.test(kh[2])) { r = dichMau(kh[2], sau); if (r !== null) return kh[1] + r + kh[3]; }
+                // Chỉ có ký hiệu ĐẦU ("• …phá."): dấu chấm cuối là một phần của mẫu, nên thử lại bản chỉ bỏ ký hiệu đầu.
+                if (kh && kh[1]) { var t3 = t.slice(kh[1].length); r = co.get(t3); if (r === undefined) r = coLow.get(t3.toLowerCase()); if (r === undefined && DAU_VI.test(t3)) r = dichMau(t3, sau); if (r !== undefined && r !== null) return kh[1] + r; }
                 return null;
             }
             // Tầng 2b: đoạn ghép nhiều tên/câu bằng dấu nối ( · – - , : ; / & | → ≈ ngoặc, ". " hết câu, "/" giữa hai chữ): ghép mảnh liền nhau thành đoạn dài nhất có trong từ điển (<= 8 mảnh chữ), mảnh đơn trượt thì thử tách theo số; ghép lại y nguyên dấu. Đoạn <= 400 ký tự, <= 64 mảnh.
@@ -698,6 +753,8 @@ table.vk-t th { text-transform:none; letter-spacing:.2px; }
             function dichSo(tp, sau) {
                 var m = RE_SO.exec(tp); if (!m) return null;
                 var a1 = dichChu(m[1], sau), a3 = dichChu(m[3], sau);
+                // Mảnh còn số nữa ("Hủy hoại 3 lượt 20%"): dịch tiếp phần sau số đầu theo cùng cách.
+                if (a3 === null && /[0-9]/.test(m[3])) a3 = dichSo(m[3], sau);
                 if (a1 !== null && conViet(a1)) a1 = null;
                 if (a3 !== null && conViet(a3)) a3 = null;
                 // Một bên dịch được mà bên kia còn chữ Việt chưa dịch: bỏ cả mảnh (tránh "mua hết cần 240 points").
@@ -705,33 +762,47 @@ table.vk-t th { text-transform:none; letter-spacing:.2px; }
                 if (a1 === null && a3 === null) return null;
                 return (a1 === null ? m[1] : a1) + m[2] + (a3 === null ? m[3] : a3);
             }
+            // 8.19.1-thu.13 (zh): mảnh lẫn chữ Hán của game ("Kim 属性招式", "7 点 chiêu"): coi cụm chữ Hán như phần không cần dịch (giống số), dịch các phần còn lại.
+            function dichHan(tp, sau) {
+                if (!RE_CJK.test(tp)) return null;
+                var hs = tp.split(/([㐀-鿿豈-﫿　-〿＀-￯]+)/), o2 = [], d2 = false;
+                for (var q = 0; q < hs.length; q++) {
+                    var x = hs[q], r2 = null;
+                    if (q % 2 === 0 && x.trim() && viCo(x)) { r2 = dichChu(x, sau); if (r2 === null) r2 = dichSo(x, sau); if (r2 !== null && conViet(r2)) r2 = null; }
+                    if (r2 !== null && r2 !== x) { o2.push(r2); d2 = true; } else o2.push(x);
+                }
+                return d2 ? o2.join('') : null;
+            }
             // Đoạn ghép nhiều mảnh: chỉ tra chính xác (kể cả bỏ ký hiệu đầu/cuối) rồi mẫu.
             function dichDoan(c, sau, mau) {
                 var r = dichChinhXac(c); if (r !== null) return r;
                 return mau && DAU_VI.test(c) ? dichMau(c, sau) : null;
             }
-            function dichTach(t, sau) {
+            function dichTach0(t, sau) {
                 if (t.length > 400) return null;
                 sau = sau || 0;
                 var kh = RE_KH.exec(t), dau = '', cuoi = '', loi = t;
                 if (kh && kh[2]) { dau = kh[1]; loi = kh[2]; cuoi = kh[3]; }
                 var ps = loi.split(RE_NOI);
                 if (ps.length > 127) return null;
-                var doi = false, i = 0, last = ps.length - 1, out = [], dai = t.length > 160, nTu = t.split(/\s+/).length, maxMn = dai ? 4 : 8;
+                var doi = false, i = 0, last = ps.length - 1, out = [], dai = t.length > 160, nTu = t.split(/\s+/).filter(function (w) { return !RE_CJK.test(w) && !/^[·•–—|]+$/.test(w) && !/^[("“[]*[A-Z][A-Za-z'’-]*[,.:;)"”]*$/.test(w); }).length, maxMn = dai ? 4 : 8;
                 var ngCu = ngCam; ngCam = nTu > 6;
                 try {
                 while (i <= last) {
                     var p = ps[i], tp = p.trim();
-                    if (!tp || !/\p{L}/u.test(tp)) { out.push(p); if (i < last) out.push(ps[i + 1]); i += 2; continue; }
+                    // Mảnh không có chữ nhưng có số / ≈ ("≈ 18%") vẫn được làm đầu một cửa sổ ghép (mẫu "≈ {0} · Rơi Hiếm"), chỉ không tra riêng.
+                    var khongChu = !tp || !/\p{L}/u.test(tp);
+                    if (khongChu && (!tp || !/[0-9≈]/.test(tp) || i === last)) { out.push(p); if (i < last) out.push(ps[i + 1]); i += 2; continue; }
                     var j = i + 2 * Math.min(maxMn, (last - i) / 2), xong = false;
                     for (; j >= i && !xong; j -= 2) {
+                        if (khongChu && j === i) continue;
                         var seg = j === i ? p : ps.slice(i, j + 1).join(''), ts = seg.trim(), p0 = seg.indexOf(ts), r = null, cham = false;
                         var cm = !dai && ts.length <= 60;
                         // Chữ thường đơn lẻ trong câu dài (>= 6 chữ) không dịch riêng ("các ô" -> "các cells").
                         // (Vẫn thử mảnh + dấu đi sau, vd "ở" + ":" -> "ở:", vì đó là tra chính xác.)
                         var donLe = j === i && nTu >= 6 && !/\s/.test(tp) && /^\P{L}*\p{Ll}/u.test(tp);
                         if (donLe) { /* không dịch riêng */ }
-                        else if (j === i) { r = dichTra1(tp, sau); if (r !== null && r !== tp && conViet(r)) r = null; if (r === null) r = dichSo(tp, sau); }
+                        else if (j === i) { r = dichTra1(tp, sau); if (r !== null && r !== tp && conViet(r)) r = null; if (r === null) r = dichSo(tp, sau); if (r === null) r = dichHan(tp, sau); }
                         else { r = dichDoan(ts, sau, cm); if (r !== null && r !== ts && conViet(r)) r = null; }
                         if (r === null && !donLe && ps[j + 1] === '. ') { r = j === i ? dichTra1(ts + '.', sau) : dichDoan(ts + '.', sau, cm); if (r !== null && conViet(r)) r = null; cham = r !== null; }
                         if (r === null && !donLe && j === last && cuoi && /^[.!?…]+$/.test(cuoi)) { r = j === i ? dichTra1(ts + cuoi, sau) : dichDoan(ts + cuoi, sau, cm); if (r !== null && conViet(r)) r = null; if (r !== null) { cuoi = ''; if (r !== ts) doi = true; } }
@@ -745,6 +816,22 @@ table.vk-t th { text-transform:none; letter-spacing:.2px; }
                             var rn = dichChinhXac('(' + ts);
                             if (rn !== null && !conViet(rn)) { r = rn; moNgoac = true; }
                         }
+                        // "(" + mảnh + ")" khớp một mẫu có ngoặc ("(kháng cộng thêm {0})", "({0}{1} thiện cảm đầu)"): dịch cả cụm trong ngoặc, bản dịch đã gồm cả hai ngoặc.
+                        var ngoacMau = false, dongCuoi = false;
+                        if (r === null && !donLe && i > 0 && ps[i - 1] === '(' && out[out.length - 1] === '(' && DAU_VI.test(ts)
+                            && ((j < last && ps[j + 1] === ')') || (j === last && cuoi.indexOf(')') >= 0))) {
+                            // Phần đuôi sau mảnh (RE_KH đã cắt "%)" vào cuoi): lấy tới dấu ")" đầu tiên.
+                            var duoi = j === last ? cuoi.slice(0, cuoi.indexOf(')') + 1) : ')';
+                            var rg = dichChinhXac('(' + ts + duoi); if (rg === null) rg = dichMau('(' + ts + duoi, sau);   // thu.23: cả cụm "(mở chuỗi)" có trong từ điển cố định cũng được
+                            if (rg !== null && !conViet(rg)) { r = rg; ngoacMau = true; dongCuoi = j === last; }
+                        }
+                        if (ngoacMau) { out.pop(); out.push(seg.slice(0, p0) + r); if (dongCuoi) cuoi = cuoi.slice(duoi.length); i = j + 2; doi = true; xong = true; continue; }
+                        // Mảnh đứng sau dấu " · " (hoặc – — , ;) mà từ điển có dạng "· Mảnh" / ", Mảnh {0}" ("· Theo Tộc", ", thời gian bỏ chạy ×{0}"): tra cả dấu + mảnh (kể cả mẫu), bản dịch đã gồm dấu.
+                        var sepAnt = '';
+                        if (r === null && !donLe && i > 0 && /^(?: (?:·|–|—) |, |; )$/.test(ps[i - 1]) && out[out.length - 1] === ps[i - 1]) {
+                            var rs = dichDoan(ps[i - 1].trim() + ' ' + ts, sau, cm);
+                            if (rs !== null && !conViet(rs)) { r = rs; sepAnt = ps[i - 1].charAt(0) === ' ' ? ' ' : '-'; }
+                        }
                         if (r === null) continue;
                         if (r !== ts) doi = true;
                         if (moNgoac) out.pop();
@@ -754,7 +841,8 @@ table.vk-t th { text-transform:none; letter-spacing:.2px; }
                             out.push(dauSau === ')' || /[：；，）]$/.test(r) ? '' : ' ');
                             i = j + 2; xong = true; continue;
                         }
-                        out.push(seg.slice(0, p0) + r + (cham ? '' : seg.slice(p0 + ts.length)));
+                        if (sepAnt) out.pop();
+                        out.push((sepAnt === ' ' ? ' ' : '') + seg.slice(0, p0) + r + (cham ? '' : seg.slice(p0 + ts.length)));
                         if (j < last) out.push(cham ? ' ' : ps[j + 1]);
                         i = j + 2; xong = true;
                     }
@@ -763,12 +851,38 @@ table.vk-t th { text-transform:none; letter-spacing:.2px; }
                 } finally { ngCam = ngCu; }
                 return doi ? dau + out.join('') + cuoi : null;
             }
+            // 8.19.1-thu.13: danh sách dài ngăn bằng " · " hoặc "; " (câu > 400 ký tự như dòng bí cảnh, "Bị động hay gặp: a (…); b (…)", mẫu có phần chữ game xen giữa):
+            // khi tách mảnh theo cửa sổ vẫn còn chữ Việt thì dịch từng khoản riêng (mỗi khoản ngắn, khớp mẫu đủ câu) rồi nối lại y nguyên dấu ngăn; lấy bản còn ít chữ Việt hơn.
+            var DAU_VI_G = new RegExp(DAU_VI.source, 'gi');
+            function nViet(s) { return (s.match(DAU_VI_G) || []).length; }
+            function dichTachDs(t, sau, sep) {
+                var ds = t.split(sep); if (ds.length < 2) return null;
+                var out = [], doi = false;
+                for (var i = 0; i < ds.length; i++) {
+                    var d = ds[i], r = null;
+                    if (d.trim() && viCo(d)) r = dichTra(d, sau);
+                    if (r !== null && r !== d) { out.push(r); doi = true; } else out.push(d);
+                }
+                return doi ? out.join(sep) : null;
+            }
+            function dichTach(t, sau) {
+                var r = dichTach0(t, sau);
+                if (r === null && t.length < 24 && t.indexOf(' + ') > 0) { var rp = dichTachDs(t, sau, ' + '); if (rp !== null) return rp; }   // 8.19.1-thu.28: danh sách hệ "Kim + Thủy"
+                if ((r !== null && !conViet(r)) || t.length < 24) return r;
+                var best = r, bv = nViet(r === null ? t : r), seps = [' · ', '; '];
+                for (var q = 0; q < seps.length; q++) {
+                    if (t.indexOf(seps[q]) < 0) continue;
+                    var r2 = dichTachDs(t, sau, seps[q]);
+                    if (r2 !== null) { var v2 = nViet(r2); if (v2 < bv) { best = r2; bv = v2; } }
+                }
+                return best;
+            }
             function dichTra(t, sau) {
                 sau = sau || 0;
                 var mc = sau === 0 ? dichCache : dichCacheCon;
                 var c = mc.get(t); if (c !== undefined) return c === false ? null : c;
                 var r = dichTra1(t, sau);
-                if (r === null && DAU_VI.test(t)) r = dichTach(t, sau);
+                if (r === null && viCo(t)) r = dichTach(t, sau);
                 if (mc.size > 20000) mc.clear();
                 mc.set(t, r === null ? false : r);
                 return r;
@@ -843,6 +957,7 @@ table.vk-t th { text-transform:none; letter-spacing:.2px; }
             }
             window.__vkxDich = { lang: dichLang, so: 0, mau: 0, thongKe: tk, bat: false };
             window.__vkxDich.giongTen = giongTen;
+            window.__vkxDich.chu = function (s) { try { return dichTra(String(s), 0); } catch (e) { return null; } };   // thu.40: Tool chèn nhãn Việt vào chữ game đã dịch (skViHoa) thì nhờ hàm này dịch nhãn
             if (dichDev) window.__vkxDich.tra = function (s) { return dichTra(s, 0); };
             var RE = /(^|[\s(\[«“\/])(\p{L})(?!\d)(?![^\s]*(?:_|\.\p{L}))/gu;
             function tc(t) { return t.replace(RE, function (m, a, b) { return a + b.toUpperCase(); }); }
@@ -1072,8 +1187,26 @@ table.vk-t th { text-transform:none; letter-spacing:.2px; }
                 fab.style.right = 'auto'; fab.style.bottom = 'auto'; fab.style.transformOrigin = '0 0';
                 return { x: x, y: y };
             }
-            api.refitFab = function () { if (fab.style.left) place(parseFloat(fab.style.left) || 0, parseFloat(fab.style.top) || 0); };
-            try { var sv = JSON.parse(ls('vkx_fab') || 'null'); if (sv && typeof sv.x === 'number' && typeof sv.y === 'number') place(sv.x, sv.y); } catch (e) {}
+            /* 8.19.1-thu.6: máy cảm ứng (điện thoại): bám mép trái/phải, nhớ theo tỉ lệ bề cao (đổi xoay vẫn đúng); tự mờ + nhỏ lại ở màn hẹp */
+            var coarse = false; try { coarse = window.matchMedia('(pointer: coarse)').matches; } catch (e) {}
+            function mepLuu() { try { var o = JSON.parse(ls('vkx_fab_pos') || 'null'); return o && (o.side === 'l' || o.side === 'r') && typeof o.fy === 'number' ? o : null; } catch (e) { return null; } }
+            function datMep(o) { var s = size(), v = vp(), m = window.innerWidth <= 430 ? 6 : 4; place(o.side === 'l' ? m : v[0] - s[0] - m, o.fy * Math.max(1, v[1] - s[1])); }
+            api.refitFab = function () { var o = coarse && mepLuu(); if (o) datMep(o); else if (fab.style.left) place(parseFloat(fab.style.left) || 0, parseFloat(fab.style.top) || 0); };
+            try { var po = coarse && mepLuu(); if (po) datMep(po); else { var sv = JSON.parse(ls('vkx_fab') || 'null'); if (sv && typeof sv.x === 'number' && typeof sv.y === 'number') place(sv.x, sv.y); } } catch (e) {}
+            if (coarse) {
+                var cs = document.createElement('style'); cs.id = 'vkx-fab-mo-css';
+                cs.textContent = '#vkx-fab{transition:opacity .3s ease,transform .15s ease,box-shadow .2s ease}#vkx-fab.vkx-mo{opacity:.35}#vkx-fab.vkx-mo.vkx-co-tin{opacity:.6}@media (max-width:430px){#vkx-fab{width:36px;height:36px;border-radius:12px;font-size:17px;right:6px}}';
+                document.head.appendChild(cs);
+                var chamLan = Date.now();
+                function ro() { chamLan = Date.now(); fab.classList.remove('vkx-mo'); }
+                ['pointerdown', 'pointerup', 'pointermove'].forEach(function (ev) { fab.addEventListener(ev, ro); });
+                try { new MutationObserver(ro).observe(fab, { childList: true }); } catch (e) {}
+                setInterval(function () {
+                    if (fab.style.display === 'none' || !fab.getClientRects().length) { chamLan = Date.now(); return; }
+                    if (ls('vkx_fab_mo') === '0') { fab.classList.remove('vkx-mo'); return; }
+                    if (Date.now() - chamLan >= 3000) { fab.classList.add('vkx-mo'); fab.classList.toggle('vkx-co-tin', !!fab.querySelector('.vkx-qt-cham')); }
+                }, 700);
+            }
             fab.addEventListener('pointerdown', function (e) {
                 var r = fab.getBoundingClientRect();
                 st = { sx: e.clientX, sy: e.clientY, ox: r.left, oy: r.top };
@@ -1088,7 +1221,7 @@ table.vk-t th { text-transform:none; letter-spacing:.2px; }
                 place(st.ox + dx, st.oy + dy);
             });
             function end() {
-                if (st && moved) { var r = fab.getBoundingClientRect(); ls('vkx_fab', JSON.stringify({ x: Math.round(r.left), y: Math.round(r.top) })); fab._dragged = true; setTimeout(function () { fab._dragged = false; }, 60); }
+                if (st && moved) { var r = fab.getBoundingClientRect(); if (coarse) { var s0 = size(), v0 = vp(), mo = { side: (r.left + s0[0] / 2 < v0[0] / 2) ? 'l' : 'r', fy: Math.round(Math.min(1, Math.max(0, r.top / Math.max(1, v0[1] - s0[1]))) * 1000) / 1000 }; datMep(mo); ls('vkx_fab_pos', JSON.stringify(mo)); } else ls('vkx_fab', JSON.stringify({ x: Math.round(r.left), y: Math.round(r.top) })); fab._dragged = true; setTimeout(function () { fab._dragged = false; }, 60); }
                 else if (st) { setTimeout(function () { if (!api.isOpen()) api.open(); }, 0); }
                 st = null;
             }
@@ -1715,6 +1848,26 @@ table.vk-t th { text-transform:none; letter-spacing:.2px; }
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const HE = { kim: 'Kim', moc: 'Mộc', thuy: 'Thủy', hoa: 'Hỏa', tho: 'Thổ', bang: 'Băng', loi: 'Lôi', phong: 'Phong', am: 'Ám', vo_sac: 'Vô sắc' };
   const heTen = (h) => HE[h] ?? h;
+  // 8.19.1-thu.11: tên người / tên thế lực theo ngôn ngữ game (hàm game có sẵn, chỉ đọc: character/person_name.personName, world/faction_name.factionDisplayName).
+  // Thiếu module hoặc lỗi thì trả tên gốc. Tiếng Việt: game trả nguyên.
+  function tenNguoi(o, gt) {
+    const ten = o && typeof o === 'object' ? (o.ten ?? o.name ?? o.npc) : o;
+    if (ten == null || ten === '') return ten == null ? '' : String(ten);
+    try {
+      const f = TT.core['character/person_name'];
+      if (f && typeof f.personName === 'function') { const r = f.personName({ ten: String(ten), gioiTinh: gt ?? (o && typeof o === 'object' ? o.gioiTinh : undefined) }); if (r) return String(r); }
+    } catch (e) { /* về tên gốc */ }
+    return String(ten);
+  }
+  function tenTong(e, kind) {
+    const ten = e && typeof e === 'object' ? (e.name ?? e.ten) : e;
+    if (ten == null || ten === '') return ten == null ? '' : String(ten);
+    try {
+      const f = TT.core['world/faction_name'];
+      if (f && typeof f.factionDisplayName === 'function') { const r = f.factionDisplayName({ kind: (e && e.kind) || kind || 'sect', name: String(ten), surname: e && typeof e === 'object' ? e.surname : undefined }); if (r) return String(r); }
+    } catch (er) { /* về tên gốc */ }
+    return String(ten);
+  }
   const STAGE = ['Sơ', 'Trung', 'Hậu', 'ĐVM'];
   const STAGE_DU = ['Sơ Kỳ', 'Trung Kỳ', 'Hậu Kỳ', 'Đại Viên Mãn']; // 7.15.1-thu.4: tên tiểu cảnh đầy đủ (Độ mạnh chung)
 
@@ -1732,6 +1885,17 @@ table.vk-t th { text-transform:none; letter-spacing:.2px; }
         return u;
       },
     };
+  }
+  // 8.19.1-thu.1: ctx CHỈ ĐỌC dùng chung trong một lượt vẽ (readCtx chép sâu cả kiếp, 13-21 ms/lần). Hết task thì bỏ; đổi rev/run thì dựng lại.
+  // KHÔNG dùng cho chỗ chạy thử hàm game có ghi lên ctx hoặc kéo rng: những chỗ đó vẫn ctx() riêng.
+  let CTX_XEM = null;
+  function ctxXem() {
+    const run = G().state.run;
+    if (CTX_XEM && CTX_XEM.rev === S.rev && CTX_XEM.run === run) return CTX_XEM.v;
+    const v = ctx();
+    CTX_XEM = { v, rev: S.rev, run };
+    setTimeout(() => { CTX_XEM = null; }, 0);
+    return v;
   }
   const nvNow = () => clone(G().state.run.nhanVat);
   // 8.4.2-thu.3: chữ ký rẻ của state sống (KHÔNG clone) để biết "game đã đổi chưa" mà dùng lại kết quả tính cũ.
@@ -3792,10 +3956,33 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   }
   function anGhi(o) { AN = o || { g: [], t: [], c: [] }; try { if (!AN.g.length && !AN.t.length && !AN.c.length) localStorage.removeItem('vkx_an_muc'); else localStorage.setItem('vkx_an_muc', JSON.stringify(AN)); } catch (e) { /* bỏ qua */ } }
   anDoc();
-  const anTab = (k) => AN.t.includes(k) && grpOf(k)[0] !== 'ht';
+  // 8.19.1-thu.5: chế độ Tân thủ / Thành thạo (vkx_che_do). Tân thủ = một LỚP ẨN THÊM (không đụng danh sách ẩn của người dùng): chỉ hiện các mục cơ bản.
+  // Máy chưa từng dùng Tool → Tân thủ; máy đã dùng (có dấu hướng dẫn nhanh / ẩn mục / nhóm cuối…) → Thành thạo, báo một lần.
+  const CD_TAN_THU = new Set(['tq', 'tkc', 'dp', 'ld', 'tcv', 'tcq', 'tcd', 'tce', 'akm', 'aus', 'hts', 'bl']);
+  let CD = 'thanh_thao';
+  try {
+    let v = localStorage.getItem('vkx_che_do');
+    if (v !== 'tan_thu' && v !== 'thanh_thao') {
+      const cu = ['vkx_hdn_xong', 'vkx_hdn_nhac', 'vkx_an_muc', 'vkx_glast', 'vkx_theme', 'vkx_scale'].some((k) => localStorage.getItem(k) !== null);
+      v = cu ? 'thanh_thao' : 'tan_thu'; localStorage.setItem('vkx_che_do', v);
+      if (cu) setTimeout(() => { try { UI.notify('Có chế độ Tân thủ (chỉ hiện mục cơ bản). Đổi ở nút 🎓 trên thanh trên hoặc Hệ Thống → Cài đặt.', 9000); } catch (e) { /* bỏ qua */ } }, 9000);
+    }
+    CD = v;
+  } catch (e) { /* bỏ qua */ }
+  const cdAn = (k) => CD === 'tan_thu' && !CD_TAN_THU.has(k);
+  const anTab = (k) => (AN.t.includes(k) || cdAn(k)) && grpOf(k)[0] !== 'ht';
   const anNhom = (id) => id !== 'ht' && (AN.g.includes(id) || (() => { const g = GROUPS.find((x) => x[0] === id); return !!g && g[2].every((k) => anTab(k)); })());
   const anTabAn = (k, g) => anNhom(g[0]) || anTab(k);
   const anThe = (k) => AN.c.includes(k);
+  function cdNut() { const b = UI.win.querySelector('#vkx-che'); if (!b) return; b.textContent = CD === 'tan_thu' ? '🌱' : '🎓'; b.title = CD === 'tan_thu' ? 'Đang ở chế độ Tân thủ (chỉ hiện mục cơ bản). Bấm để hiện tất cả mục' : 'Đang ở chế độ Thành thạo (hiện tất cả). Bấm để chuyển sang Tân thủ'; }
+  function cdDat(v, im) {
+    if (v !== 'tan_thu' && v !== 'thanh_thao') return;
+    CD = v; try { localStorage.setItem('vkx_che_do', v); } catch (e) { /* bỏ qua */ }
+    cdNut();
+    if (anTabAn(S.tab, grpOf(S.tab))) { S.tab = 'tq'; if (!ltBusy()) S.abort = true; renderHoan(); } else drawTabs();
+    if (!im) UI.notify(v === 'tan_thu' ? 'Chế độ Tân thủ: chỉ hiện mục cơ bản' : 'Chế độ Thành thạo: hiện tất cả mục', 4000);
+  }
+  UI.cheDo = () => CD; UI.datCheDo = cdDat;
   const glastTab = (g) => { const ok = (k) => g[2].includes(k) && !anTabAn(k, g); if (GLAST[g[0]] && ok(GLAST[g[0]])) return GLAST[g[0]]; return g[2].find(ok) || (GLAST[g[0]] && g[2].includes(GLAST[g[0]]) ? GLAST[g[0]] : g[2][0]); };
   // 7.17.4-thu.22: mô tả ngắn từng mục (tiêu đề cột phải khi cửa sổ rộng + ô tìm mục). Mục mới nhớ thêm một dòng ở đây.
   const TAB_DESC = {
@@ -3869,6 +4056,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
         if (anMo) h += dsAn.map((x) => `<div class="vkx-an-r"><span>${esc(x.t)}</span><button data-an-hien="${esc(x.l + ':' + x.k)}">Bật lại</button></div>`).join('') + '<div class="vkx-an-r"><span></span><button data-an-hien="all">Bật lại tất cả</button></div>';
       }
     }
+    if (!ws.length && CD === 'tan_thu') h += '<div class="vkx-an-dong" data-cd="1">🌱 Đang ở chế độ Tân thủ · hiện tất cả</div>';
     if (!h) h = '<div class="vk-mu" style="font-size:12px;padding:8px 4px">Không có mục nào khớp.</div>';
     if (treeEl._h !== h) { treeEl._h = h; treeEl.innerHTML = h; }
     const bar = treeEl.parentElement, b = treeEl.querySelector('button.on');
@@ -3881,7 +4069,8 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     const t = e.target.closest && e.target.closest('.vkx-an-x, .vkx-an-dong, button[data-an-hien]');
     if (t) {
       e.stopPropagation(); e.preventDefault();
-      if (t.dataset.anMo) { anMo = !anMo; treeEl._h = ''; drawTree(); }
+      if (t.dataset.cd) cdDat('thanh_thao');
+      else if (t.dataset.anMo) { anMo = !anMo; treeEl._h = ''; drawTree(); }
       else if (t.dataset.anHien) { const v = t.dataset.anHien; if (v === 'all') anBat('all'); else anBat(v.slice(0, 1), v.slice(2)); }
       else if (t.dataset.anK && TNAME[t.dataset.anK]) UI.anAn('t', t.dataset.anK, '«' + TNAME[t.dataset.anK] + '»');
       else if (t.dataset.anG) { const g = GROUPS.find((x) => x[0] === t.dataset.anG); if (g) UI.anAn('g', g[0], 'nhóm «' + g[1] + '»'); }
@@ -3908,6 +4097,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     drawTree();
   }
   groupsEl.onclick = (e) => { const gk = e.target.dataset && e.target.dataset.g; const g = gk && GROUPS.find((x) => x[0] === gk); if (g) { if (!ltBusy()) S.abort = true; S.tab = glastTab(g); renderHoan(); } };
+  try { const cb = UI.win.querySelector('#vkx-che'); if (cb) { cb.onclick = () => cdDat(CD === 'tan_thu' ? 'thanh_thao' : 'tan_thu'); } cdNut(); } catch (e) { /* bỏ qua */ }
   tabsEl.onclick = (e) => { const k = e.target.dataset && e.target.dataset.k; if (k) { if (!ltBusy()) S.abort = true; S.tab = k; renderHoan(); } };
 
   // 8.17.3-thu.7: ẩn nhanh kiểu Discord: chuột phải (hoặc nhấn giữ 500ms) vào nút nhóm / tab / mục ở cây → menu nhỏ; ẩn xong có toast bấm để hoàn tác (6 giây).
@@ -3950,7 +4140,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       m.onclick = (ev) => {
         const b = ev.target.closest && ev.target.closest('button[data-a]'); if (!b) return; ev.stopPropagation(); dong();
         if (b.dataset.a === 't') an('t', k, '«' + TNAME[k] + '»'); else if (b.dataset.a === 'g') an('g', g[0], 'nhóm «' + g[1] + '»');
-        else { S.anFocus = true; goTab('hts'); }
+        else { S.anFocus = true; htsTcDat('cd'); goTab('hts'); }
       };
       UI.win.appendChild(m); menu = m;
       const kk = (UI.fit && UI.fit.k) || 1, r = UI.win.getBoundingClientRect();
@@ -3995,7 +4185,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     const el = UI.win && UI.win.querySelector('#vkx-hint'); if (!el) return;
     const a = []; if (HK.on) a.push(hkTen(HK) + ' mở/đóng'); if (HK.esc) a.push('Esc đóng'); if (HK.nums) a.push('1–9 đổi nhóm');
     el.innerHTML = '<span style="cursor:pointer" title="Đổi phím tắt">' + esc(a.length ? a.join(' · ') : 'Phím tắt: đang tắt') + ' · <u>Đổi phím</u></span>';
-    const sp = el.firstChild; if (sp) sp.onclick = () => { S.hkFocus = true; goTab('hts'); };
+    const sp = el.firstChild; if (sp) sp.onclick = () => { S.hkFocus = true; htsTcDat('cd'); goTab('hts'); };
   }
   hkHint();
   const hkKd1 = (e) => {
@@ -4074,6 +4264,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     { sel: ['#vkx-cn', '#vkx-more'], tieu: 'Cập nhật bản mới', chu: () => 'Tool tự kiểm bản mới trên mạng. Có bản mới thì nút ⟳ (trên điện thoại là nút ⋯) hiện chấm cam và có thông báo nổi. Bấm vào, chọn Cập nhật: Tool tự tải và tự tải lại trang khi xong trận/sự kiện, không cần tải zip, không cần cài lại. Muốn khỏi phải bấm thì bật "Tự cập nhật luôn" ở Hệ Thống → Cập nhật. Máy hoặc trình duyệt khác phải cập nhật riêng.' },
     { sel: ['#vkx-tree', '#vkx-groups'], tieu: 'Các nhóm mục', chu: () => 'Mục chia theo nhóm: Nhân Vật, Kiếm Lời, Tra Cứu, Tự Động... Bấm một nhóm rồi chọn mục bên trong. Trên điện thoại thì vuốt thanh ngang ở dưới để thấy thêm nhóm.' },
     { sel: ['#vkx-q'], tieu: 'Tìm mục', chu: () => 'Gõ tên mục hoặc việc muốn làm (không dấu cũng được, ví dụ "cap nhat", "dot pha"), bấm Enter để nhảy vào mục đầu tiên.' },
+    { sel: ['#vkx-che'], tieu: 'Tân thủ / Thành thạo', chu: () => 'Nút 🌱 / 🎓. Tân thủ chỉ hiện các mục cơ bản cho đỡ rối, Thành thạo hiện tất cả. Bấm để đổi qua lại, mục nào cũng không mất. Đang ở chế độ ' + (UI.cheDo && UI.cheDo() === 'tan_thu' ? 'Tân thủ.' : 'Thành thạo.') },
     { sel: ['#vkx-body'], tab: 'tq', tieu: 'Tổng Quan', chu: () => 'Tóm tắt kiếp hiện tại: tình trạng, cảnh báo, cơ duyên sắp hết hạn. Mở Tool là xem được ngay, không cần bấm gì thêm.' },
     { sel: ['#vkx-body'], tab: 'akm', tieu: 'Nhóm Tự Động', chu: () => 'Các Auto (xếp kinh mạch, buôn bán, săn yêu, đấu giá...) mặc định TẮT, bạn tự bật từng cái. Khi chạy có thanh trạng thái và nút Dừng để tắt bất cứ lúc nào.' },
     { sel: ['#vkx-body'], tab: 'hts', tieu: 'Hệ Thống', chu: () => 'Chỗ của Tool: Cập nhật, Tự kiểm tra khi gặp lỗi, đổi phím tắt, xem lại hướng dẫn và đọc mục Hỏi đáp. Nút ? ở thanh trên (điện thoại: trong nút ⋯) giải thích mục đang mở.' },
@@ -4194,7 +4385,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       if (a === 'nen') hdnDong(HDN.mode === 'tour');
       else if (a === 'toi') hdnHien(HDN.i + 1, 1); else if (a === 'lui') hdnHien(HDN.i - 1, -1);
       else if (a === 'bo') hdnDong(true); else if (a === 'dong') hdnDong(false); else if (a === 'tour') hdnMo();
-      else if (a === 'hoidap') { hdnDong(false); try { if (!UI.isOpen()) UI.open(); UI.setSection('tl'); goTab('hts'); setTimeout(() => { try { const c = UI.win.querySelector('#vk-hdn'); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'start' }); } catch (e) { /* bỏ qua */ } }, 80); } catch (e) { /* bỏ qua */ } }
+      else if (a === 'hoidap') { hdnDong(false); try { if (!UI.isOpen()) UI.open(); UI.setSection('tl'); htsTcDat('hd'); goTab('hts'); setTimeout(() => { try { const c = UI.win.querySelector('#vk-hdn'); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'start' }); } catch (e) { /* bỏ qua */ } }, 80); } catch (e) { /* bỏ qua */ } }
     });
     window.addEventListener('keydown', (e) => {
       if (!HDN.on || e.key !== 'Escape') return;
@@ -4270,7 +4461,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     bs[1].onclick = () => { cnS('cn_bo', j.version); bg.style.display = 'none'; };
     bg.style.display = 'flex';
   }
-  function cnMoThe() { try { if (!UI.isOpen()) UI.open(); UI.setSection('tl'); goTab('hts'); setTimeout(() => { try { const c = UI.win.querySelector('#vk-cn'); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'start' }); } catch (e) { /* bỏ qua */ } }, 80); } catch (e) { /* bỏ qua */ } }
+  function cnMoThe() { try { if (!UI.isOpen()) UI.open(); UI.setSection('tl'); htsTcDat('cd'); goTab('hts'); setTimeout(() => { try { const c = UI.win.querySelector('#vk-cn'); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'start' }); } catch (e) { /* bỏ qua */ } }, 80); } catch (e) { /* bỏ qua */ } }
   // raw.githubusercontent theo nhánh main có đệm CDN ~5 phút (version.json và main.js có thể lệch bản): lấy sha commit mới nhất qua API rồi đọc theo URL ghim commit (bất biến). Lỗi thì trả '' → quay về đọc theo main.
   // Giảm gọi API (60 lần/giờ/IP khi chưa đăng nhập): nhớ sha 15 phút (cn_sha, cn_sha_t); bị 403/429 thì nghỉ tới giờ reset (cn_api_nghi), trong lúc nghỉ dùng sha đã nhớ hoặc '' (đọc theo main).
   function cnApiNghi() { const t = Number(cnG('cn_api_nghi')) || 0; return t > Date.now() ? t : 0; }
@@ -4878,7 +5069,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     } catch (e) { return ''; }
   }
   function tabTongQuan() {
-    const K = S.core, c = ctx(), run = c.run, nv = run.nhanVat;
+    const K = S.core, c = ctxXem(), run = c.run, nv = run.nhanVat;
     const tho = K.thoNguyenToiDa(nv);
     const lc = nv.linhCan ? `<span>${esc(({ thien: 'Thiên', bien_di: 'Biến dị', song: 'Song', tap: 'Tạp', vo: 'Vô', ngu_hanh: 'Ngũ Hành' })[nv.linhCan.pham] || nv.linhCan.pham)}</span> <span>linh căn</span> (${(nv.linhCan.he || []).map((x) => '<span>' + esc(heTen(x)) + '</span>').join(', ')})` : '—';   // 8.18.2-thu.16: lc là HTML (mỗi mảnh một span)
     let sect = '<div class="vk-mu">Chưa vào tông môn.</div>';
@@ -4896,7 +5087,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     // cơ duyên sắp hết hạn
     const dip = coDuyenConHan(c).filter((x) => x.left >= 0.05).map((x) => `<div class="vk-row"><span>${esc(x.ten)}</span><b>${num(x.left)} năm</b></div>${x.slot ? `<div class="vk-map-btns" style="display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;margin:-2px 0 6px">${ddQuickTravelButton(x.slot, run.viTri, 'Đi tới')}${ddGuideButton(x.slot, run.viTri, 'Chỉ dẫn')}</div>` : ''}`).join('') || '<div class="vk-mu">Không có.</div>';
     body.innerHTML = `
-    <div class="vk-card"><h3>${esc(nv.ten)}</h3>
+    <div class="vk-card"><h3>${esc(tenNguoi(nv))}</h3>
       <div class="vk-row"><span>Cảnh giới</span><b>${esc(realmLabel(nv.canhGioi, nv.tieuCanhGioi))}</b></div>
       <div class="vk-row"><span>Tuổi / thọ</span><b>${Math.floor(nv.tuoi)} / ${tho} <span class="vk-mu">(còn ${Math.floor(tho - nv.tuoi)} năm)</span></b></div>
       <div class="vk-row"><span>Linh căn</span><b>${lc}</b></div>
@@ -5034,7 +5225,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   function scanDiBaoLS(run) { if (DBLS.nam !== run.nam || !DBLS.m) { DBLS = { nam: run.nam, m: scanDiBao([run]).history }; } return DBLS.m; }
   function tabDiBao() {
     const st = G().state, run = st.run, nv = run.nhanVat, nam = typeof run.nam === 'number' ? run.nam : null;
-    const sc = scanDiBao([run, st.meta]), scRun = scanDiBao([run]), c0 = ctx();
+    const sc = scanDiBao([run, st.meta]), scRun = scanDiBao([run]), c0 = ctxXem();
     const nodeByEnc = new Map();
     if (run.nodes) for (const [slot, nd] of Object.entries(run.nodes)) if (nd && typeof nd.encounter === 'string' && !nodeByEnc.has(nd.encounter)) nodeByEnc.set(nd.encounter, { slot, node: nd });
     dagapQuet();
@@ -7469,7 +7660,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       <div class="vk-mu" style="font-size:12px;margin-bottom:6px">Cách game rút số: mỗi bậc (cảnh giới.tiểu cảnh) có dòng ngẫu nhiên riêng, hạt từ seed kiếp và lưu trong save, nên nạp lại save rồi thử y hệt ra cùng kết quả; bại rồi thử lại thì rút số mới. Phẩm thành công đổi theo tháng. Đột phá không có cơ duyên tích dần.</div>
       ${dpTomTat ? `<div style="font-size:13px;margin-bottom:6px">${dpTomTat}${/thử bại một lần/.test(dpTomTat) && bai ? ' <span class="vk-bad">(' + esc(dpBaiNgan(bai)) + ')</span>' : ''}</div>` : ''}<table class="vk-t"><tr><th>Đan</th><th>Đốt thọ</th><th>Tỉ lệ</th>${hasDp ? '<th>Dự đoán</th>' : ''}${hasGr ? '<th>Phẩm</th>' : ''}</tr>${rows}</table>
       ${hasDp ? '<div class="vk-mu" style="font-size:12px;margin-top:6px">Đoán bằng chính hàm của game trên bản sao: đúng khi bạn xung kích ngay với đúng lựa chọn đó. Làm việc khác trước (sự kiện, trận, bế quan) có thể đổi kết quả.</div>' : ''}
-      <div class="vk-mu" style="font-size:12px;margin-top:6px">${dpHoPhapNgan()} Đột phá ở động phủ hoặc sư môn của mình sẽ cao hơn ở thành thị.</div></div>
+      <div class="vk-mu" style="font-size:12px;margin-top:6px">${dpHoPhapNgan()} <span>Đột phá ở động phủ hoặc sư môn của mình sẽ cao hơn ở thành thị.</span></div></div>
     ${phamCard}
     ${ctCard}`;
     if (toStr) return htmlDp;
@@ -7523,13 +7714,13 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
         h += '<div style="font-size:13px;margin-top:6px"><b>Cách phá</b> ' + (ch ? '<span class="vk-warn">(đang đứng ở ải: làm một việc dưới đây là qua ải ngay, được chọn ngộ)</span>' : '<span class="vk-mu">(chưa chạm ải lớn; việc làm trước đó thường không tính)</span>') + '<ul style="margin:3px 0 0 18px;padding:0">';
         if (viec) h += '<li>Việc ngoài đời: ' + esc(viec) + '</li>';
         if (sk.length) {
-          let run = null; try { run = ctx().run; } catch (e) { run = null; }
+          let run = null; try { run = ctxXem().run; } catch (e) { run = null; }
           h += '<li>Sự kiện tâm cảnh (chọn đúng lựa chọn phá):<ul style="margin:2px 0 0 16px;padding:0">' + sk.slice(0, 8).map((x) => '<li>' + esc(x.ten) + (x.noi ? ' <span class="vk-mu">· ' + esc(x.noi.split(', ').map(tcNoi).join(', ')) + '</span>' : '') + (run && run.history && run.history[x.id] ? ' <span class="vk-mu">· đã gặp kiếp này</span>' : '') + ': ' + x.lc.slice(0, 3).map((t) => '“' + esc(dcViHoa(t)) + '”').join(' / ') + '</li>').join('') + (sk.length > 8 ? '<li class="vk-mu">… và ' + (sk.length - 8) + ' sự kiện nữa</li>' : '') + '</ul></li>';
         }
         if (!viec && !sk.length) h += '<li class="vk-mu">Tool chưa tìm thấy việc / sự kiện phá riêng cho chướng này; xem gợi ý ở trên.</li>';
         h += '<li class="vk-mu">Qua ải bằng tích lũy hoặc đan phá bình cảnh vẫn được nhưng không được ngộ.</li></ul></div>';
       } else if (!cho) {
-        const f = dcFn('progress/obstacle', 'obstacleWeights'); let ws = []; if (f) { try { ws = f(ctx()) || []; } catch (e) { ws = []; } }
+        const f = dcFn('progress/obstacle', 'obstacleWeights'); let ws = []; if (f) { try { ws = f(ctxXem()) || []; } catch (e) { ws = []; } }
         const tong = ws.reduce((a, x) => a + (Number(x.weight) || 0), 0);
         if (ws.length && tong > 0) h += '<details style="margin-top:6px"><summary style="font-size:13px;cursor:pointer"><b>Chướng có thể rút ở ải lớn tới</b> <span class="vk-mu">(' + ws.length + ' loại)</span></summary><table class="vk-t"><tr><th>Chướng</th><th>Tỉ lệ</th><th>Cách phá</th></tr>' + ws.map((x) => '<tr><td>' + esc((x.def && x.def.ten) || '?') + (x.sign ? ' <span class="vk-warn">có dấu hiệu</span>' : '') + '</td><td>' + pct(x.weight / tong, 0) + '</td><td class="vk-mu" style="font-size:12px">' + esc(dcViecTxt(x.def && x.def.id) || 'qua sự kiện tâm cảnh') + '</td></tr>').join('') + '</table></details>';
       }
@@ -7542,14 +7733,14 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     try {
       const ds = [...C().obstacles.values()]; if (!ds.length) return '';
       const thay = new Set(((nv && nv.obstaclesSeen) || []).map(DC_ID)), mangId = nv && nv.obstacle ? DC_ID(nv.obstacle.id) : '';
-      let run = null; try { run = ctx().run; } catch (e) { run = null; }
+      let run = null; try { run = ctxXem().run; } catch (e) { run = null; }
       const dang = (() => { try { const ch = dcChuong(nv); return ch ? DC_ID(ch.id) : mangId; } catch (e) { return mangId; } })();
       const mot = (d) => {
         const id = DC_ID(d.id), viec = dcViecTxt(id), sk = dcSuKien(id); let ngo = d.ngo; if (typeof ngo === 'string') { try { ngo = JSON.parse(ngo); } catch (e) { ngo = []; } }
         let h = '<details style="margin-top:4px"' + (id === dang ? ' open' : '') + '><summary style="font-size:13px;cursor:pointer"><b>' + esc(d.ten || d.id) + '</b> <span class="vk-mu">· ' + (thay.has(id) ? 'đã gặp' : 'chưa gặp') + (id === dang ? ' · đang mang' : '') + '</span></summary><div style="font-size:12.5px;margin:3px 0 4px 10px">';
         if (d.goi_y) h += '<div class="vk-mu">' + esc(d.goi_y) + '</div>';
         h += '<ul style="margin:3px 0 0 16px;padding:0"><li>Việc ngoài đời: ' + (viec ? esc(viec) : 'chỉ phá bằng sự kiện tâm cảnh hoặc đan') + '</li>';
-        if (sk.length) h += '<li>Sự kiện tâm cảnh:<ul style="margin:2px 0 0 14px;padding:0">' + sk.slice(0, 8).map((x) => '<li>' + esc(x.ten) + (x.noi ? ' <span class="vk-mu">· ' + esc(x.noi.split(', ').map(tcNoi).join(', ')) + '</span>' : '') + ' <span class="vk-mu">· mỗi kiếp 1 lần' + (run && run.history && run.history[x.id] ? ' · đã gặp' : '') + '</span>: chọn ' + x.lc.slice(0, 3).map((t) => '“' + esc(dcViHoa(t)) + '”').join(' / ') + ' để phá</li>').join('') + (sk.length > 8 ? '<li class="vk-mu">… và ' + (sk.length - 8) + ' sự kiện nữa</li>' : '') + '</ul></li>';
+        if (sk.length) h += '<li>Sự kiện tâm cảnh:<ul style="margin:2px 0 0 14px;padding:0">' + sk.slice(0, 8).map((x) => '<li>' + esc(x.ten) + (x.noi ? ' <span class="vk-mu">· ' + esc(x.noi.split(', ').map(tcNoi).join(', ')) + '</span>' : '') + ' <span class="vk-mu">· mỗi kiếp 1 lần' + (run && run.history && run.history[x.id] ? ' · đã gặp' : '') + '</span><span>: chọn</span> ' + x.lc.slice(0, 3).map((t) => '“<span>' + esc(dcViHoa(t)) + '</span>”').join(' / ') + ' <span>để phá</span></li>').join('') + (sk.length > 8 ? '<li class="vk-mu">… và ' + (sk.length - 8) + ' sự kiện nữa</li>' : '') + '</ul></li>';
         if (Array.isArray(ngo) && ngo.length) {
           const rl = Math.max(1, Number(nv && nv.canhGioi) || 0), fv = dcFn('progress/obstacle', 'enlightenmentValueText'), fe = dcFn('character/enlightenment', 'enlightenmentValue');
           h += '<li>3 ngộ (chọn một khi phá bằng việc / sự kiện; số theo ải đại cảnh giới ' + rl + '): ' + ngo.map((x) => { let vt = ''; try { if (fv && fe) { const v = fe(x.khoa, rl); if (v > 0) vt = fv(x.khoa, v); } } catch (e) { vt = ''; } return esc(x.ten) + ' <span class="vk-mu">(' + esc(DC_KHOA[x.khoa] || String(x.khoa || '').replace(/^chi_so\./, '').replace(/_/g, ' ')) + (vt ? ' ' + esc(vt) : '') + ')</span>'; }).join(' · ') + '</li>';
@@ -7630,7 +7821,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       <label style="display:flex;gap:6px;align-items:center;font-size:13px;margin-top:6px"><input type="checkbox" id="bc-lon"${BC.lon ? ' checked' : ''}> Dùng đan cả ở ải lớn (mất lượt chọn ngộ)</label>
       <div class="vk-mu" style="font-size:12px;margin-top:2px">${esc(BC_LON_NOTE)} Mặc định tắt: ở ải lớn Auto không dùng đan.</div>
       <div class="vk-row"><span>${realmName(cg)}</span><span>${tt}${at === true && bcLon(nv) ? ' <span class="vk-warn">· ải lớn' + (BC.lon ? ' (vẫn dùng đan vì ô trên đang bật)' : ': Auto không dùng đan') + '</span>' : ''}</span></div>
-      ${(() => { try { const hh = S.core.chuanBiDotPha(ctx(), { dan: [], thieuDot: 0 }), t = aiLkTxt(nv, hh); return t ? '<div class="vk-bad" style="font-size:12.5px">' + esc(t) + '</div>' : ''; } catch (e) { return ''; } })()}
+      ${(() => { try { const hh = S.core.chuanBiDotPha(ctxXem(), { dan: [], thieuDot: 0 }), t = aiLkTxt(nv, hh); return t ? '<div class="vk-bad" style="font-size:12.5px">' + esc(t) + '</div>' : ''; } catch (e) { return ''; } })()}
       <div class="vk-row"><span>Trong túi</span><span>${ps.length ? ps.map((p) => esc(tcClean(p.it.ten)) + ' ×' + p.n + ' (' + pct(p.phan, 0) + ')').join(', ') : '<span class="vk-mu">không có</span>'}</span></div>
       ${BC.log.length ? '<div class="vk-mu" style="font-size:12px;margin-top:4px">' + BC.log.map(esc).join('<br>') + '</div>' : ''}</div>`;
   }
@@ -7655,14 +7846,14 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
           let id; try { id = K.trialOpponent(c, tm.slot, next); } catch {}
           const npc = id && c.run.npc[id];
           if (!npc) kh += '<div class="vk-mu">Không có đối thủ — khảo hạch qua luôn.</div>';
-          else if (nv.canhGioi > npc.canhGioi) kh += `<div class="vk-ok">Đối thủ ${esc(npc.ten)} (${esc(realmLabel(npc.canhGioi, npc.tieuCanhGioi))}) yếu hơn bạn một cảnh giới: sẽ nhận thua, không phải đánh.</div>`;
+          else if (nv.canhGioi > npc.canhGioi) kh += `<div class="vk-ok">Đối thủ ${esc(tenNguoi(npc))} (${esc(realmLabel(npc.canhGioi, npc.tieuCanhGioi))}) yếu hơn bạn một cảnh giới: sẽ nhận thua, không phải đánh.</div>`;
           else {
             khSau = () => {
               let line = '';
               try { const P = benTa(), def = K.timDich(c, id); const E = K.taoBenDich(def, Cc, next === 3 ? { muc: 'tinh_anh' } : {}); const r = fight(P, E); line = r.thang ? `<span class="vk-ok">Mô phỏng: THẮNG, còn ${Math.round(r.khiHuyetThapNhat / P.khiHuyetToiDa * 100)}% máu</span>` : `<span class="vk-bad">Mô phỏng: THUA</span> <span class="vk-mu">(đối thủ ${Math.round(E.khiHuyetToiDa)} máu, bạn ${Math.round(P.khiHuyetToiDa)})</span>`; } catch (e) { line = '<span class="vk-mu">Không mô phỏng được.</span>'; }
               const el = body.querySelector('#vk-kh-mp'); if (el) el.innerHTML = line;
             };
-            kh += `<div class="vk-row"><span>Đối thủ: <b>${esc(npc.ten)}</b> · ${esc(realmLabel(npc.canhGioi, npc.tieuCanhGioi))}</span></div><div id="vk-kh-mp"><span class="vk-mu">Đang mô phỏng…</span></div><div class="vk-mu" style="font-size:12px">Thua phải chờ 2 năm mới thi lại.</div>`;
+            kh += `<div class="vk-row"><span>Đối thủ: <b>${esc(tenNguoi(npc))}</b> · ${esc(realmLabel(npc.canhGioi, npc.tieuCanhGioi))}</span></div><div id="vk-kh-mp"><span class="vk-mu">Đang mô phỏng…</span></div><div class="vk-mu" style="font-size:12px">Thua phải chờ 2 năm mới thi lại.</div>`;
           }
         }
       }
@@ -7916,7 +8107,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   }
   function lichBody() {
     try {
-      const c = ctx();
+      const c = ctxXem();
       const rows = (a) => a.map(([k, v]) => `<div class="vk-row" style="align-items:flex-start"><span>${esc(k)}</span><b style="text-align:right;font-weight:600;max-width:70%">${esc(v)}</b></div>`).join('');
       return `<div class="vk-mu" style="font-size:12px;margin:4px 0">Tông: <b>${esc(placeName(c, LICH.slot))}</b> · năm hiện tại ${Math.round(c.run.nam)}</div>${rows(lichCoi(c, LICH.slot))}${rows(lichDaiHoi(c))}
         <div class="vk-mu" style="font-size:12px;margin-top:4px">Số “ước” là suy từ chu kỳ / lịch kỳ trước, có thể lệch; hãy đối chiếu với tin trong game. Vạn Tông Đại Hội đọc theo lịch của game nên khá chắc.</div>`;
@@ -7924,7 +8115,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   }
   function lichCardHtml() {
     try {
-      const c = ctx(), K = S.core, opts = new Map();
+      const c = ctxXem(), K = S.core, opts = new Map();
       try { const tm = K.tongMonCua(c); if (tm && tm.slot) opts.set(tm.slot, placeName(c, tm.slot) + ' (đang ở)'); } catch (e) { /* bỏ */ }
       try {
         const X = ddBuild(c), near = [];
@@ -8003,7 +8194,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   // Đọc game.tongMonView() (lệnh của game, cùng thứ thẻ tông môn HUD dùng): bậc hiện tại / kế, việc tông giao, tội so ngưỡng triệu về, đặc ân. Không ở tông thì không hiện.
   let TGV = { t: 0, nam: null, v: null };
   function tongView() {
-    const now = Date.now(), run = ctx().run;
+    const now = Date.now(), run = ctxXem().run;
     if (TGV.nam === run.nam && now - TGV.t < 1500) return TGV.v;
     let v = null; try { v = G().tongMonView ? G().tongMonView() || null : null; } catch (e) { v = null; }
     TGV = { t: now, nam: run.nam, v }; return v;
@@ -8030,8 +8221,11 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       if (pr.recommendWait !== undefined) ex.push(`tiến cử lại sau ${num(pr.recommendWait)} năm`);
       if (ex.length) d.push('Đặc quyền: ' + ex.join(' · '));
     }
-    if (v.realm) d.push(`Bí cảnh tông: ${v.realm.open ? '<b class="vk-ok">đang mở</b>, còn' : 'đóng, mở sau'} ${num(v.realm.years)} năm${v.realm.seat === 'yes' ? ' · bạn có suất' : v.realm.seat === 'contest' ? ' · cần tranh suất' : ''}`);
-    return `<div class="vk-card"><h3>Tông Môn Của Ta · ${esc(v.ten)}</h3><div style="font-size:13px">${d.map((x) => '<div style="padding:1px 0">' + x + '</div>').join('')}</div></div>`;
+    if (v.realm) {   // 8.19.1-thu.13: mỗi trạng thái một câu đủ chữ cố định (bộ dịch khớp mẫu đủ câu, không phải chia {0} {1} bằng khoảng trắng)
+      const sd = v.realm.seat === 'yes' ? ' · bạn có suất' : v.realm.seat === 'contest' ? ' · cần tranh suất' : '';
+      d.push(v.realm.open ? `Bí cảnh tông: <b class="vk-ok">đang mở</b>, còn ${num(v.realm.years)} năm${sd}` : `Bí cảnh tông: đóng, mở sau ${num(v.realm.years)} năm${sd}`);
+    }
+    return `<div class="vk-card"><h3>Tông Môn Của Ta · ${esc(tenTong(v.ten))}</h3><div style="font-size:13px">${d.map((x) => '<div style="padding:1px 0">' + x + '</div>').join('')}</div></div>`;
   }
   function tongWarn() {
     const out = [], v = tongView(); if (!v || !v.law) return out;
@@ -8041,7 +8235,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     return out;
   }
   function tabTKC() {
-    const K = S.core, c = ctx(), nv = c.run.nhanVat, Cc = C();
+    const K = S.core, c = ctxXem(), nv = c.run.nhanVat, Cc = C();
     let list = [];
     try { list = [...K.hangTong(c, 'cong_phap').map((e) => ({ ...e, loai: 'cong_phap' })), ...K.hangTong(c, 'phap_khi').map((e) => ({ ...e, loai: 'phap_khi' }))]; } catch (e) { body.innerHTML = errBox(e); return; }
     if (!list.length) { body.innerHTML = tongTheHtml() + '<div class="vk-card">Chưa vào tông môn hoặc Tàng Kinh Các chưa có gì.</div>' + tkcMuonHtml(K, c, nv, Cc) + lichCardHtml() + ttCardHtml(!!K.tongMonCua(c)); lichMount(); ttMount(); return; }
@@ -8412,7 +8606,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
 
   // ── Đột phá & thọ nguyên: kế hoạch
   function planData() {
-    const K = S.core, c = ctx(), nv = c.run.nhanVat, Cc = C();
+    const K = S.core, c = ctxXem(), nv = c.run.nhanVat, Cc = C();
     const tho = K.thoNguyenToiDa(nv), left = tho - nv.tuoi;
     const p = { tho, left, need: 0, nextNeed: 0, here: null, hereYears: Infinity, places: [], stagn: false };
     try { p.need = K.retreatTargetGain(c, { untilExhausted: true }); p.nextNeed = K.retreatTargetGain(c, { nextMinorRealm: true }); } catch {}
@@ -8501,7 +8695,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     if ((nv.tuiDo[id] || 0) > 0) out.push('<span class="vk-ok">trong túi</span>');
     try {
       let tong;
-      if (W && W.tong) tong = W.tong; else { const c = ctx(); tong = [...S.core.hangTong(c, 'cong_phap'), ...S.core.hangTong(c, 'phap_khi')]; if (W) W.tong = tong; }
+      if (W && W.tong) tong = W.tong; else { const c = ctxXem(); tong = [...S.core.hangTong(c, 'cong_phap'), ...S.core.hangTong(c, 'phap_khi')]; if (W) W.tong = tong; }
       const e = tong.find((x) => x.id === id); if (e) out.push(`Tàng Kinh Các (${e.gia} cống hiến)`);
     } catch { if (W) W.tong = W.tong || []; }
     if (S.cho) { const r = S.cho.cheapest.get(id); if (r) out.push(`${esc(r.noi)} · ${yrs(r.years)} · ${Math.round(r.price)} lt` + (r.slot ? ' ' + nutDiDen(r.slot) : '')); }
@@ -8521,7 +8715,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   function dpHoPhapInfo() { // hộ pháp thật (không phải thư NPC mời mình làm hộ pháp)
     try {
       const fn = dpBal('character/npc').hoPhap; if (typeof fn !== 'function') return null;
-      const n = fn(ctx()); return n ? { co: true, ten: n.ten || n.goc || '?' } : { co: false };
+      const n = fn(ctxXem()); return n ? { co: true, ten: n.ten || n.goc || '?' } : { co: false };
     } catch (e) { return null; }
   }
   function dpHoPhapNgan() { // câu ngắn (HTML an toàn) cho dòng Đòn bẩy và câu cuối thẻ phương án
@@ -8529,7 +8723,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     const gbT = gb !== null ? '+' + pct(gb, 0) : '+5%', tm = Number.isFinite(B.TAM_MA_HO_PHAP) ? B.TAM_MA_HO_PHAP : null;
     const hp = dpHoPhapInfo();
     if (!hp) return 'hộ pháp ' + gbT + ' nếu có (Tool không đọc được có hộ pháp hay chưa).';
-    if (hp.co) return 'Đang có hộ pháp: ' + esc(hp.ten) + ' (' + gbT + ' đã tính).';
+    if (hp.co) return '<span>Đang có hộ pháp:</span> ' + esc(hp.ten) + ' <span>(' + gbT + ' đã tính).</span>';
     return 'Chưa có hộ pháp: cần một bằng hữu đứng cùng ô với bạn (đang đồng hành, hoặc mời tới động phủ), chênh dưới 2 đại cảnh giới; game tự chọn người thân nhất. Cộng <span>' + gbT + '</span>' + (tm !== null ? '<span>, bớt ' + tm + ' tâm ma</span>' : '') + '.';
   }
   function dpTamMaGoiY() { // gợi ý theo trạng thái thật; cách đang dùng được đứng trước
@@ -8607,7 +8801,8 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
         case 'can_co': { const p = Number(B.ROOT_DAMAGE_PENALTY); return 'Di chứng tẩu hỏa: không chữa được' + (isFinite(p) ? ' (mỗi lần −' + pct(p, 0) + ', vĩnh viễn)' : '') + '.'; }
         case 'phan_phe': {
           const ng2 = dpNghich(), per = Number(B.BACKLASH_PER_POINT) * ng2.pp, cap = Number(B.BACKLASH_CAP);
-          return 'Do kinh mạch nghịch' + (ng2.diem !== null ? ' (' + ng2.diem + ' điểm nghịch)' : '') + ': xếp lại kinh mạch bớt ô nghịch (Auto Kinh Mạch)' + (isFinite(per) ? ', mỗi điểm −' + pct(per, 1) : '') + (isFinite(cap) ? ', trần −' + pct(cap, 0) : '') + '.';
+          const duoi = isFinite(per) && isFinite(cap) ? `, mỗi điểm −${pct(per, 1)}, trần −${pct(cap, 0)}` : isFinite(per) ? `, mỗi điểm −${pct(per, 1)}` : isFinite(cap) ? `, trần −${pct(cap, 0)}` : '';
+          return `<span>${ng2.diem !== null ? `Do kinh mạch nghịch (${ng2.diem} điểm nghịch)` : 'Do kinh mạch nghịch'}</span>: <span>xếp lại kinh mạch bớt ô nghịch (Auto Kinh Mạch)</span>${duoi ? `<span>${duoi}</span>` : ''}.`;
         }
         case 'noi': { const nt = dpNoiCongTxt(); return am ? 'Xung kích ở động phủ của mình hoặc linh địa sơn thủy thay vì giữa thành trì' + (nt ? ' <span>(' + nt + ')</span>' : '') + '.' : ''; }
         case 'vuot_tran': return 'Tà tu: ma niệm vượt trần làm giảm tỉ lệ; giảm ma niệm hoặc tăng khống ma.';
@@ -8728,7 +8923,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   function dpTrungKetHtml() {
     const K = S.core, Cc = C();
     if (typeof K.prepareReforge !== 'function') return '<div class="vk-mu">Game này không có hàm xem trước trùng kết, nên bỏ phần này.</div>';
-    const c0 = ctx(), nv = c0.run.nhanVat;
+    const c0 = ctxXem(), nv = c0.run.nhanVat;
     let html = '';
     let p0 = null; try { p0 = K.prepareReforge(c0, { dan: [] }); } catch (e) { html += errBox(e); }
     if (p0) {
@@ -8744,12 +8939,35 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       const pills = [...new Set(p0.danDung || [])].slice(0, 6);
       const sets = [[]]; pills.forEach((x) => sets.push([x])); for (let i = 0; i < pills.length; i++) for (let j = i + 1; j < pills.length; j++) sets.push([pills[i], pills[j]]);
       const preps = [];
-      for (const dan of sets) { try { const pr = K.prepareReforge(ctx(), { dan }); if (pr && Array.isArray(pr.phanBo)) preps.push({ dan, pr, e: pr.phanBo.reduce((a, x) => a + DP_PH_IDX.indexOf(x.pham) * x.xs, 0) }); } catch { /* bỏ tổ hợp lỗi */ } }
+      for (const dan of sets) { try { const pr = K.prepareReforge(ctxXem(), { dan }); if (pr && Array.isArray(pr.phanBo)) preps.push({ dan, pr, e: pr.phanBo.reduce((a, x) => a + DP_PH_IDX.indexOf(x.pham) * x.xs, 0) }); } catch { /* bỏ tổ hợp lỗi */ } }
       preps.sort((a, b) => b.e - a.e || a.dan.length - b.dan.length);
       const tx = (pr) => pr.phanBo.filter((x) => x.xs > 0.0005).map((x) => `${DP_PH[x.pham] || x.pham} ${pct(x.xs, 0)}`).join(' · ');
       const sum = (pr, f) => pr.phanBo.filter((x) => f(DP_PH_IDX.indexOf(x.pham))).reduce((a, x) => a + x.xs, 0);
       const hon = (pr) => (cur < 0 ? '' : `<br><span class="vk-mu" style="font-size:12px">cao hơn ${pct(sum(pr, (i) => i > cur), 0)} · thấp hơn ${pct(sum(pr, (i) => i < cur), 0)}</span>`);
-      if (preps.length) html += '<table class="vk-t"><tr><th>Đan</th><th>Mất</th><th>Tẩu hỏa</th><th>Phẩm mới</th></tr>' + preps.slice(0, 6).map((x) => `<tr><td>${x.dan.length ? x.dan.map((id) => esc((Cc.items.get(id) || {}).ten || id)).join(' + ') : '—'}</td><td>${num(x.pr.nam, 1)} năm</td><td>${pct(x.pr.tauHoa, 0)}${x.pr.chet > 0 ? `<br><span class="vk-bad" style="font-size:12px">chết ${pct(x.pr.chet, 1)}</span>` : ''}</td><td>${tx(x.pr)}${hon(x.pr)}</td></tr>`).join('') + '</table>';
+      // 8.19.1-thu.8: DOÁN TRƯỚC trùng kết, KHÔNG gọi reforge (nó cho thời gian trôi nhiều năm, rất chậm). Game quay `reforge:<cảnh giới>` được hai số u1, u2:
+      // u1 < chết -> chết; u1 < tẩu hỏa -> Hạ; không thì phẩm = clamp(nen + (u2<.2 ? +1 : u2<.4 ? -1 : 0), 0, 3). Dựng rng RIÊNG từ run.rngKeys / seed (giống fallback của ctx()), không kéo rng dùng chung.
+      const hien = preps.slice(0, 6), thu = new Array(hien.length).fill(null);
+      let u1 = null, u2 = null;
+      if (!blk) {
+        try {
+          const run0 = c0.run, key = 'reforge:' + p0.cg, F = K.Rng, l = run0.rngKeys && Object.hasOwn(run0.rngKeys, key) ? run0.rngKeys[key] : undefined;
+          const g = l === undefined ? F.fromSeed(`${run0.seed}|rng|${key}`) : new F(l);
+          u1 = g.next(); u2 = g.next();
+        } catch { u1 = null; u2 = null; }
+      }
+      const dl = u2 === null ? 0 : u2 < 0.2 ? 1 : u2 < 0.4 ? -1 : 0;
+      if (u1 !== null) hien.forEach((x, i) => {
+        const pr = x.pr, nen = Number(pr.nen);
+        if (!Number.isFinite(nen)) return;
+        if (u1 < (Number(pr.chet) || 0)) thu[i] = { chet: true, ix: -1 };
+        else if (u1 < (Number(pr.tauHoa) || 0)) thu[i] = { th: true, ix: 0 };
+        else thu[i] = { ix: Math.min(3, Math.max(0, Math.round(nen) + dl)) };
+      });
+      const coThu = thu.some(Boolean);
+      let sao = -1;
+      if (coThu) { let mx = -1; thu.forEach((t) => { if (t && t.ix > mx) mx = t.ix; }); let it = 1e9; thu.forEach((t, i) => { if (t && t.ix === mx && hien[i].dan.length < it) { it = hien[i].dan.length; sao = i; } }); }
+      const thuTxt = (t) => !t ? '<span class="vk-mu">—</span>' : t.chet ? '<b class="vk-bad">chết (thân tử đạo tiêu)</b>' : t.th ? '<b class="vk-bad">tẩu hỏa (Hạ)</b>' : `<b class="${t.ix >= 2 ? 'vk-ok' : t.ix === 0 ? 'vk-bad' : ''}">${DP_PH[DP_PH_IDX[t.ix]]}</b>`;
+      if (preps.length) html += '<table class="vk-t"><tr><th>Đan</th><th>Mất</th><th>Tẩu hỏa</th><th>Phẩm mới</th>' + (coThu ? '<th>Chạy thử ra</th>' : '') + '</tr>' + hien.map((x, i) => `<tr><td>${x.dan.length ? x.dan.map((id) => esc((Cc.items.get(id) || {}).ten || id)).join(' + ') : '—'}</td><td>${num(x.pr.nam, 1)} năm</td><td>${pct(x.pr.tauHoa, 0)}${x.pr.chet > 0 ? `<br><span class="vk-bad" style="font-size:12px">chết ${pct(x.pr.chet, 1)}</span>` : ''}</td><td>${tx(x.pr)}${hon(x.pr)}</td>${coThu ? `<td>${i === sao ? '★ ' : ''}${thuTxt(thu[i])}</td>` : ''}</tr>`).join('') + '</table>' + (coThu ? '<div class="vk-mu" style="font-size:12px;margin-top:4px">★ = tổ hợp ít đan nhất mà ra phẩm cao nhất trong bảng. Lần trùng kết tới ở cảnh giới này đã định: ' + (() => { const r0 = hien.find((x) => !x.dan.length) || hien[0], t0 = thu[hien.indexOf(r0)]; return (t0 && t0.chet ? 'nếu không dùng đan thì chết' : t0 && t0.th ? 'nếu không dùng đan thì tẩu hỏa' : 'không tẩu hỏa khi không dùng đan') + ', phẩm lệch ' + (dl > 0 ? '+1' : dl < 0 ? '−1' : '0') + ' so với gốc'; })() + '. Làm việc khác trước khi trùng kết (đi lại, đánh, bế quan…) có thể đổi kết quả. Tool không trùng kết thay bạn.</div>' : '');
       const nguon = (p0.nguon || []).map((n) => `${esc(n.ten)} ${n.bac >= 0 ? '+' : ''}${n.bac}`).join(' · ');
       html += `<div class="vk-mu" style="font-size:12px;margin-top:6px">Nguồn cộng bậc (gốc Trung): ${nguon || '—'}. Trùng kết tán tu vi về Sơ kỳ và tốn năm kể cả khi hỏng; Tool chỉ xem trước, muốn làm thì dùng nút Đột phá, tab Trùng kết của game.</div>`;
       }
@@ -8880,7 +9098,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       cands.slice(0, 4).forEach((x) => { html += `<div class="vk-row"><span>+ ${esc(x.it.ten)} <span class="vk-mu" style="font-size:12px">${whereToGet(x.it.id) || 'chưa thấy chỗ bán'}</span></span><b>+${pct(x.gain, 1)}</b></div>`; });
       if (tdMax) html += `<div class="vk-row"><span>+ đốt ${tdMax} nấc thọ (−${h0.thieuDot[tdMax - 1].nam} năm)</span><b>+${pct((bestRateWith(nv, [], tdMax, dvm) ?? h0.tiLe) - h0.tiLe, 1)}</b></div>`;
       html += `<div class="vk-row"><span><b>Gom đủ 2 đan tốt nhất + đốt thọ</b></span><b class="vk-ok">${best !== null ? pct(best, 1) : '?'}</b></div>`;
-      html += '<div class="vk-mu" style="font-size:12px">Cộng thêm: ' + dpHoPhapNgan() + ' Đột phá ở động phủ của mình hoặc sư môn cao hơn ở thành thị; linh khí dồi dào +5%. Từ Kết Đan, mọi khoản cộng bị giảm vì bình cảnh. Lên Trúc Cơ khi chưa phá ải bị trừ thêm tỉ lệ và tụt phẩm (bản 0.3.1a), nên tính trên đây giả định đã phá ải.</div>';
+      html += '<div class="vk-mu" style="font-size:12px"><span>Cộng thêm:</span> ' + dpHoPhapNgan() + ' <span>Đột phá ở động phủ của mình hoặc sư môn cao hơn ở thành thị; linh khí dồi dào +5%. Từ Kết Đan, mọi khoản cộng bị giảm vì bình cảnh. Lên Trúc Cơ khi chưa phá ải bị trừ thêm tỉ lệ và tụt phẩm (bản 0.3.1a), nên tính trên đây giả định đã phá ải.</span></div>';
       body.querySelector('#vk-tgt').innerHTML = html;
     } catch (e) { body.querySelector('#vk-tgt').innerHTML = errBox(e); }
     if (!dinh) try { body.querySelector('#vk-nang').innerHTML = dpNangHtml(); } catch (e) { body.querySelector('#vk-nang').innerHTML = errBox(e); }
@@ -9001,7 +9219,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     if (thieuNl.length) h += `<div style="margin-top:6px;font-size:13px">Còn thiếu nguyên liệu (cho một mẻ): ${thieuNl.map((m) => `${esc(m.ten)} ×${m.n} <button type="button" class="vk-btn" data-ln-tim="${esc(m.ten)}" style="padding:1px 6px;font-size:11px">Tìm</button>`).join(' · ')}</div>`;
     function phu() { let h = ''; // 8.16.1-thu.10: tách ra để nhánh không có món nào cũng hiện lò / thi bậc kế / nên học thêm
     try { // 8.16.1-thu.7: lò / dụng cụ đang dùng (chuanBiLuyen.lo = phẩm lò), điều kiện thi bậc kế, đơn phương nên học thêm
-      const LC = TT.core['progress/luyen_che'] || {}, c = ctx(), lo = (nhanh ? nhanh.r.L : (rr[0] && rr[0].L) || {}).lo;
+      const LC = TT.core['progress/luyen_che'] || {}, c = ctxXem(), lo = (nhanh ? nhanh.r.L : (rr[0] && rr[0].L) || {}).lo;
       let dc; try { if (typeof LC.dungCuTot === 'function') dc = LC.dungCuTot(c, ng); } catch (e) { dc = undefined; }
       h += `<div class="vk-row" style="display:block"><span>Dụng cụ / lò đang dùng: </span><b>${Number.isFinite(lo) && lo > 0 ? 'lò ' + esc(phTen(lo)) : 'lò thuê / không lò'}</b>${Number.isFinite(dc) && dc > 0 ? ` <span class="vk-mu">(dụng cụ đang đeo: ${esc(phTen(dc))})</span>` : ''}</div>`;
       const BN = LC.BAC_NGHE || dpBal('balance/crafting').BAC_NGHE, nx = BN && BN[st.bac + 1];
@@ -9192,7 +9410,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     ve();
   }
   function tabNghe(ng) {
-    const K = S.core, c = ctx(), nv = c.run.nhanVat, Cc = C();
+    const K = S.core, c = ctxXem(), nv = c.run.nhanVat, Cc = C();
     const isDan = ng === 'luyen_dan', dv = NGHE_DON_VI[ng] || 'món', tenNghe = NGHE[ng] || ng;
     let html = '', rrAll = null;
     if (isDan) html += ckgCardHtml();
@@ -9314,7 +9532,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       { id: 'van.phan_anh', name: 'Phân Ảnh', g: 'form', atk: true, d: (l, m) => `Chiêu đơn hóa lan, uy ${bmX(v('phan', l, m))}` },
       { id: 'van.van_anh', name: 'Vạn Ảnh', g: 'form', atk: true, tier: 3, d: (l, m) => `Chiêu hóa toàn trận, uy ${bmX(v('van', l, m))}` },
       { id: 'van.quy_nhat', name: 'Quy Nhất', g: 'form', atk: true, d: (l, m) => `Chiêu lan / toàn trận thu về đơn, uy ${bmX(v('quy', l, m))}` },
-      ...he.map(([id, name, h]) => ({ id, name, g: 'element', atk: true, kc: true, d: (l, m) => `Nhuộm chiêu sang hệ ${h}${v('nhiem', l, m) ? `, uy +${bmP(v('nhiem', l, m))} khi khắc địch` : ''}` })),
+      ...he.map(([id, name, h]) => ({ id, name, g: 'element', atk: true, kc: true, d: (l, m) => (v('nhiem', l, m) ? `Nhuộm chiêu sang hệ ${h}, uy +${bmP(v('nhiem', l, m))} khi khắc địch` : `Nhuộm chiêu sang hệ ${h}`) })),
     ];
     return Object.fromEntries(R.map((r) => [r.id, r]));
   }
@@ -9323,11 +9541,12 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   const bmIsHigh = (lv, D) => lv >= D.runeLv.length && lv < D.runeMax;
   function bmRuneState(r, D) {
     const lv = r.level || 0;
-    let t = `cấp ${lv + 1}`;
+    // 8.19.1-thu.30: trả HTML, mỗi mảnh chữ một <span> (nơi gọi không esc nữa)
+    let t = `<span>cấp ${lv + 1}</span>`;
     if (lv < D.runeLv.length) t += ` (${r.points || 0}/${D.runeLv[lv]})`;
-    else if (lv < D.runeMax) t += ` · bình cảnh, bồi thành ${bmP(bmHighChance(r, D))}${r.luck ? ` (đã cộng may mắn ${bmP(r.luck)})` : ''}`;
-    else t += ' (tối đa)';
-    return t + (r.mutant ? ' · Dị văn' : '');
+    else if (lv < D.runeMax) t += ` · <span>bình cảnh, bồi thành ${bmP(bmHighChance(r, D))}</span>${r.luck ? ` <span>(đã cộng may mắn ${bmP(r.luck)})</span>` : ''}`;
+    else t += ' <span>(tối đa)</span>';
+    return t + (r.mutant ? ' · <span>Dị văn</span>' : '');
   }
   const bmRuneName = (id) => { const r = bmRunes()[id]; return r ? r.name : String(id || '—').replace('van.', '').replace(/_/g, ' '); };
   const bmGrade = (it) => Math.max(1, Math.min(8, (it && it.pham_cap) ?? 2));
@@ -9502,7 +9721,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     const recIds = set.map((s) => s.id), nowIds = (n.runes || []).filter((id) => id !== inn.id);
     const rm = nowIds.filter((id) => !recIds.includes(id)), ad = recIds.filter((id) => !nowIds.includes(id));
     const doi = !rm.length && !ad.length ? '<span class="vk-ok">Bộ đang khắc đã là bộ tốt nhất trong số văn đã ngộ.</span>'
-      : `<b>${rm.length && ad.length ? `Đổi ${lst(rm)} → ${lst(ad)}` : ad.length ? `Khắc thêm ${lst(ad)}` : `Bỏ ${lst(rm)} (không thêm giá trị)`}</b>`;
+      : `<b>${rm.length && ad.length ? `<span>Đổi</span> ${lst(rm)} → ${lst(ad)}` : ad.length ? `<span>Khắc thêm</span> ${lst(ad)}` : `<span>Bỏ</span> ${lst(rm)} <span>(không thêm giá trị)</span>`}</b>`;
     const prof = `${hs.cong} công đơn, ${hs.lan} công lan, ${hs.khong_che} khống chế, ${hs.thu} thủ, ${hs.hoi_phuc} hồi (${hs.eff} hiệu ứng) trên kinh mạch; hệ chủ đạo ${esc(Object.entries(hs.he).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([h]) => heTen(h)).join('/') || 'không có')}`;
     return head + `<div class="vk-mu" style="font-size:12.5px;line-height:1.5">Hồ sơ bộ đang gắn: ${prof}. Chấm bộ văn cho <b>${esc(it.ten)}</b> (${BM_TANG[ti]}, ${slots} ô khắc) trong số văn bạn đã ngộ: mỗi bước chọn văn làm uy chiêu hiệu dụng tăng nhiều nhất và hợp luật nhóm của game (groupAllows). Gợi ý theo hồ sơ bộ, trọng số do Tool tự đặt, chưa đánh thử trận.</div>
       <div class="tc-sec"><b>Đang khắc</b>${lst(nowIds)} <span class="vk-mu">· uy ${now ? num(now.r.uy, 2) : '?'}, hồi ${now ? num(now.r.hoi, 0) : '?'}, điểm ${now ? num(now.d, 2) : '?'}</span></div>
@@ -9511,7 +9730,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   }
 
   function tabBanMenh() {
-    const K = S.core, c = ctx(), Cc = C(), nv = c.run.nhanVat, D = bmD(), RN = bmRunes(), n = nv.natal;
+    const K = S.core, c = ctxXem(), Cc = C(), nv = c.run.nhanVat, D = bmD(), RN = bmRunes(), n = nv.natal;
     const row = (a, b) => `<div class="vk-row"><span>${a}</span><b style="text-align:right">${b}</b></div>`;
     const miss = ['refineQuote', 'ascendQuote', 'refineBlock', 'natalItemError', 'ascendBlock', 'temperBlock', 'devourCandidates', 'devourItemError', 'innateRuneOf'].filter((k) => !has(k));
     let html = '';
@@ -9523,18 +9742,18 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       const damaged = n.damagedUntil && n.damagedUntil > nv.tuoi;
       const inn = n.innate;
       const runesOn = n.runes.map((id) => { const r = (nv.natalRunes || {})[id] || { level: 0 }; return `<span class="tc-pill">${esc(bmRuneName(id))} · cấp ${r.level + 1}${r.mutant ? ' · Dị văn' : ''}</span>`; }).join('') || '<span class="vk-mu">chưa khắc văn nào</span>';
-      const kho = Object.entries(nv.natalRunes || {}).filter(([id]) => id !== inn.id).map(([id, r]) => `<span class="tc-pill">${esc(bmRuneName(id))} · ${esc(bmRuneState(r, D))}${n.runes.includes(id) ? ' · đang khắc' : ''}</span>`).join('');
+      const kho = Object.entries(nv.natalRunes || {}).filter(([id]) => id !== inn.id).map(([id, r]) => `<span class="tc-pill">${esc(bmRuneName(id))} · ${bmRuneState(r, D)}${n.runes.includes(id) ? ' · <span>đang khắc</span>' : ''}</span>`).join('');
       const tmp = (nv.natalTemper || {})[nv.canhGioi] || 0;
       const dev = (nv.natalYear && nv.natalYear.year === Math.floor(nv.tuoi)) ? nv.natalYear.devoured : 0;
       const dTen = it && it.chieu ? 'Chiêu bản mệnh (món có chiêu)' : 'Pháp khí bị động';
-      html += `<div class="vk-card"><h3>Bản Mệnh Của ${esc(nv.ten)}</h3>
+      html += `<div class="vk-card"><h3>Bản Mệnh Của ${esc(tenNguoi(nv))}</h3>
         ${row('Pháp bảo', esc(it ? it.ten : n.item))}
         ${row('Phẩm', `${esc(bmPham(n.grade))}${n.grade > n.base ? ` <span class="vk-mu">(gốc ${esc(bmPham(n.base))}, đã nâng ${n.grade - n.base})</span>` : ''}`)}
         ${row('Loại', esc(dTen))}
         ${row('Tầng', `${BM_TANG[ti]} <span class="vk-mu">· tâm huyết ${n.exp}${nextT !== undefined ? '/' + nextT : ' (đầy)'}</span>`)}
         ${row('Hệ số cố định', bmX(D.mult[ti]))}
         ${row('Ô khắc văn', `${n.runes.length}/${slots}`)}
-        ${row('Văn bẩm sinh', `${esc(bmRuneName(inn.id))} · ${esc(bmRuneState(inn, D))}`)}
+        ${row('Văn bẩm sinh', `${esc(bmRuneName(inn.id))} · ${bmRuneState(inn, D)}`)}
         <div class="vk-mu" style="font-size:12.5px;margin:2px 0 4px">${esc(RN[inn.id] ? RN[inn.id].d(inn.level, inn.mutant) : '')}</div>
         ${row('Huyết luyện cảnh giới này', `${tmp}/${D.tempMax}`)}
         ${row('Nuốt món năm nay', `${dev}/${D.devourMax}`)}
@@ -9623,7 +9842,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
         return `<div class="tc-sec"><b>${esc(it.ten)} <span class="vk-mu">· ${esc(bmPham(g))}${weak ? ' · quá yếu, điểm giảm nửa' : ''}</span></b>${chips}</div>`;
       };
       html += `<div class="vk-card"><h3>Nuốt Món Ngộ Văn</h3>
-        <div class="vk-mu" style="font-size:12.5px;line-height:1.5">Mỗi năm nuốt tối đa ${D.devourMax} món (còn ${Math.max(0, dLeft)}). Mỗi món hiện ${D.cand} văn ứng viên, bạn chọn một: văn chưa có thì ngộ mới (cần món không yếu hơn bản mệnh quá ${D.newGap} phẩm), văn đã có thì cộng điểm bằng hệ số phẩm của món (cấp 2 ở ${D.runeLv[0]} điểm, cấp 3 ở ${D.runeLv[1]}; mỗi lần nuốt có ${bmP(D.runeFail)} hụt không cộng, ${bmP(D.runeLucky)} được nhân ${D.runeLuckyMult}). Từ cấp 3 lên cấp ${D.runeMax + 1} là <b>bình cảnh</b>: không cộng điểm mà bồi bằng xác suất (${D.runeHigh.map((x, i) => `cấp ${D.runeLv.length + i + 1}→${D.runeLv.length + i + 2}: ${bmP(x)}`).join(', ')}), hụt thì lần sau dễ hơn; món phải không thấp hơn bản mệnh quá ${D.runeHighGap} phẩm. Mỗi lần văn lên cấp có ${bmP(D.runeMut)} hóa <b>Dị văn</b> (${bmP(D.runeMutTop)} khi chạm cấp tối đa), uy lực ×${D.runeMutMult} (nhóm dạng cộng ${bmP(D.runeMutForm)}). Văn đã tối đa không còn xuất hiện trong ứng viên.
+        <div class="vk-mu" style="font-size:12.5px;line-height:1.5">Mỗi năm nuốt tối đa ${D.devourMax} món (còn ${Math.max(0, dLeft)}). Mỗi món hiện ${D.cand} văn ứng viên, bạn chọn một: văn chưa có thì ngộ mới (cần món không yếu hơn bản mệnh quá ${D.newGap} phẩm), văn đã có thì cộng điểm bằng hệ số phẩm của món (cấp 2 ở ${D.runeLv[0]} điểm, cấp 3 ở ${D.runeLv[1]}; mỗi lần nuốt có ${bmP(D.runeFail)} hụt không cộng, ${bmP(D.runeLucky)} được nhân ${D.runeLuckyMult}). Từ cấp 3 lên cấp ${D.runeMax + 1} là <b>bình cảnh</b><span>: không cộng điểm mà bồi bằng xác suất (</span>${D.runeHigh.map((x, i) => `<span>cấp ${D.runeLv.length + i + 1}→${D.runeLv.length + i + 2}: ${bmP(x)}</span>`).join(', ')}<span>), hụt thì lần sau dễ hơn; món phải không thấp hơn bản mệnh quá ${D.runeHighGap} phẩm. Mỗi lần văn lên cấp có ${bmP(D.runeMut)} hóa</span> <b>Dị văn</b> (${bmP(D.runeMutTop)} khi chạm cấp tối đa), uy lực ×${D.runeMutMult} (nhóm dạng cộng ${bmP(D.runeMutForm)}). Văn đã tối đa không còn xuất hiện trong ứng viên.
         Ứng viên được game gieo theo kiếp, món, năm tuổi và số món đã nuốt, nên đổi khi sang năm hoặc sau mỗi lần nuốt.</div>
         ${has('devourCandidates', 'devourItemError') ? (nut.slice(0, 10).map(mk).join('') || '<div class="vk-mu" style="margin-top:8px">Không có món nào nuốt được lúc này (cần pháp khí đang nằm trong túi và chưa khóa; món đang gắn trên kinh mạch thì không nuốt được, nhưng bản dư trong túi thì nuốt được).</div>') + (nutKhac > 0 ? `<div class="vk-mu" style="font-size:12px">Còn ${nutKhac} món khác.</div>` : '') : needMsg('ứng viên văn khi nuốt')}</div>`;
     }
@@ -9636,7 +9855,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     // ── 5. Bảng tham khảo
     const groups = {};
     Object.values(RN).forEach((r) => { (groups[r.g] = groups[r.g] || []).push(r); });
-    const runeHtml = Object.keys(BM_NHOM).filter((g) => groups[g]).map((g) => `<div class="tc-sec"><b>${esc(BM_NHOM[g])}${BM_NHOM_TOIDA[g] ? ` <span class="vk-mu">· tối đa ${BM_NHOM_TOIDA[g]} văn trên ô khắc</span>` : ''}</b>${groups[g].map((r) => `<div style="margin:2px 0"><b>${esc(r.name)}</b>${r.atk ? ` <span class="vk-mu">(${r.kc ? 'chiêu công và khống chế' : 'chiêu công'})</span>` : ''}${r.relic ? ' <span class="vk-mu">(pháp khí bị động)</span>' : ''}${r.tier ? ` <span class="vk-mu">(cần ${BM_TANG[r.tier]})</span>` : ''}<br><span class="vk-mu" style="font-size:12.5px">Cấp 1: ${esc(r.d(0))}<br>Cấp 3: ${esc(r.d(2))}<br>Cấp ${D.runeMax + 1}: ${esc(r.d(D.runeMax))}<br>Dị văn cấp ${D.runeMax + 1}: ${esc(r.d(D.runeMax, true))}</span></div>`).join('')}</div>`).join('');
+    const runeHtml = Object.keys(BM_NHOM).filter((g) => groups[g]).map((g) => `<div class="tc-sec"><b>${esc(BM_NHOM[g])}${BM_NHOM_TOIDA[g] ? ` <span class="vk-mu">· tối đa ${BM_NHOM_TOIDA[g]} văn trên ô khắc</span>` : ''}</b>${groups[g].map((r) => `<div style="margin:2px 0"><b>${esc(r.name)}</b>${r.atk ? ` <span class="vk-mu">(${r.kc ? 'chiêu công và khống chế' : 'chiêu công'})</span>` : ''}${r.relic ? ' <span class="vk-mu">(pháp khí bị động)</span>' : ''}${r.tier ? ` <span class="vk-mu">(cần ${BM_TANG[r.tier]})</span>` : ''}<br><span class="vk-mu" style="font-size:12.5px"><span>Cấp 1:</span> <span>${esc(r.d(0))}</span><br><span>Cấp 3:</span> <span>${esc(r.d(2))}</span><br><span>Cấp ${D.runeMax + 1}:</span> <span>${esc(r.d(D.runeMax))}</span><br><span>Dị văn cấp ${D.runeMax + 1}:</span> <span>${esc(r.d(D.runeMax, true))}</span></span></div>`).join('')}</div>`).join('');
     html += `<div class="vk-card"><h3>Cách Bản Mệnh Lớn Lên</h3>
       <div style="font-size:13px;line-height:1.6">
         <div>• Tầng theo tâm huyết: <span>${D.tier.map((e, i) => `<span>${BM_TANG[i]} từ ${e}</span>`).join(' · ')}</span>.</div>
@@ -9958,7 +10177,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     try { box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch {}
   }
   function tabBanDo() {
-    const K = S.core, c = ctx(), run = c.run, Cc = C(), P = K.taoBenTa(run.nhanVat, Cc);
+    const K = S.core, c = ctxXem(), run = c.run, Cc = C(), P = K.taoBenTa(run.nhanVat, Cc);
     // 8.4.2-thu.3: danh sách sự kiện đã tính (đường đi, mối đe dọa, mô phỏng quái) nhớ theo chữ ký state; game chưa đổi thì dùng lại, nút Làm mới xóa
     const kyBd = kyNay(); let items = S.tCache && S.tCache.bd && S.tCache.bd.ky === kyBd ? S.tCache.bd.items : null;
     if (!items) {
@@ -10035,25 +10254,25 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     return '';
   }
   function ddMota(x) {
-    const f = [];
+    const f = [], sp = (t) => '<span>' + esc(t) + '</span>'; // 8.19.1-thu.30: mỗi mảnh một span để dịch được
     try {
       const tang = DD_TANG_TEN[x.tang] || '';
       if (x.loai === 'tong_mon' || x.phai) {
-        f.push(tang || ddLoai(x.loai));
-        if (x.qg) f.push(x.qg);
-        if (x.phai) f.push('Phái ' + (DD_PHAI[x.phai] || tcWord(String(x.phai).replace(/_/g, ' '))));
+        f.push(sp(tang || ddLoai(x.loai)));
+        if (x.qg) f.push(sp(x.qg));
+        if (x.phai) f.push(sp('Phái ' + (DD_PHAI[x.phai] || tcWord(String(x.phai).replace(/_/g, ' ')))));
         const he = [].concat(x.he || []).filter(Boolean);
-        if (he.length) f.push('Hệ ' + he.map(heTen).join(' / '));
-        if (x.phai) f.push(DD_DAO[x.dao || 'chinh'] || tcWord(String(x.dao)));
+        if (he.length) f.push('<span>Hệ</span> ' + he.map((h) => sp(heTen(h))).join(' / '));
+        if (x.phai) f.push(sp(DD_DAO[x.dao || 'chinh'] || tcWord(String(x.dao))));
       } else {
-        f.push(tang || ddLoai(x.loai));
-        if (x.qg) f.push(x.qg);
+        f.push(sp(tang || ddLoai(x.loai)));
+        if (x.qg) f.push(sp(x.qg));
       }
-      if (x.loai === 'thanh' || x.loai === 'kinh_do' || x.tang === 'dai_tong_mon') f.push('Có Trận Truyền Tống');
-      if (x.ht) f.push('Có Hộ Thành Đại Trận');
+      if (x.loai === 'thanh' || x.loai === 'kinh_do' || x.tang === 'dai_tong_mon') f.push(sp('Có Trận Truyền Tống'));
+      if (x.ht) f.push(sp('Có Hộ Thành Đại Trận'));
     } catch (e) { /* thiếu dữ liệu thì bỏ dòng tóm tắt */ }
     let html = '';
-    if (f.length) html += `<div style="margin:6px 0 2px;font-size:13px;line-height:1.5"><b>Tóm Tắt:</b> ${esc(f.join(' · '))}</div>`;
+    if (f.length) html += `<div style="margin:6px 0 2px;font-size:13px;line-height:1.5"><b>Tóm Tắt:</b> ${f.join(' · ')}</div>`;
     let fl = ''; try { fl = ddFlavor(x); } catch (e) { fl = ''; }
     if (fl) html += `<div class="vk-mu" style="margin:2px 0 6px;font-size:12.5px;line-height:1.5">${esc(fl)}</div>`;
     return html;
@@ -10573,7 +10792,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
         if (++n0 > 300) break;
         const sl = nmViTri(c, n); if (!sl) continue;
         if (!L.kt.has(sl)) L.kt.set(sl, []);
-        L.kt.get(sl).push(`${n.ten} (${NM_TEN[n.danhPhan] || n.danhPhan}, ${realmLabel(n.canhGioi, n.tieuCanhGioi)})`);
+        L.kt.get(sl).push(`${tenNguoi(n)} (${NM_TEN[n.danhPhan] || n.danhPhan}, ${realmLabel(n.canhGioi, n.tieuCanhGioi)})`);
       }
     }
     BDL.lop = L; return L;
@@ -10782,7 +11001,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       }
       // chấm người chơi (phần tử DOM để nhấp nháy bằng CSS)
       const m = myXY();
-      if (m) { me.style.display = ''; me.style.transform = `translate(${tx(m[0]).toFixed(1)}px,${ty(m[1]).toFixed(1)}px)`; me.querySelector('b').textContent = String((run.nhanVat && run.nhanVat.ten) || 'Bạn'); }
+      if (m) { me.style.display = ''; me.style.transform = `translate(${tx(m[0]).toFixed(1)}px,${ty(m[1]).toFixed(1)}px)`; me.querySelector('b').textContent = String((run.nhanVat && tenNguoi(run.nhanVat)) || 'Bạn'); }
       else me.style.display = 'none';
     };
     const req = () => { if (!raf) raf = requestAnimationFrame(ve); };
@@ -11232,7 +11451,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   // ── Cảnh báo (Tổng quan) + thăng cấp xa hơn + tự kiểm tra
   const BC_AI_CANH = 'Đang ở ải bình cảnh: tu vi mọi nguồn chỉ thấm 1/10. Phá ải bằng sự kiện cơ duyên, chuỗi kỳ ngộ, mini game, đan phá bình cảnh (~nửa ải) / yêu tài (~1/4). Trong một chuyến bí cảnh chỉ lần cơ duyên phá bình cảnh đầu tiên có tác dụng (0.3.2).';
   function warnings() {
-    const K = S.core, c = ctx(), run = c.run, nv = run.nhanVat, w = [];
+    const K = S.core, c = ctxXem(), run = c.run, nv = run.nhanVat, w = [];
     try { const left = K.thoNguyenToiDa(nv) - nv.tuoi; if (left < 30) w.push(['bad', `Thọ chỉ còn ${Math.floor(left)} năm.`]); } catch {}
     if (has('chuanBiBeQuan', 'retreatTargetGain')) { try { const { p } = planData(); if (p.need > 0 && p.hereYears !== Infinity && p.hereYears > p.left - 5) w.push(['bad', `Bế quan ở chỗ này cần ~${Math.ceil(p.hereYears)} năm mới tới Đại viên mãn, nhưng thọ chỉ còn ${Math.floor(p.left)} năm. Xem tab Đột phá.`]); } catch {} }
     if ((nv.lichLuyen || 0) < 2) w.push(['bad', 'Lịch luyện sắp cạn: bế quan sẽ ngưng trệ. Đi đánh, đi xa để hồi.']);
@@ -11257,7 +11476,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   }
   function masterInfo(c) {
     const ms = Object.values(c.run.npc || {}).filter((n) => n.song && n.danhPhan === 'su_phu');
-    return ms.map((m) => `${esc(m.ten)} (thiện cảm ${Math.round(m.haoCam ?? 0)})`).join(', ');
+    return ms.map((m) => `${esc(tenNguoi(m))} (thiện cảm ${Math.round(m.haoCam ?? 0)})`).join(', ');
   }
   // ═════════════════════════ KHO DỮ LIỆU SỐNG (API game) ═════════════════════════
   // Mục đích: không cần tải file source của game mỗi lần game cập nhật.
@@ -12068,7 +12287,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     } catch (e) { console.error('[aw] repaint', e); }
   }
   function tongQuanExtra() {
-    const c = ctx();
+    const c = ctxXem();
     const w = warnings();
     const warnHtml = awWarnHtml(w);
     body.insertAdjacentHTML('afterbegin', `<div class="vk-card" id="vk-warn"><h3>Cảnh báo</h3>${warnHtml}</div>${statusCard(c)}`);
@@ -12088,11 +12307,12 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       if (R.mods.length) {
         const txt = R.mods.map((m) => esc(String(m.name)) + (m.version != null ? ' ' + esc(String(m.version)) : '')).join(', ') + (R.ok ? ' · thêm ' + R.nAdd + ', sửa ' + R.nPatch + ' mục nội dung' : '');
         body.insertAdjacentHTML('beforeend', `<div class="vk-card" id="vk-modline"><div class="vk-row"><span>Đang chạy cùng</span><b style="text-align:right">${txt}</b></div><div class="vk-mu" style="font-size:12px;margin-top:2px"><a href="#" id="vk-modline-go">Xem chi tiết ở Hệ Thống</a></div></div>`);
-        const a = body.querySelector('#vk-modline-go'); if (a) a.onclick = (ev) => { ev.preventDefault(); goTab('hts'); };
+        const a = body.querySelector('#vk-modline-go'); if (a) a.onclick = (ev) => { ev.preventDefault(); htsTcDat('dl'); goTab('hts'); };
       }
     } catch (e) { console.error('[modx] dòng gọn', e); }
   }
 
+  const VKX_QR_UH = 'data:image/webp;base64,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';
   // ═══════════════ TAB HỆ THỐNG (7.17.4-thu.41) ═══════════════
   // Chỗ dành cho việc của Tool và game, không phải của nhân vật: tự kiểm tra, mod khác, kho dữ liệu, xuất và tải.
   // ═══════════════ CHUYỂN MÁY: XUẤT / NHẬP CÀI ĐẶT (8.9.2-thu.6) ═══════════════
@@ -12299,8 +12519,16 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     q('gd-diden').onchange = (e) => gdLuu('vkx_diden', e.target.value);
     q('gd-bao').onchange = (e) => gdLuu('vkx_bao', e.target.value);
   }
+  // 8.19.1-thu.4: tab con của Hệ Thống (Cài đặt · Dữ liệu · Hướng dẫn); thẻ giữ nguyên id, chỉ ẩn/hiện theo tab con
+  const HTS_TC = [['cd', 'Cài đặt', ['vk-cn', 'vk-meo', 'vk-gd', 'vk-fabo', 'vk-cdo', 'vk-an', 'vk-nen', 'vk-hk']], ['dl', 'Dữ liệu', ['vk-cm', 'vk-sl', 'vk-ds', 'vk-xt', 'vk-aw', 'vk-modx']], ['hd', 'Hướng dẫn', ['vk-hdn']], ['uh', 'Ủng hộ', ['vk-uh']]];
+  function htsTcDoc() { try { const v = sessionStorage.getItem('vkx_hts_tc'); if (HTS_TC.some((x) => x[0] === v)) return v; } catch (e) { /* bỏ qua */ } return 'cd'; }
+  function htsTcDat(id) { S.htsTc = id; try { sessionStorage.setItem('vkx_hts_tc', id); } catch (e) { /* bỏ qua */ } }
+  function htsTcVe(id) {
+    for (const b of body.querySelectorAll('.vkx-tc button')) b.classList.toggle('on', b.dataset.tc === id);
+    for (const t of HTS_TC) for (const cid of t[2]) { const c = body.querySelector('#' + cid); if (c) c.style.display = t[0] === id ? '' : 'none'; }
+  }
   function tabHeThong() {
-    body.innerHTML = '<div class="vk-card" id="vk-hdn"></div><div class="vk-card" id="vk-cn"></div><div class="vk-card" id="vk-cm"></div><div class="vk-card" id="vk-sl"></div><div class="vk-card" id="vk-nen"></div><div class="vk-card" id="vk-aw"></div><div class="vk-card" id="vk-modx"></div><div class="vk-card" id="vk-ds"></div><div class="vk-card" id="vk-xt"></div><div class="vk-card" id="vk-hk"></div>';
+    body.innerHTML = '<div class="vk-card" id="vk-hdn"></div><div class="vk-card" id="vk-cn"></div><div class="vk-card" id="vk-cm"></div><div class="vk-card" id="vk-sl"></div><div class="vk-card" id="vk-nen"></div><div class="vk-card" id="vk-aw"></div><div class="vk-card" id="vk-modx"></div><div class="vk-card" id="vk-ds"></div><div class="vk-card" id="vk-xt"></div><div class="vk-card" id="vk-hk"></div><div class="vk-card" id="vk-uh"></div>';
     try {
       const hc = body.querySelector('#vk-hdn');
       const QA = [
@@ -12309,6 +12537,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
         ['Chấm đỏ, chấm cam là gì?', 'Chấm cam trên ⟳ / ⋯: có bản mới để cập nhật. Chấm đỏ trên 📜: Tool vừa lên bản, bấm để xem có gì mới.'],
         ['Thu gọn và mở lại Tool?', 'Nút ✕ chỉ thu gọn, không tắt, Auto vẫn chạy. Mở lại bằng nút nổi Trợ Lý hoặc phím tắt (đổi ở thẻ Phím tắt bên dưới; chỉ dùng trên máy có bàn phím).'],
         ['Tool có khóa Tỉ thí, có gian lận không?', 'Không. Tool chỉ đọc dữ liệu và điều khiển bằng lệnh game như người chơi bấm tay, không sửa luật game nên không khóa Tỉ thí.'],
+        ['Tân thủ và Thành thạo khác gì?', 'Tân thủ chỉ hiện các mục cơ bản cho đỡ rối; Thành thạo hiện tất cả. Đổi bằng nút 🌱 / 🎓 ở thanh trên hoặc ở Hệ Thống → Cài đặt. Mục bị ẩn vẫn tìm được bằng ô Tìm.'],
         ['Auto nằm đâu, tắt thế nào?', 'Nhóm Tự Động. Mọi Auto mặc định TẮT; khi chạy có thanh trạng thái và nút Dừng.'],
         ['Trên điện thoại các nút nằm đâu?', 'Nút ⋯ ở thanh trên gom Cập nhật, Mục này làm gì, Báo lỗi. Thanh nhóm ở dưới, vuốt ngang để thấy thêm nhóm.'],
         ['Gặp lỗi thì làm gì?', 'Cập nhật bản mới trước. Vẫn lỗi: Hệ Thống → Tự kiểm tra xem Tool báo gì, rồi vào Báo Lỗi gửi kèm ảnh chụp.'],
@@ -12332,6 +12561,21 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       const meo0 = body.querySelector('#vk-meo');
       if (meo0) { meo0.insertAdjacentHTML('afterend', '<div class="vk-card" id="vk-gd"></div>'); gdMount(body.querySelector('#vk-gd')); }
     } catch (e) { console.error('[gd] mount', e); }
+    try {   // 8.19.1-thu.6: nút nổi tự mờ (chỉ máy cảm ứng)
+      const gd1 = body.querySelector('#vk-gd'); let cam = false; try { cam = window.matchMedia('(pointer: coarse)').matches; } catch (e) { /* bỏ qua */ }
+      if (gd1 && cam) {
+        const fm = () => { try { return localStorage.getItem('vkx_fab_mo') !== '0'; } catch (e) { return true; } };
+        gd1.insertAdjacentHTML('afterend', '<div class="vk-card" id="vk-fabo"><h3>Nút nổi ☯</h3><label style="font-size:13px"><input type="checkbox" id="fabo-mo"' + (fm() ? ' checked' : '') + '> Tự mờ sau 3 giây không chạm</label><div class="vk-mu" style="font-size:12px;margin-top:4px">Giúp nút đỡ che game trên điện thoại. Chạm vào là rõ lại; kéo nút sang mép nào thì nó bám mép đó.</div></div>');
+        body.querySelector('#fabo-mo').onchange = (e) => { try { localStorage.setItem('vkx_fab_mo', e.target.checked ? '1' : '0'); } catch (x) { /* bỏ qua */ } };
+      }
+    } catch (e) { console.error('[fabo] mount', e); }
+    try {   // 8.19.1-thu.5: chế độ Tân thủ / Thành thạo
+      const gd0 = body.querySelector('#vk-gd'), cdv = UI.cheDo ? UI.cheDo() : 'thanh_thao';
+      if (gd0) {
+        gd0.insertAdjacentHTML('afterend', '<div class="vk-card" id="vk-cdo"><h3>Chế độ hiển thị</h3><label style="display:block;font-size:13px"><input type="radio" name="vk-cdo" value="tan_thu"' + (cdv === 'tan_thu' ? ' checked' : '') + '> Tân thủ: chỉ hiện các mục cơ bản (Tổng Quan, Tàng Kinh Các, Đột Phá & Thọ, Luyện Đan, tra cứu Vật Phẩm / Quái Vật / Địa Danh / Sự Kiện, Auto Build, Auto Sự Kiện, Hệ Thống, Báo Lỗi)</label><label style="display:block;font-size:13px;margin-top:4px"><input type="radio" name="vk-cdo" value="thanh_thao"' + (cdv === 'thanh_thao' ? ' checked' : '') + '> Thành thạo: hiện tất cả mục</label><div class="vk-mu" style="font-size:12px;margin-top:4px">Chế độ chỉ ẩn thêm trên cây mục, không đổi danh sách «Ẩn Mục» của bạn. Ô Tìm trong mod vẫn tìm được mục đang ẩn. Đổi nhanh bằng nút 🌱 / 🎓 ở thanh trên.</div></div>');
+        body.querySelector('#vk-cdo').onchange = (e) => { const t = e.target; if (t && t.name === 'vk-cdo' && UI.datCheDo) UI.datCheDo(t.value); };
+      }
+    } catch (e) { console.error('[cdo] mount', e); }
     try {   // 8.17.3-thu.7: thẻ Ẩn Mục
       const meo = body.querySelector('#vk-meo');
       if (meo) {
@@ -12357,7 +12601,6 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
         };
         body.querySelector('#vk-an-het').onclick = () => { anGhi({ g: [], t: [], c: [] }); drawTabs(); ve(); };
         ve();
-        if (S.anFocus) { S.anFocus = false; try { body.querySelector('#vk-an').scrollIntoView({ block: 'start' }); } catch (e) { /* bỏ qua */ } }
       }
     } catch (e) { console.error('[an] mount', e); }
     try { nenMount(body.querySelector('#vk-nen')); } catch (e) { console.error('[nen] mount', e); }
@@ -12366,7 +12609,62 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     try { dsMount(body.querySelector('#vk-ds'), true); } catch (e) { console.error('[ds] mount', e); }
     try { dsToolsMount(body.querySelector('#vk-xt'), true); } catch (e) { console.error('[ds] tools', e); }
     try { hkMount(body.querySelector('#vk-hk')); } catch (e) { console.error('[hk] mount', e); }
+    try { uhMount(body.querySelector('#vk-uh')); } catch (e) { console.error('[uh] mount', e); }
+    body.insertAdjacentHTML('afterbegin', '<div class="vkx-tc">' + HTS_TC.map((t) => '<button type="button" data-tc="' + t[0] + '">' + t[1] + '</button>').join('') + '</div>');
+    body.querySelector('.vkx-tc').onclick = (ev) => { const b = ev.target.closest && ev.target.closest('button[data-tc]'); if (b) { htsTcDat(b.dataset.tc); htsTcVe(b.dataset.tc); body.scrollTop = 0; } };
+    htsTcVe(S.htsTc = htsTcDoc());
+    if (S.anFocus) { S.anFocus = false; try { body.querySelector('#vk-an').scrollIntoView({ block: 'start' }); } catch (e) { /* bỏ qua */ } }
     if (S.hkFocus) { S.hkFocus = false; const c = body.querySelector('#vk-hk'); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'start' }); }
+  }
+
+  // ═══════════════ ỦNG HỘ (8.19.1-thu.10) ═══════════════
+  // Tab con "Ủng hộ" của Hệ Thống: QR nhúng sẵn (VKX_QR_UH), bấm ảnh để xem to, nút lưu ảnh. Không nhắc ở chỗ nào khác.
+  const VKX_PAYPAL = 'https://www.paypal.com/paypalme/SHGPhuoc'; // PayPal.Me của người làm Tool (nhận từ nước ngoài; dùng link đầy đủ vì paypal.me ngắn đôi khi ra trang giới thiệu)
+  const VKX_LINK_NHOM = { facebook: 'https://www.facebook.com/share/g/1FDS9mVfUi/', discord: 'https://discord.gg/rysRp4Fma' }; // rỗng thì không hiện nút
+  function uhMount(c) {
+    if (!c) return;
+    let nuocNgoai = false; try { const D = window.__vkxDich; nuocNgoai = !!(D && D.lang && D.lang !== 'vi'); } catch (e) { /* bỏ qua */ }   // en/zh: PayPal trước, QR sau
+    const qrKhoi = (nuocNgoai ? '<div class="vk-mu" style="font-size:12px;text-align:center;margin-top:10px">VietQR (chỉ app ngân hàng Việt Nam)</div>' : '')
+      + '<img id="vk-uh-qr" src="' + VKX_QR_UH + '" alt="QR ủng hộ" style="display:block;max-width:240px;width:100%;margin:8px auto;border-radius:12px;cursor:zoom-in">'
+      + '<div style="text-align:center;margin:6px 0"><button type="button" class="vk-btn" id="vk-uh-luu">Lưu ảnh QR</button></div>';
+    const ppKhoi = '<div style="text-align:center;margin:10px 0 4px"><a class="vk-btn" id="vk-uh-pp" href="' + esc(VKX_PAYPAL) + '" target="_blank" rel="noopener noreferrer">💳 <span>Ủng hộ qua PayPal</span></a></div>'
+      + '<div class="vk-mu" style="font-size:12px;text-align:center">Thẻ Visa / Mastercard hoặc tài khoản PayPal, dùng được ở nước ngoài.</div>';
+    c.innerHTML = '<h3>Ủng hộ người làm Tool</h3>'
+      + '<div style="font-size:13px;line-height:1.6">Tool miễn phí và đủ tính năng, không ủng hộ vẫn dùng hết. Nếu thấy Tool có ích, bạn có thể mời người làm một ly cà phê qua mã QR dưới đây (Vietcombank, quét bằng app ngân hàng Việt Nam bất kỳ). Cảm ơn bạn!</div>'
+      + (nuocNgoai ? ppKhoi + qrKhoi : qrKhoi + ppKhoi)
+      + '<div style="text-align:center;margin:10px 0 4px"><button type="button" class="vk-btn sec" id="vk-uh-game">Ủng hộ tác giả game</button></div>'
+      + '<div class="vk-mu" style="font-size:12px;text-align:center">Mở bảng ủng hộ của chính game Vạn Kiếp Tu Tiên (Hải Quân, Bấc Team).</div>'
+      + '<details id="vk-camon" style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Cảm ơn</summary>'
+      + '<div style="font-size:13px;line-height:1.7;margin-top:6px">'
+      + '<div>Hải Quân · Bấc Team: làm ra game Vạn Kiếp Tu Tiên và mở cửa cho mod.</div>'
+      + '<div>Minhndt3: tác giả khởi đầu của Tool này.</div>'
+      + '<div>Các đạo hữu đã góp ý và thử lỗi giúp Tool tốt dần.</div>'
+      + (VKX_LINK_NHOM.facebook || VKX_LINK_NHOM.discord ? '<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">'
+        + (VKX_LINK_NHOM.facebook ? '<a class="vk-btn sec" href="' + esc(VKX_LINK_NHOM.facebook) + '" target="_blank" rel="noopener noreferrer">Nhóm Facebook</a>' : '')
+        + (VKX_LINK_NHOM.discord ? '<a class="vk-btn sec" href="' + esc(VKX_LINK_NHOM.discord) + '" target="_blank" rel="noopener noreferrer">Góp ý Discord</a>' : '') + '</div>' : '')
+      + '<div class="vk-mu" style="font-size:12px;margin-top:6px">Tool chạy trong máy bạn; chỉ gửi dữ liệu khi bạn bấm Báo lỗi.</div>'
+      + '</div></details>'
+      + '<div class="vk-mu" style="font-size:12px;margin-top:8px">Tool do Minhndt3 khởi đầu, nay được tiếp tục phát triển và cập nhật.</div>';
+    const game = c.querySelector('#vk-uh-game');
+    if (game) game.onclick = () => {
+      try { TT.hud.getState().moHopPhu('ung-ho'); try { UI.close(); } catch (e) { /* bỏ qua */ } }
+      catch (e) { try { UI.notify('Mở ở màn đầu game: nút Ủng hộ tác giả', 4500); } catch (e2) { /* bỏ qua */ } }
+    };
+    const luu = c.querySelector('#vk-uh-luu');
+    if (luu) luu.onclick = () => {
+      const a = document.createElement('a');
+      a.href = VKX_QR_UH; a.download = 'ung-ho-tool-van-kiep.webp';
+      document.body.appendChild(a); a.click(); a.remove();
+    };
+    const im = c.querySelector('#vk-uh-qr');
+    if (im) im.onclick = () => {
+      const o = document.createElement('div');
+      o.className = 'vkx-uh-phu';
+      o.style.cssText = 'position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;cursor:zoom-out';
+      o.innerHTML = '<img src="' + VKX_QR_UH + '" alt="QR ủng hộ" style="max-width:92vw;max-height:92vh;background:#fff;border-radius:12px">';
+      o.onclick = () => o.remove();
+      document.body.appendChild(o);
+    };
   }
 
   // ═══════════════ BÁO LỖI (8.2.0-thu.4) ═══════════════
@@ -12428,10 +12726,12 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       <div id="bl-tot" class="vk-mu" style="font-size:12px;margin-bottom:6px"></div>
       <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="vk-btn" id="bl-gui"${bat ? '' : ' style="display:none"'}>Gửi</button><button class="vk-btn sec" id="bl-chep">Chép nội dung để dán vào Discord</button></div>
       <div id="bl-out" style="margin-top:8px"></div></div>
+      ${Object.keys(VKX_TUTAT).length ? '<div class="vk-card" id="bl-tutat"><h3>Việc chạy ngầm đã tự tắt (' + Object.keys(VKX_TUTAT).length + ')</h3><div class="vk-mu" style="font-size:12.5px;margin-bottom:6px">Mỗi việc dưới đây báo lỗi liên tiếp nên Tool tạm tắt riêng nó (các tính năng khác vẫn chạy). Bấm Bật lại việc này để thử lần nữa; vẫn lỗi thì chép dán kèm báo lỗi.</div>' + Object.entries(VKX_TUTAT).map(([id, x]) => { const m = VKX_NEN.find((q) => q.id === id); return '<div style="margin:4px 0;font-size:12.5px;word-break:break-word"><b>' + esc(m ? m.ten : id) + '</b> <span class="vk-mu">' + esc(x.gio) + '</span> ' + esc(x.ly) + (x.mod ? ' <span class="vk-warn">Có thể do mod ' + esc(x.mod) + '</span>' : '') + ' <button type="button" class="vk-btn sec" data-bat-nen="' + esc(id) + '" style="padding:0 8px;min-height:0;font-size:12px">Bật lại việc này</button></div>'; }).join('') + '</div>' : ''}
       <div class="vk-card" id="bl-loibo"><h3>Lỗi Tool đã tự bỏ qua (${VKX_LOI_BO.length})</h3>
       <div class="vk-mu" style="font-size:12.5px;margin-bottom:6px">Lỗi trong việc chạy ngầm mà Tool đã bắt lại. Không làm hỏng game, nhưng nếu thấy tính năng trục trặc thì chép dán kèm báo lỗi.</div>
       ${VKX_LOI_BO.length ? '<div style="font-size:12px;max-height:200px;overflow:auto">' + VKX_LOI_BO.slice().reverse().map((x) => '<div style="margin:2px 0;word-break:break-word"><span class="vk-mu">' + esc(x.gio) + '</span> <b>' + esc(x.nhan) + '</b>: ' + esc(x.msg) + (x.stack ? '<div class="vk-mu" style="font-size:11px">' + esc(x.stack) + '</div>' : '') + '</div>').join('') + '</div><button class="vk-btn sec" id="bl-loibo-chep" style="margin-top:6px">Chép danh sách lỗi</button>' : '<div class="vk-ok" style="font-size:12.5px">Chưa có lỗi nào.</div>'}</div>`;
     const q = (s) => body.querySelector(s), out = q('#bl-out');
+    body.querySelectorAll('[data-bat-nen]').forEach((bt) => { bt.onclick = () => { const id = bt.dataset.batNen; delete VKX_TUTAT[id]; VKX_LOI_LIEN[id] = 0; try { UI.notify('Đã bật lại', 2000); } catch (e) { /* bỏ qua */ } tabBaoLoi(); }; });
     { const lb = q('#bl-loibo-chep'); if (lb) lb.onclick = async () => { const ok = await copyText(VKX_LOI_BO.map((x) => x.gio + ' [' + x.nhan + '] ' + x.msg + (x.stack ? ' | ' + x.stack : '')).join('\n')); lb.textContent = ok ? 'Đã chép' : 'Không chép được'; }; }
     const nhap = () => blLs('vkx_bl_nhap', JSON.stringify({ tieu: BL.tieu, nd: BL.nd, loai: BL.loai }));
     const veLoai = () => {
@@ -12541,7 +12841,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       // hiệu ứng giống hệt nhau (cùng nội dung) cho cùng kết quả và cùng khóa k nên bỏ qua, khỏi clone ctx lại
       let ek = null; try { ek = JSON.stringify(ef); } catch (e) { ek = null; }
       if (ek !== null) { if (seenEf.has(ek)) continue; seenEf.add(ek); }
-      const c = ctx(); if (nam !== undefined) c.run.nam = nam;
+      const c = { ...ctxXem() }; c.run = { ...c.run }; if (nam !== undefined) c.run.nam = nam; // 8.19.1-thu.2: sao nông ctx dùng chung (chỉ đổi nam/enc/noi ở bản sao)
       c.enc = { id: encId, slot, vars: { ...(vars || {}) }, nodeFlags: {} }; c.noi = slot;
       let r; try { r = S.core.revealedCombatRisk(c, ef.combat, ef); } catch { continue; }
       if (!r) continue;
@@ -13039,16 +13339,16 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     const per = F('DEVOUR_PER_REALM', 1), gap = F('DEVOUR_RANK_GAP', 1), pc = F('PASSIVE_DEVOUR_CHANCE', null), inn = F('PASSIVE_DEVOUR_INNATE', []);
     const lt = []; try { for (let i = 0; i <= ltMax(); i++) lt.push(esc(realmName(i)) + ' <b>' + (i + 1) * per + '</b>'); } catch (e) { /* bỏ qua */ }
     const innTxt = (Array.isArray(inn) ? inn : []).map((id) => { const en = nlEnemyById(id); return en ? tcLk('q', id, tcWord(en.ten)) : esc(tcWord(String(id).replace('enemy.', '').replace(/_/g, ' '))); }).join(', ');
-    const t2 = `Chỉ con có dòng <b>Thôn phệ</b>. Số lượt = (số đại cảnh giới đã đạt) × ${per}, dồn nếu chưa dùng, đột phá thêm lượt: ${lt.join(' · ')}.
+    const t2 = `Chỉ con có dòng <b>Thôn phệ</b>. <span>Số lượt = (số đại cảnh giới đã đạt) × ${per}, dồn nếu chưa dùng, đột phá thêm lượt:</span> ${lt.join(' · ')}.
       <ul class="vpc-ul"><li>Một lượt = nuốt <b>một con khác</b> (lấy 1 chiêu / đặc tính / dòng tốt chưa có, 2 nếu con kia có dòng tinh hoa; không lấy dòng xấu và Thôn phệ) <b>hoặc</b> nuốt <b>một pháp khí có chiêu</b> trong túi (con lĩnh chiêu của món).</li>
       <li>Điều kiện: con bị nuốt không thấp hơn quá ${gap} tiểu cảnh giới, không nuốt con đang tùy thân; pháp khí phải có chiêu, cảnh giới món không quá cảnh giới con.</li>
-      <li>Nguồn dòng Thôn: ${pc != null ? 'mỗi con ' + pct(pc, 0) + ' tự rút' : 'rút ngẫu nhiên'}; khuôn bẩm sinh${innTxt ? ' (' + innTxt + ')' : ''}; mọi thi / hồn.</li></ul>
+      <li><span>Nguồn dòng Thôn:</span> <span>${pc != null ? 'mỗi con ' + pct(pc, 0) + ' tự rút' : 'rút ngẫu nhiên'}</span>; <span>khuôn bẩm sinh</span>${innTxt ? ' (' + innTxt + ')' : ''}; <span>mọi thi / hồn.</span></li></ul>
       <div class="vk-mu" style="font-size:12.5px">Mẹo: lượt ít nên dành cho chiêu / dòng hiếm; pháp khí phẩm cao (chiêu uy lớn) rất đáng nuốt.</div>`;
     // 3. Ngự lực
     const cost = F('FAMILIAR_COST_BY_APTITUDE', null), gdn = F('FAMILIAR_COST_REALM_GAP', 0.6), gup = F('FAMILIAR_COST_REALM_GAP_UP', 1.5), pm = F('PET_COST_MULT', null), td = F('FAMILIAR_TECHNIQUE_DISCOUNT', null);
     let bud = ''; try { const K = S.core; if (nvx && K && typeof K.familiarBudget === 'function') { const b = Number(K.familiarBudget(nvx, C())); if (b > 0) bud = '<div style="margin-top:4px">Ngân sách ngự lực của bạn lúc này: <b>' + num(b, 1) + '</b>.</div>'; } } catch (e) { /* bỏ qua */ }
     const tdTxt = Array.isArray(td) ? td.filter((x) => x > 0).map((x) => '−' + pct(x, 0)).join(' / ') : '';
-    const t3 = `Giá một con = giá theo tư chất${Array.isArray(cost) ? ' (' + cost.join(' · ') + ' cho tư chất 1–' + cost.length + ')' : ''} × ${num(gdn, 2)} mỗi cảnh giới con thấp hơn chủ (cao hơn thì × ${num(gup, 2)} mỗi cảnh giới)${pm ? ' × ' + num(pm, 2) + ' <b>nếu là linh thú</b>' : ''}.
+    const t3 = `<span>Giá một con = giá theo tư chất</span>${Array.isArray(cost) ? ' <span>(' + cost.join(' · ') + ' cho tư chất 1–' + cost.length + ')</span>' : ''} <span>× ${num(gdn, 2)} mỗi cảnh giới con thấp hơn chủ (cao hơn thì × ${num(gup, 2)} mỗi cảnh giới)</span>${pm ? ' × ' + num(pm, 2) + ' <b>nếu là linh thú</b>' : ''}.
       ${bud}<ul class="vpc-ul"><li>Cùng tư chất và cảnh giới, <b>ngự thú / khôi lỗi / cổ / thi / hồn rẻ hơn linh thú</b>${pm ? ' (linh thú ×' + num(pm, 2) + ')' : ''}.</li>
       <li>Con thấp cảnh giới hơn chủ rẻ nhiều; con vượt cấp rất đắt.</li>
       <li>Giảm giá: tâm pháp đúng loại${tdTxt ? ' (' + tdTxt + ' theo phẩm)' : ''}, bảo vật phái −10%, thể chất thi / hồn −20%.</li></ul>`;
@@ -13059,10 +13359,10 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       ${Array.isArray(am) ? '<li>Hệ số tư chất nhân khí huyết, pháp lực, linh lực, thân pháp: ' + am.map((x, i) => (i + 1) + ' ×' + num(x, 2)).join(' · ') + '.</li>' : ''}</ul>`;
     // 5. Lĩnh ngộ & tiến hóa
     const su = F('SKILL_TIER_UY', null), pf = F('PET_FAVORITE_FOOD', null), TV = { hien: 'Hiền', nghich: 'Nghịch', kieu: 'Kiêu', nhat: 'Nhát', tham_an: 'Tham ăn' };
-    const pfTxt = pf && typeof pf === 'object' ? Object.keys(pf).map((k) => esc(TV[k] || k) + ': ' + (Array.isArray(pf[k]) ? pf[k].map(heChip).join(' ') : 'món nào cũng thích')).join(' · ') : '';
+    const pfTxt = pf && typeof pf === 'object' ? Object.keys(pf).map((k) => '<span>' + esc(TV[k] || k) + '</span>: ' + (Array.isArray(pf[k]) ? pf[k].map(heChip).join(' ') : '<span>món nào cũng thích</span>')).join(' · ') : '';
     const t5 = `${Array.isArray(su) ? 'Chiêu có bậc lĩnh ngộ 1·2·3 nhân uy ×' + su.map((x) => num(x, 2)).join(' · ×') + '; đổi lĩnh ngộ không giới hạn nhưng tốn liệu cho ăn.' : 'Chiêu có bậc lĩnh ngộ, đổi không giới hạn nhưng tốn liệu cho ăn.'}
       <ul class="vpc-ul"><li>Khuôn có nhiều nhánh tiến hóa: game chọn nhánh có hệ được nuôi nhiều nhất ("Đã nuôi theo hệ" ở tab Của Tôi); muốn nhánh nào thì cho ăn liệu đúng hệ nhánh đó. Tiến hóa xóa số đã nuôi.</li>
-      ${pfTxt ? '<li>Món thích theo tính khí (cộng thân thiết khi cho ăn): ' + pfTxt + '.</li>' : ''}</ul>`;
+      ${pfTxt ? '<li><span>Món thích theo tính khí (cộng thân thiết khi cho ăn):</span> ' + pfTxt + '.</li>' : ''}</ul>`;
     const t6 = 'Mỗi nhánh (Thú, Linh Thú, Khôi Lỗi, Cổ Trùng, Thi Khôi, Quỷ Hồn) có nghi thức và liệu riêng: xem các thẻ nhánh bên dưới; chiêu và dòng cần có (nhất là Thôn phệ) xem tab Sinh Vật và Vật Phẩm.';
     // 8.17.1-thu.3: chiêu — uy trong trận, hệ, uy gốc theo dạng, cách lấy chiêu
     let t7 = '';
@@ -13348,7 +13648,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
             if (pl && pl.error) dong += ' · <span class="vk-bad">' + esc(String(pl.error)) + '</span>';
             else if (pl) {
               const ds = (pl.plan || []).map(([id, n]) => nlLk(id) + ' ×' + n).join(', ');
-              dong += ' · lần nạp tới <b>' + (pl.items || 0) + '</b> món' + (ds ? ' (' + ds + ')' : '') + ' + ' + num(pl.stones || 0, 0) + ' linh thạch · ' + ((pl.items || 0) >= th - pt ? '<span class="vk-ok">đủ liệu lên bậc</span>' : 'chưa đủ lên bậc (thiếu ' + (th - pt - (pl.items || 0)) + ' món)');
+              dong += ' · lần nạp tới <b>' + (pl.items || 0) + '</b> món' + (ds ? ' (' + ds + ')' : '') + ' + ' + num(pl.stones || 0, 0) + ' linh thạch · ' + ((pl.items || 0) >= th - pt ? '<span class="vk-ok">đủ liệu lên bậc</span>' : '<span>chưa đủ lên bậc (thiếu ' + (th - pt - (pl.items || 0)) + ' món)</span>');
             }
           }
           if (f.id === nangTop) dong += ' · <b style="color:#f5c542">★ nên nâng trước</b>';
@@ -13398,13 +13698,13 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
           let lieu = '', du = true;
           if (br && eM) {
             const need = eM(Cc, nv, f, br) || {};
-            const ds = Object.entries(need).map(([id, n]) => { const co = tuiCo(id); if (co < n) du = false; return `${nlLk(id)} ×${n} <span class="${co >= n ? 'vk-ok' : 'vk-bad'}">(có ${co})</span>`; });
+            const ds = Object.entries(need).map(([id, n]) => { const co = tuiCo(id); if (co < n) du = false; return `${nlLk(id)} ×${n} <span class="${co >= n ? 'vk-ok' : 'vk-bad'}">(có ${co})</span>${co < n ? ` <a data-nl-tim="${esc(id)}" title="Tìm ở Tìm &amp; Săn Đồ" style="cursor:pointer;font-size:11.5px;text-decoration:underline">Tìm</a>` : ''}`; });
             lieu = ds.length ? ' · liệu: ' + ds.join(', ') : '';
           }
           let phu = '';
           if (eA && Number.isFinite(realm)) {
             const aux = (eA(Cc, f, realm) || []).filter((id) => tuiCo(id) > 0);
-            if (aux.length) phu = `<div class="vk-mu" style="font-size:12px">Liệu phụ trong túi (${Number.isFinite(auxB) ? '+' + pct(auxB, 0) : 'cộng tỉ lệ'} mỗi món${Number.isFinite(auxMax) ? ', tối đa ' + auxMax : ''}): ${aux.map((id) => nlLk(id) + ' ×' + tuiCo(id)).join(', ')}</div>`;
+            if (aux.length) phu = `<div class="vk-mu" style="font-size:12px"><span>${Number.isFinite(auxMax) ? `Liệu phụ trong túi (${Number.isFinite(auxB) ? '+' + pct(auxB, 0) : 'cộng tỉ lệ'} mỗi món, tối đa ${auxMax}):` : `Liệu phụ trong túi (${Number.isFinite(auxB) ? '+' + pct(auxB, 0) : 'cộng tỉ lệ'} mỗi món):`}</span> ${aux.map((id) => nlLk(id) + ' ×' + tuiCo(id)).join(', ')}</div>`;
           }
           const ten = br ? nlTenEn(br.id) : 'tiến hóa tại chỗ (giữ khuôn)';
           return `<div style="font-size:12.5px;margin-top:2px">→ <b>${esc(ten)}</b>${Number.isFinite(realm) ? ' (' + esc(realmName(realm)) + ')' : ''}: thành <b>${pct(ch, 0)}</b>${lieu} · ${du ? '<span class="vk-ok">đủ liệu</span>' : '<span class="vk-bad">thiếu liệu</span>'}${phu}</div>`;
@@ -13478,7 +13778,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
           const d = Cc.chieuDich.get(id), ten = tcWord((d && d.ten) || String(id).replace('chieu.', '').replace(/_/g, ' '));
           let tier = NaN, mult = NaN; try { if (fST) tier = Number(fST(f, id)); } catch (e) { /* bỏ qua */ } try { if (fSM) mult = Number(fSM(f, id)); } catch (e) { /* bỏ qua */ }
           if (!Number.isFinite(tier)) tier = Number((f.skillTiers || {})[id]) || 1;
-          return esc(ten) + ' <b>cấp ' + tier + '</b>' + (Number.isFinite(mult) && mult !== 1 ? ' <span class="vk-mu">(×' + num(mult, 2) + ' uy)</span>' : '');
+          return esc(ten) + ' <b>cấp ' + tier + '</b>' + (Number.isFinite(mult) && mult !== 1 ? ` <span class="vk-mu">(<span>uy ×${num(mult, 2)}</span>)</span>` : '');
         });
         if (sk.length) more.push('Lĩnh ngộ chiêu: ' + sk.join(' · '));
       } catch (e) { /* bỏ qua */ }
@@ -13518,7 +13818,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
         if (has) {
           const left = typeof P.devourLeft === 'function' ? Number(P.devourLeft(f)) : NaN, per = hkBal('balance/familiar', 'DEVOUR_PER_REALM', 1), tot = ((f.realm || 0) + 1) * per;
           let t = 'Thôn phệ còn <b>' + (Number.isFinite(left) ? left : '?') + '</b> lượt (tổng ' + tot + ' tới cảnh giới này)';
-          try { if (typeof P.devourWeaponOptions === 'function') { const w = (P.devourWeaponOptions(Cc, nv, f) || []).map((id) => Cc.items.get(id)).filter(Boolean).sort((a, b) => (b.pham_cap || 0) - (a.pham_cap || 0)).slice(0, 6); if (w.length) t += ' · pháp khí trong túi nuốt được: ' + w.map((it) => nlChip(it.id, nv)).join(''); } } catch (e) { /* bỏ qua */ }
+          try { if (typeof P.devourWeaponOptions === 'function') { const w = (P.devourWeaponOptions(Cc, nv, f) || []).map((id) => Cc.items.get(id)).filter(Boolean).sort((a, b) => (b.pham_cap || 0) - (a.pham_cap || 0)).slice(0, 6); if (w.length) t += ' <span>·</span> <span>pháp khí trong túi nuốt được:</span> ' + w.map((it) => nlChip(it.id, nv)).join(''); } } catch (e) { /* bỏ qua */ }
           out.push(t);
         }
       } catch (e) { /* bỏ qua */ }
@@ -13609,8 +13909,8 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       const en = Cc.enemies.get(f.template), crafted = !!CRAFTED[f.kind], lvl = (f.injury && f.injury.level) || 0;
       const where = nv.petSlot === f.id ? 'Thú cưng bên mình' : slots.has(f.id) ? 'Đang mang theo' : 'Trong ngự linh đại';
       return `<div class="vk-card">${anhHtml(anhLinhVat(f), 40, '')}<b>${en ? tcLk('q', f.template, tcWord(f.name || en.ten)) : esc(tcWord(f.name || String(f.template).replace('enemy.', '').replace(/_/g, ' ')))}</b> <span class="vk-mu">· ${esc(NLW_TEN[f.kind] || f.kind)} · ${esc(where)}</span><br>
-        <span style="font-size:13px">${esc(realmName(f.realm || 0))} ${esc(TIEU[Math.max(0, Math.min(3, f.stage || 0))])} · ${crafted ? 'Tư chất' : 'Huyết mạch'}: ${esc((crafted ? APT_C : APT_L)[Math.max(0, Math.min((crafted ? APT_C : APT_L).length - 1, (f.aptitude || 1) - 1))])} (${f.aptitude || 1}/${crafted ? 5 : aptMax}) · ${lvl > 0 ? '<b class="vk-bad">' + esc((crafted ? INJ_C : INJ_L)[Math.min(4, lvl)]) + '</b>' : esc((crafted ? INJ_C : INJ_L)[0])}</span><br>
-        <span class="vk-mu" style="font-size:12.5px">Kinh nghiệm ${num(f.exp || 0, 0)} · Kỹ năng ${(f.skills || []).length}/${f.skillSlots || 1} · Đặc tính ${(f.traits || []).length}/${f.traitSlots || 0}${f.element && f.element !== 'vo_sac' ? ' · Hệ ' + esc(heTen(f.element)) : ''}</span>${thongTinHtml(f)}${goiYHtml(f)}${chieuHtml(f)}${tuViHtml(f)}${dacTinhHtml(f)}${tienHoaHtml(f)}${nangHtml(f)}</div>`;
+        <span style="font-size:13px">${esc(realmName(f.realm || 0))} <span>${esc(TIEU[Math.max(0, Math.min(3, f.stage || 0))])}</span> · ${crafted ? 'Tư chất' : 'Huyết mạch'}: ${esc((crafted ? APT_C : APT_L)[Math.max(0, Math.min((crafted ? APT_C : APT_L).length - 1, (f.aptitude || 1) - 1))])} (${f.aptitude || 1}/${crafted ? 5 : aptMax}) · ${lvl > 0 ? '<b class="vk-bad">' + esc((crafted ? INJ_C : INJ_L)[Math.min(4, lvl)]) + '</b>' : esc((crafted ? INJ_C : INJ_L)[0])}</span><br>
+        <span class="vk-mu" style="font-size:12.5px">Kinh nghiệm ${num(f.exp || 0, 0)} · Kỹ năng ${(f.skills || []).length}/${f.skillSlots || 1} · Đặc tính ${(f.traits || []).length}/${f.traitSlots || 0}${f.element && f.element !== 'vo_sac' ? ' · <span>Hệ ' + esc(heTen(f.element)) + '</span>' : ''}</span>${thongTinHtml(f)}${goiYHtml(f)}${chieuHtml(f)}${tuViHtml(f)}${dacTinhHtml(f)}${tienHoaHtml(f)}${nangHtml(f)}</div>`;
     }).join('');
     // 8.17.3-thu.16: "Lời Khuyên Cả Đàn" (chỉ đọc). Tiềm năng = tư chất x3 + tổng bậc dòng tốt - 1,5 x tổng bậc dòng xấu (bậc = tier + 1). Hàm game thiếu thì bỏ dòng tương ứng.
     const khuyenCard = () => {
@@ -13639,14 +13939,14 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
             const moi = song.filter((f) => !slots.has(f.id)).sort((a, b) => tiem(a) - tiem(b));
             for (const e of an) {
               const m = moi.find((q) => q.id !== e.id && !blockD(nv, e, q) && tiem(q) < tiem(e));
-              if (m) { dong.push('Thôn phệ: ' + nhan(e) + ' còn ' + Number(leftD(e)) + ' lượt, nên nuốt ' + nhan(m) + ' (không ra sân, tiềm năng thấp). Con bị nuốt mất hẳn, game sẽ hỏi bạn chọn thứ lấy.'); break; }
+              if (m) { dong.push('<span>Thôn phệ:</span> ' + nhan(e) + ` <span>còn ${Number(leftD(e))} lượt, nên nuốt</span> ` + nhan(m) + ' <span>(không ra sân, tiềm năng thấp). Con bị nuốt mất hẳn, game sẽ hỏi bạn chọn thứ lấy.</span>'); break; }
             }
           }
         } catch (e) { /* bỏ qua */ }
         // 3) tiến hóa: con tới bình cảnh, ưu tiên tiềm năng cao
         try {
           const tien = sx.filter((f) => dinh(f) && Number(f.realm) < Number(nv.canhGioi));
-          if (tien.length) dong.push('Tiến hóa ưu tiên ' + nhan(tien[0]) + (tien.length > 1 ? ' trước ' + tien.slice(1, 3).map((f) => esc(ten(f))).join(', ') : '') + ' (đang ở bình cảnh, cảnh giới thấp hơn bạn).');
+          if (tien.length) dong.push('<span>Tiến hóa ưu tiên</span> ' + nhan(tien[0]) + (tien.length > 1 ? ' <span>trước</span> ' + tien.slice(1, 3).map((f) => esc(ten(f))).join(', ') : '') + ' <span>(đang ở bình cảnh, cảnh giới thấp hơn bạn).</span>');
         } catch (e) { /* bỏ qua */ }
         // 4) dòng xấu Nặng trở lên: làm mồi thôn phệ thay vì nuôi
         try {
@@ -13783,6 +14083,12 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     draw();
   }
 
+  // 8.19.1-thu.47: liệu thiếu ở Ngự Linh có nút "Tìm": nhảy sang tab Tìm & Săn Đồ, ô tìm điền sẵn tên món (chưa tự bấm tìm).
+  body.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('[data-nl-tim]'); if (!a) return;
+    e.preventDefault(); e.stopPropagation();
+    try { const id = a.dataset.nlTim; TD.q = nlItemName(id); goTab('atd'); } catch (er) { /* bỏ qua */ }
+  });
   // ═════════════════════════ QUAN TÂM SỰ KIỆN (8.5.1-thu.1, ghi-chu/ke-hoach/quan-tam-su-kien.md) ═════════════════════════
   // Đánh ★ sự kiện ở Cơ Duyên / Tra cứu Sự kiện; khi nó hiện trên bản đồ hoặc có ở nơi đang đứng thì báo (toast bấm để đi tới). Chỉ đọc + lệnh game travelTo (ddDoTravel).
   const QT_KEY = 'vkx_quantam_v1';
@@ -14159,12 +14465,15 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   function resolveTC(str) {
     if (typeof str !== 'string' || str.indexOf('{') < 0) return str;
     const M = tcMap();
-    return str.replace(/\{(tc|tcn|pp):([\w.]+)\}/g, (_, kind, key) => {
-      const t = M[key]; if (!t) return key;
+    // 8.19.1-thu.26: mỗi đoạn chữ giữa các chỗ {tc:}/{tcn:}/{pp:} bọc <span> riêng (bộ gom cắt chuỗi ở các chỗ đó) để dịch được từng đoạn
+    const bao = (s) => (s.indexOf('<') < 0 && /[A-Za-zÀ-ỹ]/.test(s) ? '<span>' + s + '</span>' : s);
+    return str.split(/(\{(?:tc|tcn|pp):[\w.]+\})/).map((seg) => {
+      const m = /^\{(tc|tcn|pp):([\w.]+)\}$/.exec(seg); if (!m) return bao(seg);
+      const kind = m[1], key = m[2], t = M[key]; if (!t) return key;
       if (kind === 'pp') return tcPP(key);
       if (kind === 'tcn') return '<b>' + esc(t.ten) + '</b>';
       return '<b>' + esc(t.ten) + '</b> (' + esc(tcBuff(t)) + ')';
-    });
+    }).join('');
   }
   const BUILD_TC = { kiem: ['the_chat.kiem_cot'], the: ['the_chat.thiet_cot', 'the_chat.huyen_vu', 'the_chat.hoang_co'], thi: ['the_chat.am_hon'], quy: ['the_chat.am_hon', 'the_chat.cuu_u'],
     ma: ['the_chat.huyen_vu', 'the_chat.hoang_co'], doc: ['the_chat.van_doc', 'the_chat.huyen_vu', 'the_chat.hoang_co'], he_hoa: ['the_chat.liet_duong'], he_bang: ['the_chat.cuu_am'], he_am: ['the_chat.cuu_u'] };
@@ -14242,11 +14551,11 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     if (b.mix) {   // hướng mix: gộp phương án của từng hệ, bỏ trùng
       const ps = b.elems.map((h) => elemPlan({ elem: h })), seen = new Set(), opts = [];
       for (const p of ps) for (const o of p.opts) if (!seen.has(o[0])) { seen.add(o[0]); opts.push(o); }
-      return { sum: 'Hướng kết hợp ' + b.elems.map(heTen).join(' + ') + '. ' + ps.map((p) => p.sum).join(' '), opts, pick: ps.map((p) => p.pick).join(' ') };
+      return { sum: `Hướng kết hợp ${b.elems.map(heTen).join(' + ')}.` + ' ' + ps.map((p) => p.sum).join(' '), opts, pick: ps.map((p) => p.pick).join(' ') };
     }
     const h = b.elem, g = gocHe(h), me = sinhBoi(g), con = sinhRa(g), kh = khacBoi(g), ban = hbElemBan(h).map((k) => (BUILDS.find((x) => x.k === k) || {}).ten).filter(Boolean).join(' · '), nEl = hbElemN(h);
     const dd = oDungDuoc(g).map(heTen).join(' · ');
-    return { sum: nEl + ' món mang hệ ' + heTen(h) + (nEl < 35 ? ' (kho nhỏ, nên chọn cả hệ cùng gốc)' : '') + '. Ô ' + heTen(g) + ' dùng được: ' + dd + '.' + (ban ? ' Ghép tốt: ' + ban + '.' : ''),
+    return { sum: [nEl < 35 ? `${nEl} món mang hệ ${heTen(h)} (kho nhỏ, nên chọn cả hệ cùng gốc).` : `${nEl} món mang hệ ${heTen(h)}.`, `Ô ${heTen(g)} dùng được: ${dd}.`, ban ? `Ghép tốt: ${ban}.` : ''].filter(Boolean).join(' '),
       opts: [['A · ' + heTen(h) + ' Thuần', 'Ô ' + heTen(g) + ' ×1,3, ít lỗi sinh khắc.', 'Kho đồ hẹp, dễ thiếu chiêu.'],
              ['B · Chuỗi Sinh (' + heTen(me) + ' → ' + heTen(g) + ')', heTen(me) + ' sinh ' + heTen(g) + ': đặt ' + heTen(me) + ' gần đan điền nối tới món chính, +15% mỗi cặp sinh.', 'Phải gom thêm đồ ' + heTen(me) + '.'],
              ['C · Tiết Hệ (' + heTen(g) + ' → ' + heTen(con) + ')', 'Thêm đồ ' + heTen(con) + ' làm chiêu phụ khi thiếu đồ ' + heTen(h) + '.', 'Chạm ' + heTen(kh) + ' ở sau chuỗi bị khắc −15%.']],
@@ -14264,7 +14573,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   const HE_CLS = { kim: '#e6ebf0', moc: '#4cc35a', thuy: '#2f6fe0', hoa: '#ef4b3c', tho: '#d2a456', bang: '#b8f4ff', loi: '#b47cff', phong: '#3fd0a0', am: '#4b3570', vo_sac: '#a39b8c' };
   const heChip = (h) => `<span class="hc" style="--hc:${HE_CLS[h] || '#94a3b8'}${h === 'kim' ? ';color:#223;text-shadow:none;background-image:linear-gradient(135deg,rgba(255,255,255,.75),transparent 55%)' : h === 'bang' ? ';color:#134;text-shadow:none' : h === 'am' ? ';box-shadow:inset 0 0 0 1px #8a74b0' : ''}">${esc(heTen(h))}</span>`;
   // Tóm tắt phương án ghép từ nhiều câu: mỗi câu một span để bộ dịch khớp từng câu (chữ hiển thị không đổi).
-  const sumHtml = (t) => String(t || '').split(/(?<=[.!?]) (?=[p{Lu}d])/u).map((c) => '<span>' + esc(c) + '</span>').join(' ');
+  const sumHtml = (t) => String(t || '').split(/(?<=[.!?]) (?=[\p{Lu}\d])/u).map((c) => '<span>' + esc(c) + '</span>').join(' ');
   function planHtml(b) {
     const p = planOf(b); if (!p) return '';
     return `<div class="pl"><b>Phương án (dữ liệu v8.8)</b><div class="vk-mu" style="font-size:12.5px;margin:2px 0 6px">${sumHtml(p.sum)}</div>` +
@@ -14282,7 +14591,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     const h = b.elem, me = sinhBoi(h);
     const t = ['Bật \"Ưu tiên theo hệ linh căn & huyệt đạo\" và chọn hướng <b>Tiên Tu · Tương Sinh</b>: ô đúng màu ' + heTen(h) + ' cho hệ số tối đa ×1,3, món kề nhau tương sinh +15%.'];
     if (me) t.push('Chọn hệ phụ là ' + heTen(me) + ' (' + heTen(me) + ' sinh ' + heTen(h) + ') để nối chuỗi từ đan điền tới món chính.');
-    t.push('Ô ' + heTen(gocHe(h)) + ' dùng được: ' + oDungDuoc(gocHe(h)).map(heTen).join(', ') + ' (đúng hệ ×1 > cùng gốc ×0,5; tương sinh với ô game không tính).');
+    t.push(`Ô ${heTen(gocHe(h))} dùng được: ${oDungDuoc(gocHe(h)).map(heTen).join(', ')}.`, 'Hệ số ô: đúng hệ ×1, cùng gốc ×0,5 (thấp hơn); tương sinh với ô game không tính.');
     return t;
   }
   // Thẻ "Kinh mạch · <hướng build>" trong tab Hướng build
@@ -14644,14 +14953,14 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     if (hc.thong > 0) for (const p of topP) {
       if (p.k > 0) continue;
       const occ = thongP.filter((q) => q.k > 0 && q.pw < p.pw - 0.2).map(nm);
-      issues.push(`${nm(p)} thuộc nhóm món mạnh nhất nhưng chưa nằm trên huyệt (hệ số huyệt ×1, trên huyệt ×2). ` + (freeH.length ? `Đang có ${freeH.length} huyệt thông còn trống ${xy(freeH)}.` : occ.length ? `Huyệt đang do ${occ.slice(0, 2).join(', ')} giữ, là món yếu hơn.` : 'Huyệt đang do món khác giữ.'));
+      issues.push(`${nm(p)} <span>thuộc nhóm món mạnh nhất nhưng chưa nằm trên huyệt (hệ số huyệt ×1, trên huyệt ×2).</span> ` + (freeH.length ? `<span>Đang có ${freeH.length} huyệt thông còn trống ${xy(freeH)}.</span>` : occ.length ? `<span>Huyệt đang do</span> ${occ.slice(0, 2).join(', ')} <span>giữ, là món yếu hơn.</span>` : '<span>Huyệt đang do món khác giữ.</span>'));
     }
-    for (const p of topP) if (p.rm.mau < 1 - 1e-9) issues.push(`${nm(p)} nằm trên ô lệch màu (hệ số màu ×${num(p.rm.mau, 2)}, đúng màu tối đa ×1,3). Hệ của món: ${esc((p.it.he || []).map(heTen).join('/') || 'Vô Sắc')}.`);
+    for (const p of topP) if (p.rm.mau < 1 - 1e-9) issues.push(`${nm(p)} <span>nằm trên ô lệch màu (hệ số màu ×${num(p.rm.mau, 2)}, đúng màu tối đa ×1,3).</span> <span>Hệ của món:</span> ${esc((p.it.he || []).map(heTen).join('/') || 'Vô Sắc')}.`);
     if (eff.htOver > 1e-9) issues.push(`Hộ Thể thừa ${pct(eff.htOver, 1)} so với trần ${pct(X.ht, 1)}: bớt món cộng Hộ Thể, dành ô cho món khác.`);
     if (eff.dpOver > 1e-9) issues.push(`Đột Phá từ công pháp thừa ${pct(eff.dpOver, 1)} so với trần ${pct(X.dp, 1)} (game chỉ tính tới trần): bớt món cộng Đột Phá.`);
     if (eff.ktOver > 1e-9) issues.push(`Kháng Tâm Ma thừa ${pct(eff.ktOver, 1)} so với trần ${pct(X.ktm, 1)}.`);
     if (kmBase(mode) !== 'danh' && eff.dp < X.dp * 0.5) issues.push(`Đột Phá từ công pháp mới ${pct(eff.dp, 1)} trên trần ${pct(X.dp, 1)}: còn chỗ thêm công pháp cộng Đột Phá (đột phá là phần chiếm nhiều điểm ở chế độ Tu).`);
-    for (const p of topP) if (p.rm.thong && p.rm.kinhLoCap > 1 && p.rm.kinhLo < p.rm.kinhLoCap - 1e-9) issues.push(`${nm(p)} kinh lộ ×${num(p.rm.kinhLo, 2)} trên tối đa ×${num(p.rm.kinhLoCap, 2)}: nối thêm công pháp cùng họ hệ từ đan điền tới món này.`);
+    for (const p of topP) if (p.rm.thong && p.rm.kinhLoCap > 1 && p.rm.kinhLo < p.rm.kinhLoCap - 1e-9) issues.push(`${nm(p)} <span>kinh lộ ×${num(p.rm.kinhLo, 2)} trên tối đa ×${num(p.rm.kinhLoCap, 2)}: nối thêm công pháp cùng họ hệ từ đan điền tới món này.</span>`);
     const openH = huyet.filter((h) => h.s === 'tac' && h.openable);
     if (openH.length) issues.push(`${openH.length} huyệt đang tắc nhưng mở được ngay ${xy(openH)}: mở ô để thêm chỗ ×2 cho món mạnh.`);
     if (freeH.length && thongP.some((p) => p.k === 0 && p.pw >= 0.3) && !issues.some((x) => x.includes('còn trống'))) issues.push(`${freeH.length} huyệt thông còn trống ${xy(freeH)}: đặt món mạnh kế tiếp lên.`);
@@ -14728,7 +15037,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   // Chấm điểm từng hướng bằng phép đếm và luật (không chạy trận mẫu) nên vẽ rất nhanh. Trọng số là ước lượng của Tool, không phải số liệu game.
   // Điểm thô (cộng các mục) quy về 0–100: (thô + 20) / 60. Các mục tách riêng để hiện bảng điểm và lý do.
   const ADV = { key: '', res: null };
-  const advDao = () => { try { const K = S.core, c = ctx(), tm = K.tongMonCua(c); if (!tm) return { tm: null, x: null, dao: '' }; const x = ddBuild(c).byId.get(tm.slot) || null; return { tm, x, dao: (x && x.dao) || '' }; } catch (e) { return { tm: null, x: null, dao: '' }; } };
+  const advDao = () => { try { const K = S.core, c = ctxXem(), tm = K.tongMonCua(c); if (!tm) return { tm: null, x: null, dao: '' }; const x = ddBuild(c).byId.get(tm.slot) || null; return { tm, x, dao: (x && x.dao) || '' }; } catch (e) { return { tm: null, x: null, dao: '' }; } };
   // Các mục điểm của một hướng: [{ ten, pt, txt }]
   function advParts(b, nv, cat0, cat1, dao) {
     const Cc = C(), parts = [], add = (ten, pt, txt, arr) => parts.push({ ten, pt, txt, arr });
@@ -14833,7 +15142,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       ${advTcHtml(nv)}
       ${top.map((x, i) => advCardHtml(x, i, res.R)).join('')}
       ${rest.length ? `<div class="vk-mu" style="font-size:12px;margin-top:6px">Còn lại: ${rest.map((x) => '<span>' + esc(x.b.ten) + '</span> ' + x.score).join(' · ')}.</div>` : ''}
-      ${res.blocked.length ? `<div class="vk-mu" style="font-size:12px;margin-top:4px">Hướng Tà đạo (${res.blocked.map((x) => '<span>' + esc(x.b.ten) + '</span> ' + x.score).join(' · ')}): phải rời tông chính đạo trước, nên không xếp vào top.</div>` : ''}
+      ${res.blocked.length ? `<div class="vk-mu" style="font-size:12px;margin-top:4px"><span>Hướng Tà đạo</span> (${res.blocked.map((x) => '<span>' + esc(x.b.ten) + '</span> ' + x.score).join(' · ')}): <span>phải rời tông chính đạo trước, nên không xếp vào top.</span></div>` : ''}
       ${typeof advTongHtml === 'function' ? advTongHtml(nv, cfg, bSel, res, tmInfo) : ''}</details>`;
   }
   // ═════ 7.12.4-thu.16: XẾP HẠNG TÔNG MÔN NÊN VÀO (chỉ tư vấn, không gọi lệnh vào / rời tông) ═════
@@ -14855,7 +15164,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     return { sc, why, daoPen };
   }
   function advTongHtml(nv, cfg, bSel, res, tmInfo) {
-    let X; try { X = ddBuild(ctx()); } catch (e) { return ''; }
+    let X; try { X = ddBuild(ctxXem()); } catch (e) { return ''; }
     const b = cfg.kb ? bSel : ((res.ok[0] && res.ok[0].b) || bSel), byName = new Map();
     for (const x of X.list) { if (x.loai !== 'tong_mon') continue; const e = byName.get(x.name); if (e) e.ids.push(x.id); else byName.set(x.name, { x, ids: [x.id] }); }
     const slot = tmInfo && tmInfo.tm ? tmInfo.tm.slot : null;
@@ -15508,7 +15817,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     const dp = [...Cc.items.values()].filter((it) => it.loai === 'dan_duoc' && it.dot_pha && pillFits(it.dot_pha, F.R + 1));
     const steps = (HB_STEPS[b.k] && HB_STEPS[b.k][F.R]) ? `<li><b>${esc(HB_STEPS[b.k][F.R])}</b></li>` : '';
     const slots = (nv.kinhMach.loadouts || [1]).length, tayLeft = (nv.kinhMach.cho && nv.kinhMach.cho.doiMau) || 0, moLeft = (nv.kinhMach.cho && nv.kinhMach.cho.mo) || 0, openable = kmOpenable(nv).length;
-    const kbSel = auRow('Hướng Build', `<select class="vk-sel" id="au-km-kb" style="width:210px"><option value="">Không Ép (Theo Hệ Số Game)</option>${groups.map((g) => `<optgroup label="${esc(g)}">${g === 'Theo hệ' ? `<option value="mix" ${cfg.kb === 'mix' ? 'selected' : ''}>Kết Hợp Nhiều Hệ (Tích Bên Dưới)</option>` : ''}${BUILDS.filter((x) => x.nhom === g).map((x) => `<option value="${esc(x.k)}" ${cfg.kb === x.k ? 'selected' : ''}>${esc(x.ten)}${x.k === ranked[0].b.k ? ' ★ Hợp Nhân Vật' : ''}</option>`).join('')}</optgroup>`).join('')}</select>`);
+    const kbSel = auRow('Hướng Build', `<select class="vk-sel" id="au-km-kb" style="width:210px"><option value="">Không Ép (Theo Hệ Số Game)</option>${groups.map((g) => `<optgroup label="${esc(g)}">${g === 'Theo hệ' ? `<option value="mix" ${cfg.kb === 'mix' ? 'selected' : ''}>Kết Hợp Nhiều Hệ (Tích Bên Dưới)</option>` : ''}${BUILDS.filter((x) => x.nhom === g).map((x) => `<option value="${esc(x.k)}" ${cfg.kb === x.k ? 'selected' : ''}>${esc(x.ten)}${x.k === ranked[0].b.k ? ' · ★ Hợp Nhân Vật' : ''}</option>`).join('')}</optgroup>`).join('')}</select>`);
     // 8.3.2-thu.2: "Chỉ dùng các hệ" (cfg.heChi): lọc cứng món theo hệ; rỗng = không giới hạn
     const heChiHtml = `<div style="margin:6px 0"><div style="font-size:13px"><b>Chỉ dùng các hệ</b> <span class="vk-mu" style="font-size:11px">— không tích ô nào = không giới hạn</span></div><div style="display:flex;flex-wrap:wrap;gap:4px 12px;margin:4px 0">${Object.keys(HE).map((h) => `<label style="display:flex;gap:4px;align-items:center;font-size:13px"><input type="checkbox" id="au-km-hc-${h}" ${(cfg.heChi || []).includes(h) ? 'checked' : ''}>${esc(heTen(h))}</label>`).join('')}</div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button class="vk-btn" id="au-km-hc-lc" type="button">Theo linh căn</button><button class="vk-btn" id="au-km-hc-bo" type="button">Bỏ chọn</button></div><div class="vk-mu" style="font-size:12px;margin-top:4px">Món có hệ ngoài các hệ đã chọn bị bỏ (món nhiều hệ phải có MỌI hệ nằm trong danh sách). Món Chủ Đạo vẫn dùng. Loại nào lọc xong không còn món thì loại đó không lọc.</div></div>`;
     // 8.8.1-thu.7: "Ưu tiên đặc tính" (cfg.dt): đặc tính tích ô tính nặng ×3 khi đánh thử với quái đặc tính
@@ -16164,7 +16473,9 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   const CD_CS = { than_thuc: 'Thần thức', ngo_tinh: 'Ngộ tính', khi_van: 'Khí vận', than_phap: 'Thân pháp', can_cot: 'Căn cốt', dao_tam: 'Đạo tâm' };
   const CD_ST = { poison: 'Độc', burn: 'Thiêu đốt', bleed: 'Chảy máu', mark: 'Dấu ấn', empower: 'Cường hóa', chill: 'Hàn khí', haste: 'Ngự phong', sunder: 'Phá giáp', decay: 'Suy bại', regen: 'Hồi dần', shieldBreak: 'Phá khiên', cleanse: 'Tịnh hóa', endure: 'Chịu đựng', detonate: 'Dẫn bạo', steal: 'Đoạt linh' };
   const CD_NHOM = ['Chỉ số', 'Vận hành', 'Khi dùng', 'Chiến đấu', 'Khác'];
-  const CD_KEY = (k) => tcWord(String(k).replace(/_/g, ' '));
+  // 8.19.1-thu.30: khóa lạ có tên đọc được (trước đây hiện id không dấu: "Dao Tam", "Dinh Nhan", "Injury").
+  const CD_ID = { injury: 'Thương thế', dao_tam: 'Đạo tâm', dinh_nhan: 'Định nhan', hoi_nhan: 'Hồi nhan', truyen_tin: 'Truyền tin' };
+  const CD_KEY = (k) => CD_ID[k] || tcWord(String(k).replace(/_/g, ' '));
   function cdMuc(it) {
     const out = [];
     const pn = (nh, k, ten, v, fm, tenTru) => {
@@ -16470,28 +16781,43 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   const SK_CUM = { luyen_thu: 'luyện thử', doi_ten_con: 'đổi tên con', dat_ten_con: 'đặt tên con', doi_ten: 'đổi tên', duong_nui: 'đường núi', ho_phap: 'hộ pháp', tu_tim: 'tự tìm', song_tu: 'song tu', bai_theo_phan: 'bại, theo phe phản', thua_thach_dau: 'thua thách đấu' };
   const SK_TU = { luyen: 'luyện', giu: 'giữ', nui: 'núi', cach: 'cách' };
   const SK_TU2 = { chon: 'chọn', on: 'ổn', thuong: 'thường', lieu: 'liều', hong: 'hỏng', nghe: 'nghề', pham: 'phẩm' };
+  // 8.19.1-thu.30: công cụ dev (vkx_dev) gom các chữ skViHoa tự đoán dấu (không qua SK_CUM/SK_TU): S.skViDoan = Map 'id → chữ' -> số lần (xem __vkxSkViHoaDs ở mảnh 430).
+  const skTraChu = (t) => { try { const D = window.__vkxDich; if (D && D.lang && D.bat && D.chu) { const r = D.chu(t); if (r) return r; } } catch (e) { /* bỏ qua */ } return t; };   // thu.40: ngôn ngữ en/zh thì dịch nhãn Việt chèn vào chữ game
   function skViHoa(s, ngu) {
-    s = String(s ?? ''); if (s.indexOf('{') >= 0 && /\{[^}]*\}/.test(s)) return s.split(/(\{[^}]*\})/).map((p) => (p[0] === '{' && p[p.length - 1] === '}' ? skBienChu(p.slice(1, -1)) : skViHoa(p, ngu))).join('');
+    s = String(s ?? ''); if (s.indexOf('{') >= 0 && /\{[^}]*\}/.test(s)) return s.split(/(\{[^}]*\})/).map((p) => (p[0] === '{' && p[p.length - 1] === '}' ? skTraChu(skBienChu(p.slice(1, -1))) : skViHoa(p, ngu))).join('');
     if (!s || /[^\x00-\x7f]/.test(s)) return s.replace(/_/g, ' ');
     let M; try { M = skViMap(); } catch (e) { return s.replace(/_/g, ' '); }
     return s.replace(/[a-z][a-z_ ]*[a-z]|[a-z]/gi, (run) => {
       { const cum = SK_CUM[run.toLowerCase().replace(/[ _]+/g, '_')]; if (cum) return cum; }
-      const ws = run.split(/[_ ]+/).filter(Boolean), out = [];
+      const ws = run.split(/[_ ]+/).filter(Boolean), out = []; let doan = 0, chac = true;   // thu.33: chac = mọi từ đều có dấu chắc chắn (SK_* hoặc từ điển học chỉ có MỘT cách); sai một từ thì trả id thô, không trộn chữ có dấu với không dấu
       for (let i = 0; i < ws.length; i++) {
         const k1 = ws[i].toLowerCase();
-        if (i + 1 < ws.length) { const b = M.bi.get(k1 + ' ' + ws[i + 1].toLowerCase()); if (b) { out.push(M.best(b)); i++; continue; } }
-        const u = M.uni.get(k1); out.push((ngu && SK_TU2[k1]) || SK_TU[k1] || (u ? M.best(u) : ws[i]));
+        { let L = Math.min(5, ws.length - i), hit = null; for (; L >= 2 && !hit; L--) hit = SK_CUM[ws.slice(i, i + L).join('_').toLowerCase()]; if (hit) { out.push(hit); i += L; continue; } }   // thu.21: cụm con khớp SK_CUM
+        if (i + 1 < ws.length) { const b = M.bi.get(k1 + ' ' + ws[i + 1].toLowerCase()); if (b && b.size === 1) { out.push(M.best(b)); doan |= 1; i++; continue; } }
+        const u = M.uni.get(k1), fix = (ngu && SK_TU2[k1]) || SK_TU[k1]; out.push(fix || (u && u.size === 1 ? M.best(u) : ws[i])); if (!fix) { if (u && u.size === 1) doan |= 1; else { doan |= 2; chac = false; } }
       }
-      return out.join(' ');
+      if (doan && S.skViDoan) { const kk = run + ' → ' + (chac ? out.join(' ') : ws.join(' ') + '  # có từ không chắc, giữ id thô'); S.skViDoan.set(kk, (S.skViDoan.get(kk) || 0) + 1); }
+      return (chac ? out : ws).join(' ');
     });
   }
+  // 8.19.1-thu.15: nhãn có dấu cho khóa điều kiện / nhóm vật / nhóm địch / giá trị thường gặp (trước đây rơi về chữ không dấu)
+  const SK_CUM2 = { muc_thu_noi: 'mức thù trong nội bộ', lc_bo_qua: 'đã bỏ qua việc tông môn', biet_don_phuong: 'biết đơn phương', net_the_luc: 'nét thế lực', tang_the_luc: 'tầng thế lực', phe_the_luc: 'phe thế lực', tang_doi_phuong: 'tầng của đối phương', phe_doi_phuong: 'phe của đối phương', phai_doi_phuong: 'phái của đối phương', chinh_ma_doi_phuong: 'chính / ma của đối phương', quan_he_the_luc: 'quan hệ thế lực', phai_danh_vong: 'danh vọng theo phái', phai_son_mon: 'phái của sơn môn', be_quan_duoc: 'bế quan được', la_quoc_su: 'là quốc sư', la_ho_toc: 'là hộ tộc', linh_can_he: 'hệ linh căn', co_ban_menh: 'có bản mệnh', co_the_dot_pha: 'có thể đột phá', co_the_trung_ket: 'có thể trùng kết', co_the_khach_khanh: 'có thể làm khách khanh', co_dong_phu_tai_day: 'có động phủ tại đây', co_cong_phap: 'có công pháp', ton_ke_manh: 'còn kế mạnh', tong_cu_con: 'tông cũ còn', dao_lu_duoc: 'đạo lữ được', du_bac_bai_su: 'đủ bậc bái sư', linh_mach_duoc: 'linh mạch được', vao_noi_con: 'vào nơi còn', dai_tong_ta: 'đại tông của ta', thach_dau_duoc: 'thách đấu được', thach_dau_nguoi: 'người thách đấu', nhan_mach: 'nhân mạch', dem_gan: 'đếm gần', phap_khi_he: 'hệ pháp khí', khach_khanh_the_luc: 'khách khanh thế lực', yeu_dem_quy: 'yêu đêm quỷ', danh_phan_bang_huu: 'đánh phản bằng hữu', danh_phan_su_phu: 'đánh phản sư phụ', quan_song_tu: 'quản song tu', phu_giang_che: 'phụ giảng chế', phu_giang_tran: 'phụ giảng trận', phe_tong_ta: 'phe tông ta', thu_vu_danh: 'thù vụ danh', chon_phe_the: 'chọn phe thế', loai_dan_duoc: 'loại đan dược', loai_phu_luc: 'loại phù lục', co_tro_du_thi: 'có trợ du thi', ten_chan_cua_khac_phe: 'tên chân của khác phe', ngu_hanh_tu_linh: 'ngũ hành tứ linh', chu_thien_tu_linh: 'chu thiên tứ linh', dac_trung_ngo: 'đặc trưng ngộ', dac_trung_can: 'đặc trưng căn', dac_trung_dao: 'đặc trưng đạo',
+    phap_khi: 'Pháp khí', linh_duoc: 'Linh dược', nguyen_lieu: 'Nguyên liệu', dan_duoc: 'Đan dược', cong_phap: 'Công pháp', yeu_tai: 'Yêu tài', don_phuong: 'Đơn phương', tran_ban: 'Trận bàn', phu_luc: 'Phù lục', ca_ho: 'Cá hồ', trung_thu: 'Trứng thú',
+    de_tu_thi: 'đệ tử thi', de_tu_doc: 'đệ tử độc', de_tu_quy: 'đệ tử quỷ', de_tu_hop_hoan: 'đệ tử hợp hoan', dong_mon: 'đồng môn', dai_bi_dich: 'đại bí địch', chap_phap_tong_cu: 'chấp pháp tông cũ',
+    tieu_gia_toc: 'tiểu gia tộc', hao_toc: 'hào tộc', gia_toc: 'gia tộc', toc: 'tộc', am: 'ám', don: 'đơn', phat: 'phát', ma: 'ma', ta: 'tà', ngu_thu: 'ngự thú', enemy: 'địch', vo: 'vô', kim: 'kim', moc: 'mộc', thuy: 'thủy', hoa: 'hỏa', tho: 'thổ' };
+  Object.assign(SK_CUM, SK_CUM2);
+  // 8.19.1-thu.21 (đợt 3): thêm nhãn cho khóa / cờ còn lại (suy từ tên id và keys.md; nghĩa cờ tự đặt của sự kiện là đoán)
+  const SK_NGHIEP_GHI = '(đan/chùa không gỡ được)';   // đuôi chip Nghiệp: skChipHtml tách thành mảnh riêng để dịch được
+  const SK_CUM3 = { an_nghia: 'ân nghĩa', hd_cham_bia: 'đã gõ bia cũ', lac_dao_mang_thu: 'đang mang thư', mon_phai: 'môn phái', tay_nghe: 'tay nghề', tran_phap: 'trận pháp', che_phu: 'chế phù', luyen_bao: 'luyện bảo', luyen_dan: 'luyện đan', duong_tu: 'đường tu', biet_lore: 'biết điển tích', lore_nhom: 'nhóm điển tích', dai_tong: 'đại tông', danh_vong: 'danh vọng', he_so: 'hệ số', chi_so: 'chỉ số', than_thu_gap: 'gặp thần thú', gioi_ta: 'giới tính của ta', linh_can: 'linh căn', lam_phat: 'lạm phát', tui_pham: 'phẩm cao nhất trong túi', noi_chon: 'nơi này', the_cuc: 'thế cục', quoc_gia: 'quốc gia', toc_noi: 'tộc của nơi này', khac_phe: 'bị khác phe', thu_dich: 'có kẻ thù', an_treo: 'án treo ở hình đường', tran_cong: 'trận công', ho_quoc: 'hộ quốc', co_chu_o: 'có chủ ở đây', ban_yeu: 'bán yêu', cong_hien: 'cống hiến', ep_gia: 'ép giá', nghe_ban_menh: 'nghe chuyện bản mệnh', co_tu_kn_tam: 'cổ tự khảo tâm', co_tu_kn_tri: 'cổ tự khảo trí', co_tu_kn_luc: 'cổ tự khảo lực', co_tu_tt_thap: 'cổ tự thưởng bậc thấp', co_tu_tt_cao: 'cổ tự thưởng bậc cao', thu_luyen_da_cuoc: 'cược thử luyện', canh_mo: 'cảnh mở', hat_mo_dien: 'hát mở điện', thu_moi_phai: 'thư mời của phái', huy_diet: 'hủy diệt', bang_tang_vu: 'băng tang vũ', hd_yeu_dem_quy_tang: 'đêm quỷ yêu đã tặng', dan_bai: 'đan bãi', minh_da_tuan_bien: 'tuần biên minh dạ', lac_dao_vao_cuoc: 'lạc đạo vào cuộc', moi_thuong_hoi: 'mời thương hội', kl_tang_do_pho: 'khôi lỗi tặng đồ phổ', ban_hen_thu_nha: 'hẹn thư nhà', dao_lu_khac_toc: 'đạo lữ khác tộc', no_van_bao: 'nợ vạn bảo', ung_tu_bai: 'ứng tự bái', nguoi_nha: 'người nhà', than_thu_vu_danh_quy: 'nhặt giáp Huyền Vũ', khe_uoc_van_bao: 'khế ước vạn bảo', ung_chon_phe_the_gia: 'ứng chọn phe thế gia', lam_cong_hoc_ren: 'làm công học rèn', mieu_xin_que: 'xin quẻ ở miếu', doc_de_tien_khoa: 'đọc đề tiên khoa', vu_oan: 'bị vu oan', thay_bong_bang: 'thấy bóng băng', thay_thanh_chim: 'thấy thành chìm', nghe_chuyen_day_bien: 'nghe chuyện đáy biển', ten_chan_cua_khac_phe: 'tên chặn của khác phe', ngu_hanh_tu_linh: 'ngũ hành tụ linh', chu_thien_tu_linh: 'chu thiên tụ linh', noi_dac_trung_ngo_tinh: 'đặc trưng nơi «ngộ tính»', noi_dac_trung_can_cot: 'đặc trưng nơi «căn cốt»', noi_dac_trung_dao_tam: 'đặc trưng nơi «đạo tâm»', su_phu_giang_che_phu: 'sư phụ giảng chế phù', su_phu_giang_tran_phap: 'sư phụ giảng trận pháp', nac: 'nấc', loai: 'loại', giu: 'giữ', danh_phan: 'đánh phản', bang_huu: 'bằng hữu', su_phu: 'sư phụ', dao_lu: 'đạo lữ', tinh_cach: 'tính cách', che_cho: 'che chở', chan_cua_khac_phe: 'kẻ chặn của phe khác', ten: 'tên', dt_nhan_mach: 'đệ tử nhân mạch', luyen_thanh: 'luyện thành', luyen_thuong: 'luyện ra phẩm thượng', luyen_ha: 'luyện ra phẩm hạ', luyen_hong: 'luyện hỏng', hong_lo: 'hỏng lò', dai_tong_mon: 'đại tông môn', npc_tinh_cach: 'tính cách NPC', loi_dung: 'lợi dụng', khong: 'không', khong_nhan: 'không nhận', co_dung_cu: 'có dụng cụ', su_phu_giang_luyen_bao: 'sư phụ giảng luyện bảo', su_phu_giang_luyen_dan: 'sư phụ giảng luyện đan', su_phu_ngo_tinh: 'sư phụ giảng ngộ tính', tram_ma_khach: 'Trảm Ma khách', tram_ma_chan_nhan: 'Trảm Ma chân nhân', tram_tam_ma: 'trảm tâm ma', giu_dai: 'giữ đài', nguoi_giu_dai: 'người giữ đài', hoi_cach_thu: 'hỏi cách thu', tang_the_luc_ta: 'tầng thế lực tà', thanh_van: 'Thanh Vân', xuong_nui_chuoc_duoc: 'xuống núi chuộc được', xuong_nui_duoc: 'xuống núi được', bua_tru_ta: 'bùa trừ tà', dinh_nui: 'đỉnh núi', khe_nui: 'khe núi', gia_toc_hanh_lang: 'hành lang gia tộc', gia_toc_tu_duong: 'từ đường gia tộc', len_lao_to_duoc: 'lên lão tổ được', luyen_che_duoc: 'luyện chế được', tien_cu_duoc: 'tiến cử được', tien_tieu: 'tiền tiêu', tien_vien: 'tiền viện', tran_chu_thien_tu_linh: 'trận Chu Thiên Tụ Linh', tran_ngu_hanh_tu_linh: 'trận Ngũ Hành Tụ Linh', truyen_nghe: 'truyền nghề', van_yeu_phien: 'Vạn Yêu Phiên', xam_pham: 'xâm phạm', hd_chon_lu_khach: 'đã chọn lữ khách', van_bao: 'vạn bảo', khong_bien: 'biến chưa có giá trị', liep_thuong: 'liệp thưởng', su_phu_viec_bam: 'sổ việc của sư phụ', vt_na_che_cho: 'nơi này che chở', kn_kd_mieu_xa_giu_kieu: 'đã giữ kiệu miếu Xà Nương', kn_lk_ng_khong_chep: 'trả ngọc giản, không chép', o_phu_nguoi_nha: 'ở phủ người nhà', co_bien: 'biến đã có giá trị', vuot_canh_gioi: 'vượt cảnh giới', hiep_nghia: 'hiệp nghĩa', con_song: 'còn sống', enemy_fled: 'địch bỏ chạy', dong_phu: 'động phủ', ma_dao: 'ma đạo', thanh_tri: 'thành trì', hoang_toc: 'hoàng tộc', nuoi_day_duoc: 'nuôi dạy được', khao_hach_duoc: 'khảo hạch được', tang_tong_mon: 'tầng tông môn', dao_thong: 'đạo thống', phai_noi: 'phái của nơi này', ngoai_vu_quan_he: 'quan hệ ngoại vụ', cap_nen: 'cấp nền', dai_hoi_cho_thuong: 'đại hội có phát thưởng', duong_lap_the_luc: 'đường lập thế lực', binh_lua: 'binh lửa', lac_khu: 'Lạc Khư', dan_ha: 'Đan Hà', o_dao: 'ở đảo', duoc_bao: 'được bảo vật', chu_o_vo_chu: 'ở nơi vô chủ' };
+  Object.assign(SK_CUM, SK_CUM3);
+  const skCo = (x) => { x = String(x); let m; if (SK_CUM3[x]) return SK_CUM3[x]; if ((m = /^di_bao_xong_(.+)$/.exec(x))) { let t = ''; try { t = skRef('item.' + m[1]).t; } catch (e) { t = ''; } return 'lấy dị bảo ' + (t && t !== 'item.' + m[1] && t !== m[1] ? t : skViHoa(m[1], true)); } if ((m = /^noi_dac_trung_(.+)$/.exec(x))) return 'đặc trưng nơi «' + skViHoa(m[1], true) + '»'; { const r = skViHoa(x, true); return x.indexOf('_') < 0 || !r.split(' ').some((w) => /^[a-z]{2,}$/i.test(w)) ? r : x; } };
   const SK_NGHE_TEN = { luyen_dan: 'Luyện đan', che_phu: 'Chế phù', luyen_bao: 'Luyện bảo', tran_phap: 'Trận pháp' };
   const skCmpVi = (v) => { if (typeof v === 'number') return String(v); if (typeof v !== 'string') return null; const m = /^\s*(>=|<=|==|!=|>|<)\s*(-?[\d.]+)\s*$/.exec(v); return m ? ({ '>=': '≥', '<=': '≤', '==': '=', '!=': '≠', '>': '>', '<': '<' }[m[1]]) + ' ' + m[2] : null; };
-  function skNoiTen(id) { try { const c = ctx(); const t = placeName(c, id); if (t && t !== id) return t; } catch (e) { /* bỏ qua */ } try { const d = C().noiChon.get(String(id).startsWith('noi.') ? id : 'noi.' + id); if (d && d.ten) return d.ten; } catch (e) { /* bỏ qua */ } return skViHoa(String(id).replace(/^[a-z]+\./, '')); }
+  function skNoiTen(id) { try { const c = ctxXem(); const t = placeName(c, id); if (t && t !== id) return t; } catch (e) { /* bỏ qua */ } try { const d = C().noiChon.get(String(id).startsWith('noi.') ? id : 'noi.' + id); if (d && d.ten) return d.ten; } catch (e) { /* bỏ qua */ } return skViHoa(String(id).replace(/^[a-z]+\./, '')); }
   // 8.18.2-thu.9: id thế lực dạng `tong_mon:<nước>:<tầng>:<n>` (tầng = dai_tong_mon / tong_mon / ...) -> "đại tông môn của <tên nước>"; id khác (yeu:6, azgaar:burg:52, hoang:291) thử tên nơi, không ra thì Việt hóa từng mảnh.
   function skTenTheLuc(id) {
     const p = String(id).split(':');
-    if (p[0] === 'tong_mon' && p.length >= 3) { let q = ''; try { q = skQgTen(p[1]); } catch (e) { q = skViHoa(p[1]); } const t = (DD_TANG_TEN[p[2]] || skViHoa(p[2])).toLowerCase(); return t + ' của ' + q + (p[3] && p[3] !== '1' ? ' (số ' + p[3] + ')' : ''); }
+    if (p[0] === 'tong_mon' && p.length >= 3) { let q = ''; try { q = skQgTen(p[1]); } catch (e) { q = skViHoa(p[1]); } const so = p[3] && p[3] !== '1'; switch (p[2]) { case 'dai_tong_mon': return so ? `đại tông môn của ${q} (số ${p[3]})` : `đại tông môn của ${q}`; case 'tong_mon': return so ? `tông môn của ${q} (số ${p[3]})` : `tông môn của ${q}`; case 'mon_phai': return so ? `môn phái nhỏ của ${q} (số ${p[3]})` : `môn phái nhỏ của ${q}`; case 'gia_toc': return so ? `đại thế gia của ${q} (số ${p[3]})` : `đại thế gia của ${q}`; case 'tieu_gia_toc': return so ? `tiểu thế gia của ${q} (số ${p[3]})` : `tiểu thế gia của ${q}`; default: return [skViHoa(p[2]).toLowerCase(), q].join(' ') + (so ? ` (số ${p[3]})` : ''); } }
     const nn = skNoiTen(id); if (nn && nn !== id) return nn;
     return p.map((x) => (/^\d+$/.test(x) ? 'số ' + x : skViHoa(x))).join(' ');
   }
@@ -16501,7 +16827,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   function skNgheDk(v) {
     const ten = (x) => SK_NGHE_TEN[x] || skViHoa(String(x), true);
     if (v === true) return 'có một nghề';
-    if (v && typeof v === 'object' && !Array.isArray(v)) return Object.entries(v).map(([a, b]) => 'nghề ' + ten(a) + (b === true || b === undefined || b === null ? '' : ' bậc ' + (skCmpVi(b) || skGtNg(b)))).join(' và ');
+    if (v && typeof v === 'object' && !Array.isArray(v)) return Object.entries(v).map(([a, b]) => (b === true || b === undefined || b === null ? `nghề ${ten(a)}` : `nghề ${ten(a)} bậc ${skCmpVi(b) || skGtNg(b)}`)).join(' và ');
     if (Array.isArray(v) && v.some((x) => x && typeof x === 'object')) return v.map(skNgheDk).join(' / ');
     return 'có nghề ' + [].concat(v).map(ten).join(' / ');
   }
@@ -16529,16 +16855,16 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       case 'chi_so_quan_ly': { if (!v || typeof v !== 'object' || Array.isArray(v)) return 'chỉ số quản lý tông: ' + gt(v); const t = Object.entries(v).filter((p) => p[0] !== 'cua').map(([a, b]) => (SK_THE_LUC_CS[a] || skViHoa(a, true)) + ' ' + (skCmpVi(b) || gt(b))).join(', '); return 'chỉ số quản lý tông: ' + t + (v.cua !== undefined ? ' (' + gt(v.cua) + ')' : ''); }
       case 'dung_dau': return 'đang đứng đầu: ' + [].concat(v).map((x) => SK_DUNG_DAU[x] || skViHoa(String(x), true)).join(' / ');
       case 'chain': return 'đã làm chuỗi «' + [].concat(v).map(skChuoiTen).join(' / ') + '»';
-      case 'any': case 'all': { const sub = (o) => (o && typeof o === 'object' && !Array.isArray(o) ? Object.entries(o).map(([a, b]) => skDkVi(a, b)).join(' và ') : gt(o)); return (k === 'any' ? 'một trong: ' : 'tất cả: ') + [].concat(v).map(sub).join(k === 'any' ? ' / ' : ' và '); }
+      case 'any': case 'all': { const sub = (o) => (o && typeof o === 'object' && !Array.isArray(o) ? Object.entries(o).map(([a, b]) => skDkVi(a, b)).join(' · ') : gt(o)); return (k === 'any' ? 'một trong: ' : 'tất cả: ') + [].concat(v).map(sub).join(k === 'any' ? ' / ' : ' · '); }
       case 'linh_thach': return 'linh thạch ' + (cmp || gt(v));
-      case 'the_luc_con': return 'còn ' + [].concat(v).map(skTenTheLuc).join(' / ');   // 8.18.2-thu.9
+      case 'the_luc_con': return 'còn tồn tại: ' + [].concat(v).map(skTenTheLuc).join(' / ');   // 8.18.2-thu.9
       case 'dia_danh': return 'ở ' + [...new Set([].concat(v).map(skNoiDk))].join(' / ');   // 8.18.2-thu.10
       case 'co_item': case 'co_vat': return 'có ' + [].concat(v).map((x) => skRef(x).t).join(' / ');
       case 'not': { if (v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length === 1 && v.chain !== undefined) return 'chưa làm chuỗi «' + [].concat(v.chain).map(skChuoiTen).join(' / ') + '»'; const ic = skDk(v), tx = ic && ic.text ? ic.text.replace(/^nếu /, '') : gt(v); return /^(thắng|thua|chạy thoát)$/.test(tx) ? 'không ' + tx : 'không: ' + tx; }   // 8.17.3-thu.2
       case 'node_flag': if (typeof v === 'string' && SK_TRAN[v]) return SK_TRAN[v].replace(/^nếu /, ''); return 'nơi này đã ' + [].concat(v).map((x) => '“' + skViHoa(String(x).replace(/^[a-z]+\./, '')) + '”').join(', ');
       case 'not_node_flag': return 'nơi này chưa ' + [].concat(v).map((x) => '“' + skViHoa(String(x).replace(/^[a-z]+\./, '')) + '”').join(', ');
-      case 'flag': return 'đã ' + [].concat(v).map((x) => '“' + skViHoa(x) + '”').join(', ');
-      case 'not_flag': return 'chưa ' + [].concat(v).map((x) => '“' + skViHoa(x) + '”').join(', ');
+      case 'flag': return 'đã ' + [].concat(v).map((x) => '“' + skCo(x) + '”').join(', ');
+      case 'not_flag': return 'chưa ' + [].concat(v).map((x) => '“' + skCo(x) + '”').join(', ');
       case 'chenh_canh_gioi': return v && typeof v === 'object' ? 'chênh cảnh giới với ' + skViHoa(String(v.voi ?? '')) + ' ' + (skCmpVi(v.so) || gt(v.so)) : 'chênh cảnh giới ' + gt(v);
       case 'noi_flag': return 'nơi này đã có: ' + [].concat(v).map((x) => '«' + skViHoa(String(x).replace(/^[a-z]+\./, '')) + '»').join(', ');   // 8.18.2-thu.11
       case 'not_noi_flag': return 'nơi này chưa có: ' + [].concat(v).map((x) => '«' + skViHoa(String(x).replace(/^[a-z]+\./, '')) + '»').join(', ');
@@ -16553,7 +16879,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       case 'thu_trieu': return v === false ? 'không có thú triều' : 'đang có thú triều';
       case 'ky_tuyen': return v === false ? 'tông không mở kỳ tuyển tông chủ' : 'tông đang mở kỳ tuyển tông chủ';
       case 'tong_cu_kem': return v === false ? 'tông cũ chưa suy yếu' : 'tông cũ đã suy yếu';
-      default: return v === false ? 'không ' + skViHoa(k) : skViHoa(k) + (v === true ? '' : ': ' + (cmp || gt(v)));
+      default: { const kv = (() => { const r = skViHoa(k); return /[^\x00-\x7f]/.test(r) || k.indexOf('_') < 0 ? r : k; })(); return v === false ? 'không ' + kv : kv + (v === true ? '' : ': ' + (cmp || gt(v))); }
     }
   }
   // Điều kiện `if`: chuỗi 'won'/'lost'/'fled' (kết quả trận) hoặc object điều kiện ({all:[…]}, {any:[…]}, ngau_nhien…). Không phải hiệu ứng.
@@ -16660,7 +16986,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     if (v.noi !== undefined) ds.push('ở ' + (typeof v.noi === 'string' && /^\{/.test(v.noi) ? ref(v.noi) : skNoiTen(v.noi)));
     const bau = v.bau !== undefined ? v.bau : v.bau_vat; if (bau !== undefined && bau !== null) ds.push('báu vật: ' + (typeof bau === 'object' && bau.ten ? tcClean(bau.ten) : ref(bau)));
     if (kieu === 'tranh_doat') { if (n(v.chang)) ds.push(n(v.chang) + ' chặng'); if (n(v.doi_thu)) ds.push(n(v.doi_thu) + ' đối thủ (' + v.doi_thu.map((x) => ref(x && x.dich !== undefined ? x.dich : x)).slice(0, 4).join(', ') + ')'); if (n(v.loi_tat)) ds.push(n(v.loi_tat) + ' lối tắt'); }
-    if (kieu === 'truy_tung') { if (v.muc_tieu !== undefined) ds.push('truy ' + ref(v.muc_tieu)); if (typeof v.han === 'number') ds.push('hạn ' + v.han); }
+    if (kieu === 'truy_tung') { if (v.muc_tieu !== undefined) ds.push('truy đuổi ' + ref(v.muc_tieu)); if (typeof v.han === 'number') ds.push('hạn ' + v.han); }
     if (kieu === 'dieu_tra') { if (v.vu && v.vu.ten) ds.push('vụ “' + tcClean(v.vu.ten) + '”'); if (n(v.nghi_pham)) ds.push(n(v.nghi_pham) + ' nghi phạm'); if (typeof v.canh === 'number') ds.push('hạn canh ' + v.canh); }
     if (kieu === 'tiem_hanh') { if (n(v.tram)) ds.push(n(v.tram) + ' trạm'); if (v.linh !== undefined) ds.push('địch canh: ' + ref(v.linh)); }
     if (kieu === 'cau_ca') { if (v.nuoc) ds.push('nước ' + (SK_NUOC_CA[v.nuoc] || skViHoa(String(v.nuoc)))); if (n(v.bang_ca)) ds.push(n(v.bang_ca) + ' loại cá'); }
@@ -16670,7 +16996,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     if (kieu === 'dam_tre' && v.tro) ds.push('trò ' + (SK_TRO_TRE[v.tro] || skViHoa(String(v.tro), true)));
     if (v.thuong_nam) ds.push('thưởng tối đa ' + (typeof v.thuong_nam.so === 'number' ? v.thuong_nam.so : 1) + ' lần/năm');
     const ten = SK_KIEU_CHOI[kieu];
-    const out = [{ key: 'loi_choi', nhom: 'khac', nhan: 'Mini game ' + ten, so: null, ct: '', loi: 0, dk, e, txt: 'Mini game ' + ten + (ds.length ? ' · ' + ds.join(' · ') : '') }];
+    const out = [{ key: 'loi_choi', nhom: 'khac', nhan: `Mini game ${ten}`, so: null, ct: '', loi: 0, dk, e, txt: ds.length ? `Mini game ${ten} · ${ds.join(' · ')}` : `Mini game ${ten}` }];
     for (const [kk, effs] of Object.entries(v.ket)) {
       const nhan = SK_KET_CHOI[kk] || null, parts = [];
       skWalk(effs, (k2, v2, e2, dk2) => {
@@ -16706,7 +17032,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       // 8.6.2-thu.11: các mẫu hiệu ứng nhận ra theo hình dạng tham số (khóa gốc suy từ chip người dùng gửi, chưa có trong dump)
       const ng = (x) => (typeof x === 'string' && (/^(item|enemy|npc|world|lore)\./.test(x) || /^\{[^}]*\}$/.test(x)) ? skRef(x).t : skViHoa(String(x ?? ''), true));
       if (v.chon !== undefined && (/ten/.test(k) || v.npc !== undefined)) return mk('Đặt tên con', 'Đặt tên con: chọn tên thứ ' + v.chon + (v.npc !== undefined ? ' (cho ' + ng(v.npc) + ')' : ''));
-      if (typeof v.nghe === 'string' && v.hoa !== undefined) { const lb = k === 'luyen_thu' ? 'Luyện thử' : 'Việc nghề'; return mk(lb, lb + ': ' + (SK_NGHE_TEN[v.nghe] || skViHoa(v.nghe, true)) + (v.pham !== undefined ? ' phẩm ' + skViHoa(String(v.pham)) : '') + ', cách ' + (SK_HOA[v.hoa] || skViHoa(String(v.hoa), true)), undefined, 'Hỏa hầu: ổn = chắc tay (an toàn), thường, liều = được nhiều mà dễ hỏng (nghề đốt thọ nguyên khi dùng liều)'); }
+      if (typeof v.nghe === 'string' && v.hoa !== undefined) { const lb = k === 'luyen_thu' ? 'Luyện thử' : 'Việc nghề'; const tnh = SK_NGHE_TEN[v.nghe] || skViHoa(v.nghe, true), hh = SK_HOA[v.hoa] || skViHoa(String(v.hoa), true), rs = v.pham !== undefined ? `${tnh} phẩm ${skViHoa(String(v.pham))}, cách ${hh}` : `${tnh}, cách ${hh}`; return mk(lb, lb + ': ' + rs + (typeof v.nam === 'number' ? ` · ${v.nam} năm` : ''), undefined, 'Hỏa hầu: ổn = chắc tay (an toàn), thường, liều = được nhiều mà dễ hỏng (nghề đốt thọ nguyên khi dùng liều)'); }
       if (k === 'song_tu' && (v.npc !== undefined || v.ten !== undefined)) return mk('Song tu', 'Song tu với ' + (v.npc !== undefined ? ng(v.npc) : ng(v.ten)));
       if (k === 'ho_phap' && v.npc !== undefined) return mk('Hộ pháp', 'Hộ pháp cho ' + ng(v.npc) + (v.cach !== undefined ? ' (cách: ' + (({ giu: 'giữ' })[v.cach] || skViHoa(String(v.cach), true)) + ')' : ''));
       if (v.npc !== undefined && v.tong !== undefined) return mk('Vào tộc', ng(v.npc) + ' vào ' + (v.tong === 'toc' ? 'tộc' : skViHoa(String(v.tong), true)));
@@ -16788,7 +17114,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     // 8.17.3-thu.19: 8 khóa của bí cảnh còn hiện chữ thô; hình dạng giá trị đoán theo mẫu, khác thì quay về skViHoa
     ngay_bi_canh: (v) => { const o = v && typeof v === 'object' && !Array.isArray(v) ? v : null, n = o ? skSo(o.ngay !== undefined ? o.ngay : o.n) : (typeof v === 'number' ? v : skSo(v)); const tx = n === null || n === undefined || isNaN(n) ? '' : (Number(n) === 0 ? 'không tốn ngày' : 'tốn ' + String(Math.round(n * 100) / 100).replace('.', ',') + ' ngày'); return ['Ngày bí cảnh', 'Bí cảnh: ' + (tx || skGtNg(v)) + (o && o.xong ? ', xong việc ở khu' : ''), 0]; },
     vao_bi_canh: (v) => { const o = v && typeof v === 'object' && !Array.isArray(v) ? v : null, id = o ? (o.khuon !== undefined ? o.khuon : o.dai) : v, dai = !!(o && o.khuon === undefined && o.dai !== undefined); let ten = ''; try { const i = String(id); const d = C().realmTemplates.get(i) || C().encounters.get(i); ten = d && d.ten ? tcClean(d.ten) : ''; } catch (er) { ten = ''; } if (!ten) ten = skViHoa(String(id === undefined || id === null ? '' : id).replace(/^[a-z_]+\./, '').replace(/^[a-z]+\./, '')); return [dai ? 'Vào đại bí cảnh' : 'Vào bí cảnh', (dai ? 'Vào đại bí cảnh' : 'Vào bí cảnh') + ' «' + ten + '»', 0]; },
-    viec_rieng: (v) => ['Việc riêng bí cảnh', 'Việc riêng của bí cảnh: ' + (typeof v === 'string' ? skViHoa(v) : skGtNg(v)), 0],
+    viec_rieng: (v) => ['Việc riêng bí cảnh', 'Việc riêng của bí cảnh: ' + (typeof v === 'string' ? (/^tra_\d+$/.test(v) ? 'trả ' + v.slice(4) + '% thọ nguyên' : skViHoa(v)) : skGtNg(v)), 0],
     day_sang_khu_ke: () => ['Đẩy sang khu kề', 'Bị đẩy sang khu kề ngẫu nhiên (cộng ngày đường)', -1],
     dau_chuyen: (v) => ['Dấu chuyến', 'Đặt dấu chuyến «' + (typeof v === 'string' ? skViHoa(v) : skGtNg(v)) + '» (mất khi rời bí cảnh)', 0],
     be_quan_thap: (v) => { const n = typeof v === 'number' ? v : skSo(v && typeof v === 'object' ? (v.nam !== undefined ? v.nam : v.n) : v); return ['Bế quan Tháp Thời Lậu', 'Bế quan trong Tháp Thời Lậu' + (n !== null && n !== undefined && !isNaN(n) ? ': ' + String(n).replace('.', ',') + ' năm' : '') + ' (bên ngoài chỉ 1 ngày)', 1]; },
@@ -16817,7 +17143,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     const tho = /^[\x00-\x7f]*$/.test(t) && /[a-z]{3,}/i.test(t);
     // 8.6.2-thu.12: tên cảnh còn thô thì nối 30 ký tự đầu lời dẫn để người đọc nhận ra cảnh nào, và không tính là chữ thô
     if (tho && sc && typeof sc.text === 'string') { const dan = tcClean(sc.text.replace(/<[^>]*>/g, '')).slice(0, 30).trim(); if (dan) return { ten: 'Cảnh ' + t + ' — ' + dan + '…', tho: false }; }
-    return { ten: 'Cảnh ' + t, tho };
+    return tho ? { ten: 'Cảnh «' + String(sid).replace(/^[a-z]+\./, '') + '» (id)', tho: false } : { ten: 'Cảnh ' + t, tho };
   }
   // Một hiệu ứng → 0..n mục { key, nhom, nhan, so, ct, loi, dk, e, ref, unk }.
   // 8.18.2-thu.6: danh vọng. Hình dạng thật trong game: { <thanh>: số } (nhiều khóa một lúc được), hoặc số trơn; trong `requires` có chuỗi so sánh "<= N". Khóa nuoc = đại tông nước nơi đang ở, toc = tộc nơi này, còn lại tra bảng DANH_VONG của game.
@@ -16876,7 +17202,8 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     const sv = so !== null && (h[2] === 's' || h[2] === 'n') && (typeof v === 'number' || ['cong_hien', 'npc_relation', 'danh_vong', 'danh_vong_lap'].includes(k) || (k === 'tho_nguyen') || (v && typeof v === 'object' && !Array.isArray(v) && !['linh_thach', 'tu_vi'].includes(k) || (k === 'linh_thach' && typeof v.so === 'number'))) ? ' ' + skFmt(so) : '';   // 8.18.2-thu.4: khóa dấu tốt/xấu có giá trị object mà skSo ra số thì hiện số (trừ linh thạch / tu vi, số thật tính ở skThat)
     let txt = h[1] + sv + (ct ? (ct[0] === '(' ? ' ' : ': ') + ct : '');
     if (k === 'linh_thach' && v && typeof v === 'object' && typeof v.bac === 'number' && v.bac < 0) { txt = 'Mất linh thạch (bậc ' + Math.abs(v.bac) + ' theo cấp việc)'; return [{ key: k, nhom: h[0], nhan: h[1], so, ct, loi: -1, dk, e, ref, txt }]; }   // 8.17.3-thu.2
-    return [{ key: k, nhom: h[0], nhan: h[1], so, ct, loi, dk, e, ref, txt }];
+    let pm = 0; if (ref && ref.k === 'v') { try { const it0 = C().items.get(ref.id); pm = it0 ? Number(it0.pham_cap) || 0 : 0; } catch (er) { pm = 0; } }   // thu.44: phẩm món để tô màu tên đồ trong dòng gợi ý
+    return [{ key: k, nhom: h[0], nhan: h[1], so, ct, loi, dk, e, ref, txt, pm }];
   }
   function skNhanh(effs, def, vars) {
     const o = { items: [], chu: [], goto: [] };
@@ -16915,7 +17242,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   // 8.6.2-thu.7: kiểm tay ở Console: window.vkxSkKiemTho() duyệt mọi sự kiện qua skPhanTich/skItems (đúng đường vẽ chip), liệt kê chip còn chữ biến thô.
   // 8.18.2-thu.4: kiểm CHỮ CUỐI CÙNG hiện ra (từng mục trong dòng kết quả của skNoiTom, mọi lựa chọn / cảnh / sự kiện). Trả [[loại, mảnh chữ lỗi]]. Hàm thuần (thử được bằng node).
   const SK_KT_NHAN_TRO = new Set(['Linh thạch', 'Tu vi', 'Đạo tâm', 'Khí vận', 'Tâm ma', 'Thọ nguyên', 'Thương thế', 'Quan hệ', 'Danh vọng', 'Cống hiến tông môn']);
-  const SK_KD_HOPLE = new Set('ta ra tay ba cha me ma va la an xa hai nam sau tam do di de ve vo ke lo mo to so co ho bo ca cho chi bon ban nay kia no may ai'.split(' '));   // 8.18.2-thu.6: từ tiếng Việt đúng mà vốn không dấu
+  const SK_KD_HOPLE = new Set('quan song tu ta ra tay ba cha me ma va la an xa hai nam sau tam do di de ve vo ke lo mo to so co ho bo ca cho chi bon ban nay kia no may ai'.split(' '));   // 8.18.2-thu.6: từ tiếng Việt đúng mà vốn không dấu
   function skChuLoi(t) {
     const r = [], th = (loai, re) => { const gl = new RegExp(re.source, re.flags.replace('g', '') + 'g'), da = new Set(); let m, n = 0; while ((m = gl.exec(t)) && n++ < 6) { if (m[0] === '') { gl.lastIndex++; continue; } const c = m[0].trim().slice(0, 60); if (!da.has(c)) { da.add(c); r.push([loai, c]); } } };   // thu.6: báo mọi mảnh lỗi (tối đa 6) của từng loại, không chỉ mảnh đầu
     t = String(t == null ? '' : t);
@@ -17111,7 +17438,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   const skYeuCauMuc = (r) => {
     if (!r || typeof r !== 'object') return [];
     // 7.13.0-thu.29: chữ có dấu (skDkVi); có hàm lõi describeCondition thì phần chưa thỏa lấy đúng chữ của game, phần đã thỏa đánh ✓
-    let c = null; try { c = has('describeCondition') ? ctx() : null; } catch (e) { c = null; }
+    let c = null; try { c = has('describeCondition') ? ctxXem() : null; } catch (e) { c = null; }
     // 8.18.2-thu.14: game chưa biết khóa thì describeCondition chỉ in tên khóa trần -> dùng chữ của Tool
     return Object.entries(r).map(([k, v]) => {
       let t = skDkVi(k, v), m = '';
@@ -17122,21 +17449,29 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   const skYeuCau = (r) => skYeuCauMuc(r).map((x) => x.m + x.t).join(' · ');
   const skYeuCauHtml = (r) => skYeuCauMuc(r).map((x) => esc(x.m) + '<span>' + esc(x.t) + '</span>').join(' · ');
   // 8.18.2-thu.16: điều kiện `if` (skDk) thành HTML, mỗi điều kiện / "xác suất N%" một span; không có parts (chuỗi won/lost) thì chữ trơn
+  // 8.19.1-thu.28: phần điều kiện có tiền tố (một trong / tất cả / còn tồn tại) tách tiền tố và từng khoản thành span riêng (đệ quy), chữ hiển thị y như esc(x)
+  const skPhanHtml = (x) => {
+    const m = /^(một trong: |tất cả: |còn tồn tại: )/.exec(x); if (!m) return '<span>' + esc(x) + '</span>';
+    const sep = m[1] === 'tất cả: ' ? ' · ' : ' / ';
+    return '<span>' + esc(m[1].trim()) + '</span> ' + x.slice(m[1].length).split(sep).map(skPhanHtml).join(esc(sep));
+  };
   const skDkHtml = (dk) => {
     if (!dk || !dk.parts) return esc(dk && dk.text);
     const o = [];
-    if (dk.parts.length) o.push('<span>nếu</span> ' + dk.parts.map((x) => '<span>' + esc(x) + '</span>').join(', '));
+    if (dk.parts.length) o.push('<span>nếu</span> ' + dk.parts.map(skPhanHtml).join(', '));
     if (dk.p < 1) o.push('<span>xác suất ' + Math.round(dk.p * 100) + '%</span>');
     return o.join(', ');
   };
   // 8.18.2-thu.16: một chip kết quả thành mảnh riêng: [nhãn đứng trước (thành 50%:)] [tên hiệu ứng] [chữ nối + số] [tên lấy từ content] — chữ hiển thị y như esc(p.t)
+  const skPmStyle = (pm) => pm >= 8 ? 'background:' + NT_GRAD + ';-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600' : pm >= 2 ? 'color:' + phMau(pm) + ';font-weight:600' : '';   // thu.44: màu phẩm như túi đồ
   function skChipHtml(p) {
     let t = String(p.t == null ? '' : p.t), o = '';
     if (p.pre && t.startsWith(p.pre + ' ')) { o = '<span>' + esc(p.pre) + '</span> '; t = t.slice(p.pre.length + 1); }
     if (p.nh && t.startsWith(p.nh)) {
       o += '<span>' + esc(p.nh) + '</span>'; t = t.slice(p.nh.length);
+      if (t.endsWith(' ' + SK_NGHIEP_GHI)) return o + esc(t.slice(0, -SK_NGHIEP_GHI.length)) + '<span>' + esc(SK_NGHIEP_GHI) + '</span>';
       const i = p.ct ? t.indexOf(p.ct) : -1;
-      if (i >= 0) return o + esc(t.slice(0, i)) + '<span>' + esc(p.ct) + '</span>' + esc(t.slice(i + p.ct.length));
+      if (i >= 0) { const st = skPmStyle(p.pm); return o + esc(t.slice(0, i)) + '<span' + (st ? ' style="' + st + '"' : '') + '>' + esc(p.ct) + '</span>' + esc(t.slice(i + p.ct.length)); }
     }
     return o + esc(t);
   }
@@ -17166,7 +17501,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     if (th) t = '<span>' + esc(it.nhan) + '</span> ' + esc(skFmt(Math.round(th.n))) + (th.ghi ? ` <span class="vk-mu" style="font-size:11px">${esc(th.ghi)}</span>` : '');
     else if (it.ref && it.ct) { const i = it.txt.indexOf(': '); t = '<span>' + esc(i > 0 ? it.txt.slice(0, i) : it.nhan) + '</span>: ' + tcLk(it.ref.k, it.ref.id, it.ct); }
     else if (it.gotoIds && it.gotoIds.length) t = '<span>' + esc(it.nhan) + '</span>: ' + it.gotoIds.map((id) => tcLk('e', id, (() => { try { const d = C().encounters.get(id); return tcClean((d && d.ten) || id); } catch (e) { return id; } })())).join(' / ');
-    else t = skChipHtml({ t: it.txt, nh: it.nhan, ct: it.ct });
+    else t = skChipHtml({ t: it.txt, nh: it.nhan, ct: it.ct, pm: it.pm });
     const dk = it.dk && it.dk.text ? ` <span class="vk-mu" style="font-size:11px">(${skDkHtml(it.dk)})</span>` : '';
     return `<span class="tc-pill ${col}" title="${esc(it.tip || SK_NHOM_TEN[it.nhom] || '')}">${SK_NHOM_ICO[it.nhom] || ''} ${t}${dk}</span>`;
   };
@@ -17281,7 +17616,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     if (a.matBi) h += '<div class="vk-mu" style="font-size:12.5px;margin-top:4px">Mật bí nơi chốn: chỉ biết khi tới, không soi trước được.</div>';
     h += `<div style="margin:6px 0">${esc(tcClean(def.text))}</div>`;
     { const gs = new Map(); h += a.lc.map((l) => skLcHtml(a, l, c, { goSeen: gs }).html).join(''); } // thu.33: gộp Tiếp theo trùng
-    for (const [sid, sc] of Object.entries(a.scenes)) h += `<details style="margin-top:6px"><summary class="vk-mu" style="font-size:12px" title="id: ${esc(sid)}">${esc(sc.ten || 'Cảnh ' + sid)} (${sc.lc.length} lựa chọn)</summary><div style="margin:4px 0">${esc(tcClean(sc.text))}</div>${(() => { const gs = new Map(); return sc.lc.map((l) => skLcHtml(a, l, c, { goSeen: gs }).html).join(''); })()}</details>`;
+    for (const [sid, sc] of Object.entries(a.scenes)) h += `<details style="margin-top:6px"><summary class="vk-mu" style="font-size:12px" title="id: ${esc(sid)}"><span>${esc(sc.ten || 'Cảnh ' + sid)}</span> <span>(${sc.lc.length} lựa chọn)</span></summary><div style="margin:4px 0">${esc(tcClean(sc.text))}</div>${(() => { const gs = new Map(); return sc.lc.map((l) => skLcHtml(a, l, c, { goSeen: gs }).html).join(''); })()}</details>`;
     h += '<div class="vk-mu" style="font-size:11px;margin-top:6px">Tỉ lệ, tu vi, linh thạch tính theo nhân vật hiện tại; trận chưa biết địch cụ thể nên chỉ ước chừng.</div>';
     return h;
   }
@@ -17419,7 +17754,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     ap(); cb.onchange = () => { try { localStorage.setItem('vkx_tc_sticky', cb.checked ? '1' : '0'); } catch (e) { /* bỏ qua */ } ap(); };
   }
   const SK_QG_FIX = { luong: 'Lương', minh: 'Minh', thinh: 'Thịnh', ung: 'Ứng', viem: 'Viêm' };
-  const skQgTen = (q) => { try { const t = ctx().world.tenQuocGia(q); if (t) return tcWord(t); } catch (e) { /* bỏ qua */ } return SK_QG_FIX[q] || tcWord(String(q).replace(/_/g, ' ')); };
+  const skQgTen = (q) => { try { const t = ctxXem().world.tenQuocGia(q); if (t) return tcWord(t); } catch (e) { /* bỏ qua */ } return SK_QG_FIX[q] || tcWord(String(q).replace(/_/g, ' ')); };
   function tabSuKien() {
     if (!(S.skx && S.skx.src === C())) { // thu.34: lần đầu (hoặc sau Nạp lại) dựng chỉ mục theo lô, hiện tiến độ thay vì đứng hình
       body.innerHTML = '<div class="vk-card vk-mu" id="sk-dung">Đang đọc dữ liệu sự kiện của game…</div>';
@@ -17449,11 +17784,12 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     tcStickyBind(body);
     const tsDraw = () => {
       // 7.13.0-thu.30: bỏ khung Trọng Số (điểm chỉ còn dùng nội bộ cho Auto Sự Kiện, theo trọng số mặc định / đã lưu). Còn tùy chọn ô nổi + Auto Sự Kiện.
-      $('sk-ts').innerHTML = `<div class="tc-opts" style="margin-top:6px"><label><input type="checkbox" id="sk-soi-on"${SKC.soi.on ? ' checked' : ''}> Bật ô nổi Soi Sự Kiện</label><label><input type="checkbox" id="sk-soi-thuc"${SKC.soi.thuc ? ' checked' : ''}> Ô nổi chỉ hiện điều nhân vật dò được</label><label><input type="checkbox" id="sk-dlg"${SKC.soi.dlg !== false ? ' checked' : ''}> Hiện kết quả từng lựa chọn sự kiện (trong cửa sổ sự kiện và khung Sự kiện ở đây)</label></div>`
+      $('sk-ts').innerHTML = `<div class="tc-opts" style="margin-top:6px"><label><input type="checkbox" id="sk-soi-on"${SKC.soi.on ? ' checked' : ''}> Bật ô nổi Soi Sự Kiện</label><label><input type="checkbox" id="sk-soi-thuc"${SKC.soi.thuc ? ' checked' : ''}> Ô nổi chỉ hiện điều nhân vật dò được</label><label><input type="checkbox" id="sk-dlg"${SKC.soi.dlg !== false ? ' checked' : ''}> Hiện kết quả từng lựa chọn sự kiện (trong cửa sổ sự kiện và khung Sự kiện ở đây)</label><label><input type="checkbox" id="sk-gon"${SKC.soi.gon ? ' checked' : ''}> Gọn: chỉ giữ thưởng chắc chắn, cái hại, đối thủ mạnh, tỉ lệ bại cao</label></div>`
         + `<div class="vk-mu" style="font-size:12.5px;margin-top:6px">Auto Sự Kiện: <b>${SKC.soi.auto ? 'Đang bật' : 'Đang tắt'}</b> · <a href="#" id="sk-aucfg">Mở cài đặt</a></div>`;
       $('sk-aucfg').onclick = (e) => { e.preventDefault(); goTab('aus'); };
       $('sk-soi-on').onchange = (e) => { SKC.soi.on = e.target.checked; skCfgSave(); };
       $('sk-soi-thuc').onchange = (e) => { SKC.soi.thuc = e.target.checked; skCfgSave(); };
+      $('sk-gon').onchange = (e) => { SKC.soi.gon = e.target.checked; skCfgSave(); skDlgGo(); skDlgHen(); if (skNoiVeLai) skNoiVeLai(); };
       $('sk-dlg').onchange = (e) => { SKC.soi.dlg = e.target.checked; skCfgSave(); if (e.target.checked) skDlgHen(); else skDlgGo(); if (skNoiVeLai) skNoiVeLai(); };
       // 7.13.0-thu.28: tô bản đồ nơi có sự kiện khớp chip thưởng (UI.skThuong, EvMap)
       $('sk-ts').insertAdjacentHTML('beforeend', `<div class="tc-opts" style="margin-top:6px"><label><input type="checkbox" id="sk-ban"${SKC.soi.ban !== false ? ' checked' : ''}> Tô vòng vàng trên bản đồ các nơi có sự kiện khớp chip thưởng đang chọn</label></div>`);
@@ -17633,7 +17969,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   }
   // 7.13.0-thu.30: ô bật Auto Sự Kiện hiện cả khi chưa có sự kiện (trước chỉ hiện lúc đang mở sự kiện nên khó thấy)
   function soiAutoHtml() {
-    return `<label style="display:flex;gap:6px;align-items:center;font-size:12px;margin-top:6px"><input type="checkbox" data-soi-auto${SKC.soi.auto ? ' checked' : ''}> <b>Auto Sự Kiện</b> <span class="vk-mu">(mặc định tắt) · <a href="#" data-soi-aucfg>Cài đặt</a></span></label><label style="display:flex;gap:6px;align-items:center;font-size:12px;margin-top:4px"><input type="checkbox" data-soi-dlg${SKC.soi.dlg !== false ? ' checked' : ''}> <b>Hiện kết quả lựa chọn</b> <span class="vk-mu">dòng nhỏ dưới mỗi nút trong cửa sổ sự kiện và khung Sự kiện ở đây</span></label>` + (SKC.soi.auto && SKAUTO.log.length ? '<div class="vk-mu" style="font-size:11px">' + SKAUTO.log.slice(-3).map(esc).join('<br>') + '</div>' : '');
+    return `<label style="display:flex;gap:6px;align-items:center;font-size:12px;margin-top:6px"><input type="checkbox" data-soi-auto${SKC.soi.auto ? ' checked' : ''}> <b>Auto Sự Kiện</b> <span class="vk-mu">(mặc định tắt) · <a href="#" data-soi-aucfg>Cài đặt</a></span></label><label style="display:flex;gap:6px;align-items:center;font-size:12px;margin-top:4px"><input type="checkbox" data-soi-dlg${SKC.soi.dlg !== false ? ' checked' : ''}> <b>Hiện kết quả lựa chọn</b> <span class="vk-mu">dòng nhỏ dưới mỗi nút trong cửa sổ sự kiện và khung Sự kiện ở đây</span></label><label style="display:flex;gap:6px;align-items:center;font-size:12px;margin-top:4px"><input type="checkbox" data-soi-gon${SKC.soi.gon ? ' checked' : ''}> <b>Gọn</b> <span class="vk-mu">chỉ thưởng chắc chắn, cái hại, đối thủ mạnh, tỉ lệ bại cao</span></label>` + (SKC.soi.auto && SKAUTO.log.length ? '<div class="vk-mu" style="font-size:11px">' + SKAUTO.log.slice(-3).map(esc).join('<br>') + '</div>' : '');
   }
   function soiHtml(t) {
     if (t.idle) return '<div style="font-size:13px;opacity:.8">' + t.idle + '</div>' + (t.extra || '') + (SKC.soi.on ? soiAutoHtml() : '');
@@ -17674,7 +18010,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       SOI.val = val; try { if (SOI.dock && SOI.dock.setValue) SOI.dock.setValue(val); } catch (e) { /* bỏ qua */ }
     };
     el.addEventListener('click', (ev) => { if (ev.target.closest && ev.target.closest('[data-soi-aucfg]')) { ev.preventDefault(); try { UI.open(); } catch (e) { /* bỏ qua */ } goTab('aus'); return; } if (skXtBam(ev)) return; const b = ev.target.closest && ev.target.closest('[data-soi]'); if (b) skMo(b.dataset.soi); const l = ev.target.closest && ev.target.closest('.tc-lk'); if (l) { ev.preventDefault(); tcGo(l.dataset.k, l.dataset.id); } });
-    el.addEventListener('change', (ev) => { const x = ev.target; if (x && x.matches && x.matches('[data-soi-dlg]')) { SKC.soi.dlg = x.checked; skCfgSave(); if (x.checked) skDlgHen(); else skDlgGo(); if (skNoiVeLai) skNoiVeLai(); return; } if (x && x.matches && x.matches('[data-soi-auto]')) { SKC.soi.auto = x.checked; skCfgSave(); SKAUTO.key = ''; if (x.checked) setTimeout(() => { try { skAutoBuoc(); } catch (e) { /* bỏ qua */ } }, 300); } }); // 7.13.0-thu.27
+    el.addEventListener('change', (ev) => { const x = ev.target; if (x && x.matches && x.matches('[data-soi-gon]')) { SKC.soi.gon = x.checked; skCfgSave(); skDlgGo(); skDlgHen(); if (skNoiVeLai) skNoiVeLai(); return; } if (x && x.matches && x.matches('[data-soi-dlg]')) { SKC.soi.dlg = x.checked; skCfgSave(); if (x.checked) skDlgHen(); else skDlgGo(); if (skNoiVeLai) skNoiVeLai(); return; } if (x && x.matches && x.matches('[data-soi-auto]')) { SKC.soi.auto = x.checked; skCfgSave(); SKAUTO.key = ''; if (x.checked) setTimeout(() => { try { skAutoBuoc(); } catch (e) { /* bỏ qua */ } }, 300); } }); // 7.13.0-thu.27
     draw();
     const un = tt.subscribe(rafGop(draw));
     return () => { alive = false; try { if (typeof un === 'function') un(); } catch (e) { /* bỏ qua */ } };
@@ -17930,12 +18266,12 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
         const bs = t.buoc.map((b) => {
           const on = st && String(st.buoc) === String(b.k);
           const ex = [];
-          if (b.tre_nam) ex.push('sau ' + b.tre_nam[0] + (b.tre_nam[1] !== b.tre_nam[0] ? '–' + b.tre_nam[1] : '') + ' năm');
-          if (b.requires !== undefined) { const d = skDk(b.requires); if (d && d.text) ex.push('cần ' + d.text); }
-          if (b.tai && c) ex.push('tại ' + placeName(c, b.tai));
-          return `<div style="padding:2px 6px;border-left:3px solid ${on ? 'var(--acc,#22c55e)' : 'rgba(127,127,127,.35)'};margin:2px 0${on ? ';font-weight:700' : ''}">${esc(b.k)}. ${lk(b.encounter)}${ex.length ? ' <span class="vk-mu" style="font-size:11px;font-weight:400">· ' + esc(ex.join(' · ')) + '</span>' : ''}</div>`;
+          if (b.tre_nam) ex.push('<span>' + esc('sau ' + b.tre_nam[0] + (b.tre_nam[1] !== b.tre_nam[0] ? '–' + b.tre_nam[1] : '') + ' năm') + '</span>');
+          if (b.requires !== undefined) { const d = skDk(b.requires); if (d && d.text) ex.push('<span>cần</span> ' + skDkHtml(d)); }
+          if (b.tai && c) { const pn = b.tai === 'truoc' ? 'nơi trước' : placeName(c, b.tai); ex.push('<span>' + esc('tại ' + (/^[a-z]+:/i.test(String(pn)) ? 'một nơi trên bản đồ' : pn)) + '</span>'); }
+          return `<div style="padding:2px 6px;border-left:3px solid ${on ? 'var(--acc,#22c55e)' : 'rgba(127,127,127,.35)'};margin:2px 0${on ? ';font-weight:700' : ''}">${esc(b.k)}. ${lk(b.encounter)}${ex.length ? ' <span class="vk-mu" style="font-size:11px;font-weight:400">· ' + ex.join(' · ') + '</span>' : ''}</div>`;
         }).join('');
-        return `<div style="margin:3px 0"><span class="vk-mu" style="font-size:11px">Bước ${t.n}${t.buoc.length > 1 ? ' · rẽ nhánh, game chọn nhánh đầu tiên thỏa điều kiện' : ''}</span>${bs}</div>`;
+        return `<div style="margin:3px 0"><span class="vk-mu" style="font-size:11px">${t.buoc.length > 1 ? `Bước ${t.n} · rẽ nhánh, game chọn nhánh đầu tiên thỏa điều kiện` : `Bước ${t.n}`}</span>${bs}</div>`;
       }).join('');
       return `<details class="vk-card" style="margin:4px 0;padding:4px 8px"${st ? ' open' : ''}><summary><b>${esc(tcClean(o.ten))}</b> <span class="vk-mu" style="font-size:11px">${o.tang.length} bước${o.nguoi ? ' · gắn với một người, người đó chết thì chuỗi dứt' : ''}</span>${badge}</summary><div style="font-size:12px;margin-top:4px">${mo}${tang}</div></details>`;
     }).join('');
@@ -17972,24 +18308,37 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     const out = [];
     for (const lc of (a.lc || []).slice(0, toiDa || 6)) {
       const parts = [];
-      const them = (b, nhan, dich, boNhan) => { for (const it of b.items) { if (it.gotoIds) continue; const th = skThat(it, c, lc); let t = th ? it.nhan + ' ' + skFmt(Math.round(th.n)) : it.txt; if (boNhan && t.startsWith(it.nhan + ': ')) t = t.slice(it.nhan.length + 2); (dich || parts).push({ t: (nhan ? nhan + ' ' : '') + t, loi: it.loi, key: it.key, nh: it.nhan, ct: it.ct, pre: nhan || '' }); } };   // 8.18.2-thu.16: nh/ct/pre để vẽ từng mảnh riêng (skChipHtml)
+      // thu.50 (chế độ Gọn): mục "chắc chắn" = không điều kiện và nằm ở nhánh luôn xảy ra (hoặc nhánh duy nhất khi không có kiểm tra)
+      const chacSet = new Set(lc.nh.chung.items);
+      if (!lc.check) { if (!lc.nh.bai.items.length) lc.nh.thanh.items.forEach((x) => chacSet.add(x)); if (!lc.nh.thanh.items.length) lc.nh.bai.items.forEach((x) => chacSet.add(x)); }
+      const them = (b, nhan, dich, boNhan) => { for (const it of b.items) { if (it.gotoIds) continue; const th = skThat(it, c, lc); let t = th ? it.nhan + ' ' + skFmt(Math.round(th.n)) : it.txt; if (boNhan && t.startsWith(it.nhan + ': ')) t = t.slice(it.nhan.length + 2); (dich || parts).push({ t: (nhan ? nhan + ' ' : '') + t, loi: it.loi, key: it.key, nh: it.nhan, ct: it.ct, pre: nhan || '', pm: it.pm, chac: chacSet.has(it) && (!it.dk || (!it.dk.text && !(it.dk.p < 1))) }); } };   // 8.18.2-thu.16: nh/ct/pre để vẽ từng mảnh riêng (skChipHtml)
       const tiep = lc.goto.length || lc.items.some((x) => x.gotoIds);
+      // thu.44: lựa chọn có trận mà mức nguy hiểm Đỏ / Tím (revealedCombatRisk, chỉ đọc): thêm chip đỏ "khó thắng" / "tử địa"
+      let khoChip = null;
+      { const cb = lc.items.find((x) => x.key === 'combat'); if (cb) { let lv = ''; try { const r = skRuiRo(cb, c); lv = (r && r.level) || ''; } catch (e) { lv = ''; } if (lv === 'hiem' || lv === 'tu_dia') khoChip = { t: auMauOf(lv)[2], loi: -1, key: 'kho_thang' }; } }
       let dong;
       if (!lc.check && lc.coTran) { // 8.18.2-thu.4: có trận thì tách dòng ngắn: Đánh / Luôn / Thắng / Thua (trước đây gộp một dòng, không rõ cái nào lúc thắng, cái nào lúc thua)
         const dau = [], luon = [], thang = [], thua = [];
         for (const it of lc.nh.chung.items) them({ items: [it] }, '', it.key === 'combat' || it.key === 'tu_chien' ? dau : luon, it.key === 'combat' || it.key === 'tu_chien');
+        if (khoChip) dau.push(khoChip);
         them(lc.nh.thanh, '', thang); them(lc.nh.bai, '', thua);
         if (tiep) (thang.length || !thua.length ? thang : thua).push({ t: '➜ còn tiếp', loi: 0 });
         dong = [['⚔ Đánh:', dau], ['Luôn:', luon], ['Thắng:', thang], ['Thua:', thua]].filter((d) => d[1].length).map((d) => ({ nhan: d[0], parts: d[1] }));
         for (const d of dong) parts.push(...d.parts);
       } else {
         them(lc.nh.chung, '');
-        if (lc.check) { let p = null; try { const tl = skTiLe(lc.check, c); p = tl ? Math.round(tl.p * 100) : null; } catch (e) { p = null; } them(lc.nh.thanh, 'thành' + (p !== null ? ' ' + p + '%' : '') + ':'); them(lc.nh.bai, 'bại:'); }
+        if (lc.check) { let p = null; try { const tl = skTiLe(lc.check, c); p = tl ? Math.round(tl.p * 100) : null; } catch (e) { p = null; } if (SKC.soi.gon && p !== null && p < 50) parts.push({ t: 'tỉ lệ thành ' + p + '%', loi: -1, key: 'ti_le_bai' }); them(lc.nh.thanh, 'thành' + (p !== null ? ' ' + p + '%' : '') + ':'); them(lc.nh.bai, 'bại:'); }
         else { const cc = lc.nh.thanh.items.length && lc.nh.bai.items.length; them(lc.nh.thanh, cc ? 'thành:' : ''); them(lc.nh.bai, cc ? 'bại:' : ''); }
+        if (khoChip) parts.unshift(khoChip);
         if (tiep) parts.push({ t: '➜ còn tiếp', loi: 0 });
         dong = [{ nhan: '', parts }];
       }
       for (const d of dong) skGonNguoi(d.parts);
+      if (SKC.soi.gon) {   // chế độ Gọn: chỉ giữ thưởng chắc chắn, cái hại, đối thủ mạnh, tỉ lệ bại cao
+        const giu = (p) => p.loi < 0 || p.chac || p.key === 'kho_thang' || p.key === 'ti_le_bai';
+        for (const d of dong) d.parts = d.parts.filter(giu);
+        const g2 = parts.filter(giu); parts.length = 0; parts.push(...g2);
+      }
       out.push({ text: tcClean(lc.text), parts: parts.slice(0, 5), them: Math.max(0, parts.length - 5), kin: parts.slice(5), dong });
     }
     return out;
@@ -18014,11 +18363,23 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     }).filter(Boolean);
     return hs.join('');
   }
+  // 8.19.1-thu.51: đếm số lần gặp từng sự kiện (theo kiếp = seed, localStorage vkx_sk_gap; mỗi lần gặp = một bộ id + năm + nơi, nhớ 6 bộ gần nhất để vẽ lại / Nạp lại không đếm thêm).
+  // Gặp từ lần thứ 4 thì dòng kết quả dưới nút lựa chọn thu thành một dòng ngắn, chạm để mở đủ.
+  const SKG_KEY = 'vkx_sk_gap', SKG_NGUONG = 3;
+  function skGapDem(id, run) {
+    let o = null; try { o = JSON.parse(localStorage.getItem(SKG_KEY) || 'null'); } catch (e) { o = null; }
+    const seed = String(run.seed);
+    if (!o || o.seed !== seed || !o.n) o = { seed, n: {}, last: [] };
+    const k = id + '|' + run.nam + '|' + run.viTri;
+    if (!Array.isArray(o.last)) o.last = [];
+    if (!o.last.includes(k)) { o.last.push(k); if (o.last.length > 6) o.last.shift(); o.n[id] = (o.n[id] || 0) + 1; try { localStorage.setItem(SKG_KEY, JSON.stringify(o)); } catch (e) { /* bỏ qua */ } }
+    return o.n[id] || 0;
+  }
   // 8.17.3-thu.1: "và N mục khác ▾" thay cho "+N" mờ: rê chuột thấy các mục bị ẩn (title), bấm để mở đủ. Dùng cho hộp thoại sự kiện (m = 'd') và khung "Sự kiện ở đây" (m = 'b').
   const skThemSpan = (p, m) => '<span' + (m === 'd' ? (p.loi < 0 ? ' style="color:#a3322a"' : '') : (p.loi > 0 ? ' class="vk-ok"' : p.loi < 0 ? ' class="vk-bad"' : '')) + '>' + skChipHtml(p) + '</span>';
   const skThemHtml = (l, m, kin) => {
     const ds = (kin || l.kin || []).filter((p) => p && p.t); const n = ds.length || l.them; if (!n) return '';
-    return ' <a class="vkx-them" data-m="' + m + '" data-an="' + esc(JSON.stringify(ds.map((p) => ({ t: p.t, loi: p.loi, nh: p.nh, ct: p.ct, pre: p.pre })))) + '" title="' + esc(ds.map((p) => p.t).join(', ')) + '" style="cursor:pointer;font-size:11px;opacity:.75;border-bottom:1px dotted currentColor;white-space:nowrap">và ' + n + ' mục khác ▾</a>';
+    return ' <a class="vkx-them" data-m="' + m + '" data-an="' + esc(JSON.stringify(ds.map((p) => ({ t: p.t, loi: p.loi, nh: p.nh, ct: p.ct, pre: p.pre, pm: p.pm })))) + '" title="' + esc(ds.map((p) => p.t).join(', ')) + '" style="cursor:pointer;font-size:11px;opacity:.75;border-bottom:1px dotted currentColor;white-space:nowrap">và ' + n + ' mục khác ▾</a>';
   };
   const skThemBam = (ev) => {
     const a = ev.target && ev.target.closest && ev.target.closest('.vkx-them'); if (!a) return false;
@@ -18039,7 +18400,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   }
   function skNoiMount(el, tt) {
     let alive = true, lastKey = '__', lastHtml = '';
-    const key = () => { try { const r = G().state.run; if (!r || r.ketThuc) return 'x'; return [r.viTri, r.nam, r.nodes ? Object.keys(r.nodes).length : 0, r.active ? 1 : 0, SKC.soi.dlg !== false ? 1 : 0].join('|'); } catch (e) { return 'x'; } };
+    const key = () => { try { const r = G().state.run; if (!r || r.ketThuc) return 'x'; return [r.viTri, r.nam, r.nodes ? Object.keys(r.nodes).length : 0, r.active ? 1 : 0, SKC.soi.dlg !== false ? 1 : 0, SKC.soi.gon ? 1 : 0].join('|'); } catch (e) { return 'x'; } };
     const draw = () => {
       if (!alive) return;
       const k = key(); if (k === lastKey) return; lastKey = k;
@@ -18080,6 +18441,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       const c = ctx(); c.enc = { id: act.id, slot: run.viTri, vars: { ...vars }, nodeFlags: {} }; c.noi = run.viTri;
       const tom = skNoiTom(a, c); if (!tom.length) return false;
       const keyEnc = act.id + '|' + (act.scene || '');
+      let gapN = 0; try { gapN = skGapDem(act.id, run); } catch (e) { gapN = 0; }
       const btns = [...document.querySelectorAll('button, [role="button"]')].filter((b) => !b.closest('#vkx-win, #vkx-fab, #vkx-toast, .vkx-sk-kq') && b.offsetParent !== null && skDlgChuan(b.textContent).length >= 3);
       const used = new Set(), hits = new Array(tom.length).fill(null);
       const tim = (w, nghiemNgat) => btns.find((b) => { if (used.has(b)) return false; const t = skDlgChuan(b.textContent); return nghiemNgat ? t === w : skDlgKhop(t, w); });
@@ -18113,7 +18475,14 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
         const d = document.createElement('div'); d.className = 'vkx-sk-kq'; d.dataset.enc = keyEnc; d.dataset.i = String(i);
         d.style.cssText = 'position:relative;width:100%;box-sizing:border-box;flex-basis:100%;font-size:12px;line-height:1.35;color:#5a4630;margin:2px 0 6px;padding:0 30px 0 4px';
         d.innerHTML = lc.parts.length ? skDongHtml(lc0, 'd', (p) => p.key !== 'dot_pha') : '<span style="opacity:.7">không thưởng phạt</span>';
-        d.addEventListener('click', skThemBam);
+        if (gapN > SKG_NGUONG && lc.parts.length) {   // sự kiện gặp nhiều lần: một dòng ngắn, chạm để xem đủ (không chọn lựa chọn)
+          d._full = d.innerHTML;
+          d.innerHTML = '<a class="vkx-thu" style="cursor:pointer;opacity:.7;border-bottom:1px dotted currentColor">▸ ' + esc(skTraChu('đã gặp ' + gapN + ' lần, chạm để xem')) + '</a>';
+        }
+        d.addEventListener('click', (ev) => {
+          if (d._full && ev.target.closest && ev.target.closest('.vkx-thu')) { ev.preventDefault(); ev.stopPropagation(); d.innerHTML = d._full; d._full = null; return; }
+          skThemBam(ev);
+        });
         if (dauTien) {
           dauTien = false;
           // 8.18.2-thu.4: nút ✕ nhỏ ở góc phải dòng kết quả đầu (không chen vào chữ như "· ẩn kết quả" bị đọc nhầm); vùng chạm 28px
@@ -18156,7 +18525,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   const AU_KEY = 'vkx_auto_cfg';
   const AU_DEF = {
     buon: { maxY: 3, banY: 5, von: 60, giu: 100, lai: 20, chuyen: 5, hiem: 'ngang_suc', tho: 15, toc: 'nhanh', sk: true, sks: false, thoGia: 0, nhieu: true, banTui: false, tuiLoai: [], tuiPham: 3, tuiGiu: 5, tuiKhong: '', tuiRieng: '', tuiDs: '' },
-    san: { maxY: 3, mau: ['an_toan', 'ngang_suc', 'hiem'], tran: 20, thuong: 2, tho: 15, rut: 30, mucLa: 'chay', cach: 'ngau', kt: true, neDebuff: true, giaiTu: 0, giaiDen: 5, muc: ['thuong'], duoi: false, xuTri: 'tha', toc: 'nhanh', sk: true, sks: false, dkt: true, doanTruoc: true, dktThang: 90, dktNang: 10, dktSom: 30, dktKhong: 'dung', giuNL: true, duong: false, duongMax: 30, danThuong: true, nlMuc: [] },
+    san: { maxY: 3, mau: ['an_toan', 'ngang_suc', 'hiem'], tran: 20, thuong: 2, tho: 15, rut: 30, mucLa: 'chay', cach: 'ngau', kt: true, neDebuff: true, giaiTu: 0, giaiDen: 5, muc: ['thuong'], duoi: false, xuTri: 'tha', toc: 'nhanh', sk: true, sks: false, dkt: true, doanTruoc: true, dktThang: 90, dktNang: 10, dktSom: 30, dktKhong: 'dung', giuNL: true, duong: false, duongMax: 30, danThuong: true, danThu: 'nho', danPham: 0, nlMuc: [] },
     km: { petKind: 'linh_thu', mode: 'bal', algo: 'moi', tranThat: 'xn', thuan: 'day', linhThuMau: true, mau: { id: '', bat: false, loai: {} }, de: {}, kieuTran: 'don', phai: '', uu: { ht: false, ll: false, du: false, ma: '' }, dir: 'tien', kb: '', prio: false, khongNghich: true, lapDay: true, uuBo: true, bk: 5, ratio: '0', iters: 3000, mo: false, moMax: 1, two: false, mixHe: [], bo: '1', fb: 'bal', ln: 'tho', tay: false, bos: [], thuTu: 'danh,tu,dot', keep: 'tu', moBo: false, watch: false, core: [], coreBo: '', boUu: '', duBo: true, khongDiBao: false, coreW: 'manh', phamCao: true, phMinCp: 0, phMinPk: 0, phMinAuto: false, cam: [], heChi: [], dt: [], pet: '', petN: 0 },
     sd: { on: false, ds: [], duTru: 0, bao: true },
     ap: { lieu: '', aux: 'tot', max: 5, quy: false, giu: 500, tho: 15, tu: 6, dac: '', dong: 0 },   // 8.12.1-thu.1 (I3): Auto Ấp Trứng
@@ -19590,12 +19959,20 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     if (kmAutoRunning()) nen.push({ ten: 'Auto Build' + (AU.cfg.km.watch ? ' (theo dõi)' : ''), tab: 'akm', id: 'km' });
     if (AU.cfg.sd && AU.cfg.sd.on) nen.push({ ten: 'Săn Đồ', tab: 'atd', id: 'sd' });
     if (SKC.soi.auto) nen.push({ ten: 'Auto Sự Kiện', tab: 'aus', id: 'sk' });
+    if (tdienOn()) nen.push({ ten: 'Tự thu linh điền', tab: 'tien', id: 'dien' });   // 8.19.1-thu.45
+    if (BC.on) nen.push({ ten: 'Tự Phá Bình Cảnh', tab: 'ssd', id: 'bc' });
     return { walk, nen };
   }
-  function auBarDung(id) {
+  function auBarDung1(id) {
     if (id === 'walk') auStop('Bạn bấm Dừng'); else if (id === 'km') auStop('Bạn bấm Dừng', 'km');
     else if (id === 'sd') { AU.cfg.sd.on = false; auSave(); } else if (id === 'sk') skAutoBat(false);
-    auBarVe(); if (S.tab === 'atd' || S.tab === 'aus') render();
+    else if (id === 'dien') { try { localStorage.setItem(TDIEN_KEY, '0'); } catch (e) { /* bỏ qua */ } }
+    else if (id === 'bc') { BC.on = false; try { localStorage.setItem('vkx_binh_canh', '0'); } catch (e) { /* bỏ qua */ } }
+  }
+  function auBarDung(id) {   // id 'all' = nút "Tắt hết auto" (8.19.1-thu.45): dừng mọi Auto đang hiện trên thanh, mỗi cái bằng đúng cách dừng của nó
+    if (id === 'all') { const d = auBarDs(); [d.walk].concat(d.nen).filter(Boolean).forEach((x) => { try { auBarDung1(x.id); } catch (e) { /* bỏ qua */ } }); try { UI.notify('Đã tắt hết Auto', 2500); } catch (e) { /* bỏ qua */ } }
+    else auBarDung1(id);
+    auBarVe(); if (S.tab === 'atd' || S.tab === 'aus' || S.tab === 'tien' || S.tab === 'ssd') render();
   }
   function auBarVe() {
     try {
@@ -19606,7 +19983,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       const old = body.querySelector('#au-bar');
       if (grpOf(S.tab)[0] !== 'au') { if (old) old.remove(); return; }
       const lk = (x) => `<a data-aub="${x.tab}" style="cursor:pointer;text-decoration:underline"><b>${esc(x.ten)}</b></a> <button type="button" class="vk-btn sec" data-aus="${x.id}" style="padding:0 6px;min-height:0;font-size:11px;line-height:18px">Dừng</button>`;
-      const h = `<div id="au-bar" class="vk-mu" style="font-size:12px;border:1px solid var(--line,#8884);border-radius:8px;padding:6px 8px;margin-bottom:8px"><div><b>Đi lại:</b> ${d.walk ? lk(d.walk) : 'không có'} · <b>Nền:</b> ${d.nen.length ? d.nen.map(lk).join(' · ') : 'không có'}</div><div style="margin-top:2px">Auto đi lại chỉ chạy một cái mỗi lúc vì nhân vật chỉ ở một nơi; Auto nền (Auto Build, Săn Đồ, Auto Sự Kiện) chạy cùng được.</div></div>`;
+      const h = `<div id="au-bar" class="vk-mu" style="font-size:12px;border:1px solid var(--line,#8884);border-radius:8px;padding:6px 8px;margin-bottom:8px"><div><b>Đi lại:</b> ${d.walk ? lk(d.walk) : 'không có'} · <b>Nền:</b> ${d.nen.length ? d.nen.map(lk).join(' · ') : 'không có'}${co ? ' <button type="button" class="vk-btn sec" data-aus="all" style="padding:0 6px;min-height:0;font-size:11px;line-height:18px">⏹ Tắt hết auto</button>' : ''}</div><div style="margin-top:2px">Auto đi lại chỉ chạy một cái mỗi lúc vì nhân vật chỉ ở một nơi; Auto nền (Auto Build, Săn Đồ, Auto Sự Kiện, thu linh điền, phá bình cảnh) chạy cùng được.</div></div>`;
       if (old) { if (old.dataset.k === h) return; old.remove(); }
       body.insertAdjacentHTML('afterbegin', h);
       const bar = body.querySelector('#au-bar');
@@ -19614,6 +19991,32 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       bar.onclick = (ev) => { const a = ev.target.closest && ev.target.closest('[data-aub]'), b = ev.target.closest && ev.target.closest('[data-aus]'); if (b) auBarDung(b.dataset.aus); else if (a) goTab(a.dataset.aub); };
     } catch (e) { /* thanh trạng thái hỏng thì bỏ qua */ }
   }
+  // ── 8.19.1-thu.49: mở lại game hỏi "Săn tiếp?". Cờ (localStorage, kèm seed của kiếp) bật khi Auto Săn Yêu bắt đầu chạy, xóa khi vòng chạy kết thúc
+  // (dừng tay hay tự dừng). Thoát game / Nạp lại giữa chừng thì cờ còn: lần nạp Tool sau, vào đúng kiếp đó, hiện thanh nhỏ Săn tiếp / Thôi (không tự chạy).
+  const SANT_KEY = 'vkx_san_tiep';
+  function sanTiepLuu() { try { const r = G().state.run; if (r) localStorage.setItem(SANT_KEY, JSON.stringify({ seed: String(r.seed), t: Date.now() })); } catch (e) { /* bỏ qua */ } }
+  function sanTiepXoa() { try { localStorage.removeItem(SANT_KEY); } catch (e) { /* bỏ qua */ } }
+  let sanTiepXong = false;
+  function sanTiepHoi() {
+    if (sanTiepXong) return;
+    let o = null; try { o = JSON.parse(localStorage.getItem(SANT_KEY) || 'null'); } catch (e) { o = null; }
+    if (!o) { sanTiepXong = true; return; }
+    const g = G(), run = g && g.state && g.state.run; if (!run) return;   // chưa vào kiếp: chờ
+    sanTiepXong = true;
+    if (run.ketThuc || String(run.seed) !== o.seed || (AU.run && AU.run.running)) { sanTiepXoa(); return; }
+    const d = document.createElement('div'); d.id = 'vkx-santiep';
+    d.style.cssText = 'position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:2147483000;background:rgba(30,30,36,.94);color:#fff;padding:8px 12px;border-radius:12px;font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:92vw;box-shadow:0 2px 10px rgba(0,0,0,.4)';
+    const bs = 'padding:3px 10px;border-radius:8px;border:1px solid #fff6;background:#3a7d5c;color:#fff;cursor:pointer;font-size:13px';
+    d.innerHTML = '<span>' + esc(skTraChu('Lần trước Auto Săn Yêu còn đang chạy khi bạn thoát. Săn tiếp?')) + '</span><button type="button" data-a="tiep" style="' + bs + '">' + esc(skTraChu('Săn tiếp')) + '</button><button type="button" data-a="thoi" style="' + bs.replace('#3a7d5c', '#555') + '">' + esc(skTraChu('Thôi')) + '</button>';   // thanh nằm ngoài cửa sổ Tool nên bộ dịch tự động không quét: dịch tay
+    d.onclick = (ev) => {
+      const b = ev.target.closest && ev.target.closest('button'); if (!b) return;
+      sanTiepXoa(); d.remove();
+      if (b.dataset.a === 'tiep') { try { auStart('san', false); } catch (e) { vkxLoi('santiep', e); } }
+    };
+    document.body.appendChild(d);
+    setTimeout(() => { if (d.isConnected) { d.remove(); sanTiepXoa(); } }, 60000);
+  }
+  try { nenSub('santiep', () => { if (!sanTiepXong) sanTiepHoi(); }); setTimeout(() => { try { sanTiepHoi(); } catch (e) { /* bỏ qua */ } }, 3000); } catch (e) { /* bỏ qua */ }
   // ── Vòng chạy chung
   function auStart(kind, once) {
     if (kind === 'km') { auStartKm(false); return; }
@@ -19624,6 +20027,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     auReadCfg(kind);
     AU.run = { kind, running: true, stop: false, once: !!once, fights: 0, wins: 0, trips: 0, profit: 0, steps: 0, stuck: 0,
       phase: 'plan', route: null, bad: new Set(), tried: 0, avoidedTargets: 0, msg: '', nam0: g.state.run.nam, lt0: g.state.run.nhanVat.linhThach, delay: (AU_TOC[AU.cfg[kind].toc] || AU_TOC.nhanh)[1], t0: performance.now() };
+    if (kind === 'san' && !once) sanTiepLuu();
     auLog(kind === 'buon' ? 'Bắt đầu Auto Buôn Bán.' : 'Bắt đầu Auto Săn Yêu.', 'vk-ok');
     drawTabs(); auLoop();
   }
@@ -19651,6 +20055,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       }
     } catch (e) { console.error(e); st.msg = 'Lỗi: ' + ((e && e.message) || e); }
     st.running = false; st.stop = false; st.tEnd = performance.now();
+    if (st.kind === 'san') sanTiepXoa();
     auLog('Dừng: ' + (st.msg || 'theo yêu cầu') + auChamCuoi(st.msg), st.msg && /^Đã (chạy đủ|đánh đủ)/.test(st.msg) ? 'vk-ok' : 'vk-bad');
     try { if (gdBaoNoi('vang')) UI.notify('Tự Động dừng: ' + (st.msg || 'theo yêu cầu')); } catch (e) { /* bỏ qua */ }
     try { hopTin('au|' + Date.now(), 'vang', 'Tự Động dừng', st.msg || 'theo yêu cầu'); } catch (e) { /* bỏ qua */ }
@@ -20186,16 +20591,17 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   function auDanThuong(st, nv) {
     const g = G(); if (typeof g.useItem !== 'function') return null;
     const tt0 = Number(nv.thuongThe) || 0; if (Math.floor(tt0) < 2) return null;
-    const ct = C(), ds = [];
+    const ct = C(), ds = [], cfgD = { danThu: AU.cfg.san.danThu === 'lon' ? 'lon' : 'nho', danPham: Math.max(0, Math.min(8, Math.floor(Number(AU.cfg.san.danPham) || 0))) };
     for (const [id, n] of Object.entries(nv.tuiDo || {})) {
       if (!(n > 0)) continue; const it = ct.items.get(id); if (!it || !Array.isArray(it.dung)) continue;
       if (!it.dung.some((e) => e && typeof e === 'object' && e.heal !== undefined)) continue;
       try { if (typeof S.core.healTooWeak === 'function' && S.core.healTooWeak(nv, it)) continue; } catch (e) { /* bỏ qua */ }
       try { if (typeof S.core.itemUseBlockReason === 'function' && S.core.itemUseBlockReason(nv, it, undefined, ct)) continue; } catch (e) { /* bỏ qua */ }
+      if (cfgD.danPham > 0 && (Number(it.pham_cap) || 1) > cfgD.danPham) continue;   // 8.19.1-thu.48: không ăn đan cao hơn phẩm đã chọn
       ds.push({ id, it, gia: Number(it.gia) || 0 });
     }
     if (!ds.length) { if (!st.danThuongBao) { st.danThuongBao = true; auLog('Thương Thế ' + AU_TT_TEN[Math.min(AU_TT_MAX, Math.floor(tt0))] + ' nhưng túi không có đan chữa thương dùng được.', 'vk-warn'); } return null; }
-    ds.sort((a, b) => a.gia - b.gia);
+    ds.sort((a, b) => cfgD.danThu === 'lon' ? b.gia - a.gia : a.gia - b.gia);   // nhỏ → lớn (rẻ trước, mặc định) hoặc lớn → nhỏ
     let dung = 0;
     for (let i = 0; i < 4; i++) {
       const tt = Number(G().state.run.nhanVat.thuongThe) || 0; if (Math.floor(tt) < 2) break;
@@ -21005,7 +21411,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       }
     } else {
       c.maxY = num0('au-maxy', 0.5, 30, c.maxY); c.tran = Math.floor(num0('au-tran', 1, 9999, c.tran)); c.tho = num0('au-tho', 0, 1e4, c.tho);
-      c.thuong = Math.floor(num0('au-thuong', 1, AU_TT_MAX, c.thuong)); { const x = q('au-duong'); if (x) c.duong = x.checked; c.duongMax = num0('au-duong-max', 1, 200, c.duongMax); const y = q('au-dan-thuong'); if (y) c.danThuong = y.checked; } /* 7.13.0-thu.25, thu.32 */ c.rut = num0('au-rut', 0, 99, c.rut); c.mucLa = sel('au-mucla', c.mucLa) === 'dung' ? 'dung' : 'chay'; { const v = sel('au-cach', c.cach); c.cach = v === 'truy' || v === 'nl' ? v : 'ngau'; } auNlRead(c, q); c.toc = sel('au-toc', c.toc);
+      c.thuong = Math.floor(num0('au-thuong', 1, AU_TT_MAX, c.thuong)); { const x = q('au-duong'); if (x) c.duong = x.checked; c.duongMax = num0('au-duong-max', 1, 200, c.duongMax); const y = q('au-dan-thuong'); if (y) c.danThuong = y.checked; c.danThu = sel('au-dan-thu', c.danThu) === 'lon' ? 'lon' : 'nho'; c.danPham = Math.max(0, Math.min(8, Math.floor(Number(sel('au-dan-pham', c.danPham)) || 0))); } /* 7.13.0-thu.25, thu.32 */ c.rut = num0('au-rut', 0, 99, c.rut); c.mucLa = sel('au-mucla', c.mucLa) === 'dung' ? 'dung' : 'chay'; { const v = sel('au-cach', c.cach); c.cach = v === 'truy' || v === 'nl' ? v : 'ngau'; } auNlRead(c, q); c.toc = sel('au-toc', c.toc);
       const h = q('au-ne-debuff'); if (h) c.neDebuff = h.checked;
       { const x = q('au-duoi'); if (x) c.duoi = x.checked; } // 8.15.1-thu.1
       { const x = q('au-xutri'); if (x) c.xuTri = ['tha', 'ket_lieu', 'dung'].includes(x.value) ? x.value : 'tha'; } // 8.15.3-thu.4
@@ -21024,6 +21430,8 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   }
   const auFld = (id, lab, v, hint, mm) => `<label style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0;font-size:13px"><span>${lab}${hint ? ` <span class="vk-mu" style="font-size:11px">${hint}</span>` : ''}</span><input class="vk-sel" id="${id}" type="number" step="any"${mm ? ` min="${mm.min}" max="${mm.max}"` : ''} value="${v}" style="width:92px;text-align:right"></label>`;
   const auHiemSel = (v) => `<label style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0;font-size:13px"><span>Nơi Nguy Hiểm Tối Đa Được Đi</span><select class="vk-sel" id="au-hiem" style="width:150px"><option value="an_toan" ${v === 'an_toan' ? 'selected' : ''}>An Toàn</option><option value="ngang_suc" ${v === 'ngang_suc' ? 'selected' : ''}>Vừa Sức</option></select></label>`;
+  const auDanSel = (c) => `<label style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0;font-size:13px"><span>Thứ Tự Uống Đan Chữa Thương</span><select class="vk-sel" id="au-dan-thu" style="width:150px"><option value="nho" ${c.danThu !== 'lon' ? 'selected' : ''}>Nhỏ trước, lớn sau</option><option value="lon" ${c.danThu === 'lon' ? 'selected' : ''}>Lớn trước, nhỏ sau</option></select></label>
+      <label style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0;font-size:13px"><span>Phẩm Đan Tối Đa</span><select class="vk-sel" id="au-dan-pham" style="width:150px"><option value="0" ${!c.danPham ? 'selected' : ''}>Không giới hạn</option>${PHAM_TEN.map((n, i) => `<option value="${i + 1}" ${c.danPham === i + 1 ? 'selected' : ''}>${esc(phTen(i + 1))}</option>`).join('')}</select></label>`;
   const auMucLaSel = (v) => `<label style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0;font-size:13px"><span>Gặp Loại Quái Không Tích <span class="vk-mu" style="font-size:11px">(Trận Đã Mở)</span></span><select class="vk-sel" id="au-mucla" style="width:150px"><option value="chay" ${v !== 'dung' ? 'selected' : ''}>Bỏ chạy</option><option value="dung" ${v === 'dung' ? 'selected' : ''}>Dừng</option></select></label>`;
   const auCachSel = (v) => `<label style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0;font-size:13px"><span>Cách Săn</span><select class="vk-sel" id="au-cach" style="width:190px"><option value="ngau" ${v !== 'truy' && v !== 'nl' ? 'selected' : ''}>Săn ngẫu nhiên</option><option value="truy" ${v === 'truy' ? 'selected' : ''}>Truy tìm loài an toàn</option><option value="nl" ${v === 'nl' ? 'selected' : ''}>Săn nguyên liệu</option></select></label><div class="vk-mu" style="font-size:12px;margin:-2px 0 6px">Truy tìm: tốn thêm tháng truy tìm nhưng không phải bỏ chạy (đỡ tốn Thọ Nguyên Huyết Độn / đồ ném). Chọn loài màu an toàn nhất, ít tháng nhất; né loài dính debuff nếu bật; không có loài hợp thì săn ngẫu nhiên.</div>`;
   const auTocSel = (v) => `<label style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0;font-size:13px"><span>Tốc Độ Chạy <span class="vk-mu" style="font-size:11px">(Máy Yếu Chọn Vừa Hoặc Chậm)</span></span><select class="vk-sel" id="au-toc" style="width:150px">${Object.entries(AU_TOC).map(([k, t]) => `<option value="${k}" ${v === k ? 'selected' : ''}>${t[0]}</option>`).join('')}</select></label>`;
@@ -21911,19 +22319,22 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     if (c.join === 'or' && act.lc && act.tc) return lcOk || tcOk;
     return lcOk && tcOk;
   }
-  function rrCriteria(c) {
+  // 8.19.1-thu.30: h = true thì mỗi mảnh chữ là một <span> riêng (hiện ở thẻ Điều Kiện, để dịch en/zh từng mảnh); h = false là chữ thường cho nhật ký.
+  function rrCriteriaP(c, h) {
+    const S = (t) => (h ? '<span>' + esc(t) + '</span>' : t), hs = (a) => a.map((x) => S(heTen(x)));
     const act = rrActive(c), parts = [];
     if (act.lc) {
-      const ph = rrPhamAll(c) ? 'mọi phẩm' : c.pham.map(rrPhamTen).join('/');
+      const ph = rrPhamAll(c) ? S('mọi phẩm') : c.pham.map((p) => S(rrPhamTen(p))).join('/');
       const ex = rrHeNgoai(c.he), ngu = c.pham.includes('ngu_hanh') && !rrPhamAll(c);
-      const he = ngu && rrChiNgu(c.pham) ? ' (đủ ' + rrNgu().map(heTen).join(' ') + ')' + (ex.length ? ' · thêm hệ ' + (c.heMode === 'all' ? 'đủ ' : '') + ex.map(heTen).join('/') : '')
-        : c.he.length ? ' · hệ ' + (c.heMode === 'all' ? 'đủ ' : c.heMode === 'main' ? 'đầu thuộc ' : 'có ') + c.he.map(heTen).join('/') : '';
-      parts.push('Linh Căn ' + ph + he);
+      const he = ngu && rrChiNgu(c.pham) ? ' ' + S('(đủ') + ' ' + hs(rrNgu()).join(' ') + ')' + (ex.length ? ' · ' + S(c.heMode === 'all' ? 'thêm hệ đủ' : 'thêm hệ') + ' ' + hs(ex).join('/') : '')
+        : c.he.length ? ' · ' + S(c.heMode === 'all' ? 'hệ đủ' : c.heMode === 'main' ? 'hệ đầu thuộc' : 'hệ có') + ' ' + hs(c.he).join('/') : '';
+      parts.push(S('Linh Căn') + ' ' + ph + he);
     }
-    if (act.tc) parts.push('Thể Chất ' + c.tc.map(rrTcTen).join(' hoặc '));
-    if (!parts.length) return 'chưa đặt điều kiện nào.';
-    return parts.join(c.join === 'or' && parts.length === 2 ? ' HOẶC ' : ' VÀ ');
+    if (act.tc) parts.push(S('Thể Chất') + ' ' + c.tc.map((x) => S(rrTcTen(x))).join(' ' + S('hoặc') + ' '));
+    if (!parts.length) return S('chưa đặt điều kiện nào.');
+    return parts.join(' ' + S(c.join === 'or' && parts.length === 2 ? 'HOẶC' : 'VÀ') + ' ');
   }
+  function rrCriteria(c) { return rrCriteriaP(c, false); }
   // Lúc này Auto được phép làm gì: chưa vào kiếp (màn Luân Hồi) thì đổi thoải mái; kiếp vừa vào chưa trải gì thì đổi được nếu người dùng cho phép; còn lại không đụng.
   function rrMode() {
     const g = G(), st = g && g.state;
@@ -21978,9 +22389,9 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   const rrTmKhac = (q, k) => { const r = q[RR_TM_QUYEN[k]]; return !r || r.tier > 0; }; // không rõ quyền thì coi như đã khắc (không khóa ô)
   function rrTmLcTc() {
     const K = S.core, meta = rrTmMeta(); let lc = null, tc = null;
-    const gia = (d) => (d.gia_chon ? ' · ' + num(d.gia_chon, 0) + ' điểm/kiếp' : '');
-    try { if (typeof K.spiritRootChoices === 'function') lc = K.spiritRootChoices(meta, C()).map((d) => [String(d.id).replace(/^linh_can\./, ''), d.ten + gia(d), d]); } catch (e) { /* bỏ qua */ }
-    try { if (typeof K.constitutionChoices === 'function') tc = K.constitutionChoices(meta, C()).map((d) => [d.id, d.ten + gia(d), d]); } catch (e) { /* bỏ qua */ }
+    const nhan = (d) => (d.gia_chon ? `${d.ten} · ${num(d.gia_chon, 0)} điểm/kiếp` : d.ten);   // thu.37: một template đủ câu để dịch được cả tên + giá
+    try { if (typeof K.spiritRootChoices === 'function') lc = K.spiritRootChoices(meta, C()).map((d) => [String(d.id).replace(/^linh_can\./, ''), nhan(d), d]); } catch (e) { /* bỏ qua */ }
+    try { if (typeof K.constitutionChoices === 'function') tc = K.constitutionChoices(meta, C()).map((d) => [d.id, nhan(d), d]); } catch (e) { /* bỏ qua */ }
     return { lc, tc };
   }
   // Quà khởi đầu của xuất thân → {tot: [chữ], xau: [chữ]} (dùng bộ phân tích hiệu ứng của tab Sự Kiện).
@@ -22291,7 +22702,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   function rrModePaint() {
     const el = body.querySelector('#rr-mode'); if (!el) return;
     const md = rrMode();
-    el.innerHTML = `<div style="border-left:3px solid ${md.ok ? '#3d8a4a' : '#c9a032'};padding:4px 8px;font-size:13px"><b>${md.ok ? 'Sẵn Sàng' : 'Chưa Chạy Được'}:</b> ${esc(md.txt)}</div><div class="vk-mu" style="font-size:12px;margin-top:4px">Điều Kiện Hiện Tại: ${esc(rrCriteria(AU.cfg.rr))}</div>${rrUocHtml(AU.cfg.rr)}`;
+    el.innerHTML = `<div style="border-left:3px solid ${md.ok ? '#3d8a4a' : '#c9a032'};padding:4px 8px;font-size:13px"><b>${md.ok ? 'Sẵn Sàng' : 'Chưa Chạy Được'}:</b> ${esc(md.txt)}</div><div class="vk-mu" style="font-size:12px;margin-top:4px">Điều Kiện Hiện Tại: ${rrCriteriaP(AU.cfg.rr, true)}</div>${rrUocHtml(AU.cfg.rr)}`;
     { const sb = body.querySelector('#au-smp'); if (sb) sb.textContent = 'Dò Tỉ Lệ (' + num(rrSmp(AU.cfg.rr), 0) + ' Lần)'; }
     const li = body.querySelector('#rr-lh-info'); if (li) li.textContent = rrLhInfoText();
     const lp = body.querySelector('#rr-lp-info');
@@ -22374,6 +22785,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       ${auFld('au-tran', 'Dừng Sau Số Trận', c.tran)}
       ${auTTSel(c.thuong)}
       <label style="display:flex;gap:6px;align-items:center;margin:6px 0;font-size:13px"><input type="checkbox" id="au-dan-thuong" ${c.danThuong !== false ? 'checked' : ''}> <b>Uống Đan Chữa Thương Khi Từ Thương Nặng</b> <span class="vk-mu">(mặc định bật; thương nhẹ thì để tự lành; dùng đan rẻ trước, bỏ đan quá yếu với cảnh giới; hết đan mới tới bước dưới)</span></label>
+      ${auDanSel(c)}
       <label style="display:flex;gap:6px;align-items:center;margin:6px 0;font-size:13px"><input type="checkbox" id="au-duong" ${c.duong ? 'checked' : ''}> <b>Hết Đan Thì Bế Quan Dưỡng Thương Thay Vì Dừng</b> <span class="vk-mu">(mặc định tắt; không còn đan mà Thương Thế tới mức trên thì bế quan tại chỗ, không dùng đan, đủ năm lành rồi săn tiếp; tốn Thọ Nguyên, vẫn chừa số năm "Dừng Khi Thọ Nguyên")</span></label>
       ${auFld('au-duong-max', 'Mỗi Lần Dưỡng Thương Tối Đa', c.duongMax ?? 30, '(năm)')}
       ${auFld('au-rut', 'Bỏ Chạy Khi Khí Huyết Dưới', c.rut, '(%, 0 = tắt; chỉ khi dự đoán không thắng)')}
@@ -22528,7 +22940,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     const Cc = C(), def = s.def, rows = [], Kb = lpCore('balance/school', 'SCHOOL_AFFINITY_BONUS') || {}, rel = lpCore('world/school', 'schoolRelation');
     const row = (a, b) => rows.push(`<div class="vk-row"><span>${esc(a)}</span><b style="text-align:right">${esc(b)}</b></div>`);
     row('Đường tu', def.duong === 'chinh' ? 'Chính đạo' : def.duong === 'ta' ? 'Tà đạo' : 'Ngoài chính tà (ai theo cũng được, mặc định kỵ phái khác)');
-    { let cd = ''; try { cd = lpCheDo(s.key); } catch (e) { cd = ''; } if (cd) rows.push(`<div style="font-size:13px;margin:4px 0"><b>Cơ chế riêng:</b> ${esc(cd)}.</div>`); }
+    { let cd = ''; try { cd = lpCheDo(s.key); } catch (e) { cd = ''; } if (cd) rows.push(`<div style="font-size:13px;margin:4px 0"><b>Cơ chế riêng:</b> <span>${esc(cd)}</span>.</div>`); }
     if (def.nghe) row('Loại', 'Phái nghề: đạo thống suy từ bậc nghề (đan, khí, phù, trận), không từ lưới kinh mạch');
     const da = lpDacAn(s.key); if (da && !def.nghe) rows.push(`<div style="font-size:13px;margin:4px 0"><b>Đặc ân khi vào tông môn cùng phái:</b> ${esc(da)}.</div>`);
     const ofk = (lpCore('balance/sect', 'SECT_OFFERING_KINDS_BY_SCHOOL') || {})[s.key] || lpCore('balance/sect', 'SECT_OFFERING_DEFAULT_KINDS');
@@ -22541,8 +22953,9 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     }
     if ((def.ai || []).length) {
       const ex = lpCore('balance/school', 'SCHOOL_EXECUTE_BELOW'), su = lpCore('balance/school', 'SCHOOL_SUSTAIN_HEAL_BELOW');
-      const fix = (t, a) => (a === 'execute' && ex > 0 ? t.replace('xuống thấp khí huyết', 'dưới ' + pct(ex) + ' khí huyết') : a === 'sustain' && su > 0 ? t.replace('uống đan hồi máu sớm', 'uống đan hồi máu khi dưới ' + pct(su) + ' khí huyết') : t);
-      rows.push(`<div style="font-size:13px;margin:4px 0"><b>Cách địch phái này đánh:</b> ${esc(def.ai.map((a) => fix(LP_AI[a] || a, a)).join('; '))}.</div>`);
+      // 8.19.1-thu.13: dựng cả câu (không .replace từng mảnh) để bộ dịch thấy một mẫu đủ câu.
+      const fix = (t, a) => (a === 'execute' && ex > 0 ? `kết liễu: mục tiêu dưới ${pct(ex)} khí huyết thì dồn chiêu sát thương cao nhất` : a === 'sustain' && su > 0 ? `uống đan hồi máu khi dưới ${pct(su)} khí huyết, đánh dai` : t);
+      rows.push(`<div style="font-size:13px;margin:4px 0"><b>Cách địch phái này đánh:</b> <span>${esc(def.ai.map((a) => fix(LP_AI[a] || a, a)).join('; '))}</span>.</div>`);
     }
     if (def.khac_build) { const r = lpCore('balance/school', 'SCHOOL_COUNTER_RESIST'); rows.push(`<div style="font-size:13px;margin:4px 0"><b>Kẻ thù khắc phái này mang:</b> ${esc(LP_KHAC[def.khac_build] || def.khac_build)}${r > 0 ? ` (kháng cộng thêm ${esc(pct(r))})` : ''}.</div>`); }
     return rows.join('');
@@ -22636,7 +23049,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     return `<details class="vk-card" data-id="${esc(id)}" ${me ? 'open' : ''}><summary><b>${esc(t.icon || '')} ${esc(t.ten)}</b> <span class="vk-mu" style="font-size:12px">· tỉ lệ ${tlTxt}${me ? ' · <span class="vk-ok">của bạn</span>' : ''}</span></summary>
       <div style="font-size:13.5px;margin-top:6px">${esc(t.mo_ta || '')}</div>
       <div style="font-size:13px;margin-top:4px"><b>Đặc tính:</b> ${dt ? esc(dt) : '<span class="vk-mu">không có</span>'}</div>${xt}
-      <div style="font-size:12.5px;margin-top:4px"><b>Khuôn kinh mạch:</b> ${kh.o} ô, ${kh.huyet} huyệt khiếu${vg ? ' (' + vg + ')' : ''}. <span class="vk-mu">Trắng viền đỏ: đan điền · vàng có quầng: huyệt khiếu · màu theo phẩm của vùng (cảnh giới mở vùng đó), xem chú thích dưới lưới.</span></div>${tcnLuoi(kh)}${sosanh}
+      <div style="font-size:12.5px;margin-top:4px"><b>Khuôn kinh mạch:</b> ${kh.o} ô, ${kh.huyet} huyệt khiếu${vg ? ' (<span>' + vg + '</span>)' : ''}. <span class="vk-mu">Trắng viền đỏ: đan điền · vàng có quầng: huyệt khiếu · màu theo phẩm của vùng (cảnh giới mở vùng đó), xem chú thích dưới lưới.</span></div>${tcnLuoi(kh)}${sosanh}
       ${TC_TU_VAN[k] ? `<div style="font-size:12.5px;margin-top:4px"><b>Gợi ý:</b> ${TC_TU_VAN[k]}</div>` : ''}</details>`;
   }
   function tabTheChat() {
@@ -22722,7 +23135,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     const mon = d.mon.map((id) => {
       const it = c.items.get(id); if (!it) return `<div class="vk-mu" style="font-size:12px">${esc(id)} (không có trong dữ liệu)</div>`;
       const sl = tr.tui[id] || 0, thong = tr.thong.has(id), lap = tr.lap.has(id), sd = soDangCo(id), da = sd.n > 0;
-      const st = thong ? '<span class="vk-ok">✓ đang thông trên kinh mạch</span>' : lap ? '<span class="vk-mu">đã lắp, chưa thông</span>' : sl > 0 ? `🎒 trong túi ×${sl}` : da ? '<span class="vk-ok">đã có (ở ' + esc(sd.cho.join(', ')) + ')</span>' : '<span class="vk-mu">✗ chưa có</span>';
+      const st = thong ? '<span class="vk-ok">✓ đang thông trên kinh mạch</span>' : lap ? '<span class="vk-mu">đã lắp, chưa thông</span>' : sl > 0 ? `🎒 trong túi ×${sl}` : da ? '<span class="vk-ok">(<span>đã có ở</span> ' + sd.cho.map((x) => '<span>' + esc(x) + '</span>').join(', ') + ')</span>' : '<span class="vk-mu">✗ chưa có</span>';
       const tim = !thong && !lap && !(sl > 0) && !da ? `<button type="button" class="vk-btn sec" data-tim="${esc(it.ten)}" style="padding:2px 8px;font-size:12px;flex:none">Tìm nơi bán</button>` : '';
       const meta = [TC_LOAI[it.loai] || tcWord(String(it.loai || '')), it.pham_cap ? phTen(it.pham_cap) : '', (it.he || []).map(heTen).join('/')].filter(Boolean).join(' · ');
       return `<div class="vk-row" style="gap:6px;align-items:center"><span>${da ? '<s style="opacity:.6">' + tcLk('v', id, it.ten) + '</s>' : tcLk('v', id, it.ten)} <span class="vk-mu" style="font-size:12px">${esc(meta)}</span><br><span style="font-size:13px">${st}</span></span>${tim}</div>`;
@@ -22811,7 +23224,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     if (fmin != null && fmax != null) ng += dong('Chiêu / thân nhiều hệ nhân các hệ số rồi kẹp trong <b>' + mu(fmin) + '</b> đến <b>' + mu(fmax) + '</b>' + (tdd != null ? '; cộng đặc khắc thì trần <b>' + mu(tdd) + '</b>' : '') + '.');
     ng += dong('Vô sắc không sinh, không khắc.');
     // ── Hệ biến dị
-    let bd = ''; { const gm = {}; for (const k of Object.keys(GOC_HE)) (gm[GOC_HE[k]] = gm[GOC_HE[k]] || []).push(k); bd = dong('Hệ biến dị sinh khắc theo hệ gốc (xem hình): <span>' + Object.keys(gm).map((g) => gm[g].map(heChip).join(', ') + ' như ' + heChip(g)).join('; ') + '</span>.'); }
+    let bd = ''; { const gm = {}; for (const k of Object.keys(GOC_HE)) (gm[GOC_HE[k]] = gm[GOC_HE[k]] || []).push(k); bd = dong('Hệ biến dị sinh khắc theo hệ gốc (xem hình): <span>' + Object.keys(gm).map((g) => gm[g].map(heChip).join(', ') + ' <span>như</span> ' + heChip(g)).join('; ') + '</span>.'); }
     const DK = bal('balance/combat', 'DAC_KHAC');
     if (DK && typeof DK === 'object') {
       for (const h of Object.keys(DK)) for (const t of Object.keys(DK[h] || {})) { const v = sn(DK[h][t]); if (v == null) continue; bd += dong(heChip(h) + ' đặc khắc ' + heChip(t) + (h === 'loi' && t === 'am' ? ' <span>và tà vật (ma, quỷ, thi)</span>' : '') + ': thêm <b>' + mu(v) + '</b> sau sinh khắc' + (tdd != null ? '<span>, cộng dồn có trần ' + mu(tdd) + '</span>' : '') + '.'); }
@@ -22848,7 +23261,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
         cb2 += dong('<b>' + esc(ten) + '</b>: ' + (hs.length ? hs.map(heChip).join(' ') : 'không có hệ'));
         for (const h of hs) {
           const g = gocHe(h), sb = sinhBoi(h), kb = khacBoi(h), ko = KHAC_HE[g];
-          cb2 += dong(heChip(h) + ': ' + (sb ? '<span>được ' + heChip(sb) + ' sinh</span>' : '') + (kb ? ' · <span>bị ' + heChip(kb) + ' khắc</span>' : '') + (ko ? ' · <span>khắc ' + heChip(ko) + '</span>' : '') + (SINH_HE[g] ? ' · <span>sinh ' + heChip(SINH_HE[g]) + '</span>' : ''));
+          cb2 += dong(heChip(h) + ': ' + (sb ? '<span><span>được</span> ' + heChip(sb) + ' sinh</span>' : '') + (kb ? ' · <span><span>bị</span> ' + heChip(kb) + ' khắc</span>' : '') + (ko ? ' · <span>khắc ' + heChip(ko) + '</span>' : '') + (SINH_HE[g] ? ' · <span>sinh ' + heChip(SINH_HE[g]) + '</span>' : ''));
         }
         if (hs.length) cb2 += dong('<span class="vk-mu" style="font-size:12px">Auto Build tránh món mang hệ khắc hoặc bị khắc bởi linh căn khi bật ưu tiên hệ.</span>');
         const dl = sn(bal('balance/crafting', 'DIEM_LINH_CAN'));
@@ -23300,7 +23713,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   // Tên món trong danh sách cần: đủ số rồi thì gạch ngang + nơi đang có.
   function monTenHtml(id, ten, can) {
     const sd = soDangCo(id);
-    return sd.n >= Math.max(1, can || 1) ? '<s style="opacity:.6">' + esc(ten) + '</s><br><span class="vk-ok" style="font-size:12px">đã có (ở ' + esc(sd.cho.join(', ')) + ')</span>' : '<b>' + esc(ten) + '</b>';
+    return sd.n >= Math.max(1, can || 1) ? '<s style="opacity:.6">' + esc(ten) + '</s><br><span class="vk-ok" style="font-size:12px">(<span>đã có ở</span> ' + sd.cho.map((x) => '<span>' + esc(x) + '</span>').join(', ') + ')</span>' : '<b>' + esc(ten) + '</b>';
   }
   function monCan() {
     if (MC.m && Date.now() - MC.t < 8000) return MC.m;
@@ -23952,7 +24365,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       const n = run.npc[e.id], d = n && C().npc.get(n.goc); if (!d) return '';
       return `<div class="vk-mu" style="font-size:12px">${esc(d.goi || '')}${d.tinh ? ' · ' + esc(d.tinh) : ''}${d.muon ? '<br><b>Muốn:</b> ' + esc(d.muon) : ''}</div>` + (d.bi_mat ? `<details><summary class="vk-mu" style="font-size:12px">Xem Bí Mật (Lộ Cốt Truyện)</summary><div style="font-size:12px">${esc(d.bi_mat)}</div></details>` : '');
     };
-    const rowHtml = (e, i) => `<div style="padding:6px 0;border-bottom:1px dashed var(--line);display:flex;gap:8px;align-items:flex-start">${e.id === 'nguoi_choi' ? '' : nmMat(e.id, run.npc[e.id], run, 44)}<div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:8px"><span><b>${i + 1}.</b> <b ${e.id === 'nguoi_choi' ? 'class="vk-ok"' : ''}>${esc(e.ten)}${e.id === 'nguoi_choi' ? ' (Bạn)' : ''}</b></span><span class="vk-mu">${esc(realmLabel(e.canhGioi, e.tieuCanhGioi))}${e.id !== 'nguoi_choi' ? fateTag(run.npc[e.id]) : ''}</span></div>${profile(e)}</div></div>`;
+    const rowHtml = (e, i) => `<div style="padding:6px 0;border-bottom:1px dashed var(--line);display:flex;gap:8px;align-items:flex-start">${e.id === 'nguoi_choi' ? '' : nmMat(e.id, run.npc[e.id], run, 44)}<div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:8px"><span><b>${i + 1}.</b> <b ${e.id === 'nguoi_choi' ? 'class="vk-ok"' : ''}>${esc(tenNguoi(e.ten, e.id === 'nguoi_choi' ? run.nhanVat.gioiTinh : (run.npc[e.id] || {}).gioiTinh))}${e.id === 'nguoi_choi' ? ' (Bạn)' : ''}</b></span><span class="vk-mu">${esc(realmLabel(e.canhGioi, e.tieuCanhGioi))}${e.id !== 'nguoi_choi' ? fateTag(run.npc[e.id]) : ''}</span></div>${profile(e)}</div></div>`;
     let live = null, liveErr = '';
     if (K.xepBang) { try { live = K.xepBang(ctx()); } catch (e) { liveErr = String(e && e.message || e); } }
     const me = (l) => (l || []).findIndex((x) => x.id === 'nguoi_choi');
@@ -23980,7 +24393,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   function hpView() {
     try { const g = G(); if (typeof g.guardCallView !== 'function') return null; const v = g.guardCallView(); return v && v.npc ? v : null; } catch (e) { return null; }
   }
-  const hpMoTa = (v) => (v.name || v.npc) + (v.realm ? ' (' + v.realm + ')' : '') + ' mời về hộ pháp' + (v.place ? ' ở ' + v.place : '') + ', còn ' + num(Number(v.yearsLeft) || 0) + ' năm; đường đi ' + num(Number(v.travelYears) || 0) + ' năm';
+  const hpMoTa = (v) => tenNguoi(v.name || v.npc) + (v.realm ? ' (' + v.realm + ')' : '') + ' mời về hộ pháp' + (v.place ? ' ở ' + v.place : '') + ', còn ' + num(Number(v.yearsLeft) || 0) + ' năm; đường đi ' + num(Number(v.travelYears) || 0) + ' năm';
   const ddaTxt = (v) => (v == null ? '' : Math.round(v * 100) + '%');
   // 8.7.1-thu.5: NPC bị mệnh đồ trói (chỉ lên đại cảnh giới theo mốc, không nhận đan đột phá; kết thân thì thoát)
   function fateTag(n) {
@@ -23998,18 +24411,18 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     const cnt = {}; all.forEach((x) => { cnt[x.dp] = (cnt[x.dp] || 0) + 1; });
     const keys = Object.keys(cnt).sort((a, b) => (NM_THUTU.indexOf(a) < 0 ? 99 : NM_THUTU.indexOf(a)) - (NM_THUTU.indexOf(b) < 0 ? 99 : NM_THUTU.indexOf(b)));
     const q = (f.q || '').trim().toLowerCase();
-    const ls = all.filter((x) => (f.r === 'all' || (f.r === 'than' ? NM_THAN(x.n) : x.dp === f.r)) && (!q || String(x.n.ten).toLowerCase().includes(q))).sort((a, b) => (NM_THUTU.indexOf(a.dp) < 0 ? 99 : NM_THUTU.indexOf(a.dp)) - (NM_THUTU.indexOf(b.n.danhPhan) < 0 ? 99 : NM_THUTU.indexOf(b.n.danhPhan)) || (b.n.haoCam || 0) - (a.n.haoCam || 0));
+    const ls = all.filter((x) => (f.r === 'all' || (f.r === 'than' ? NM_THAN(x.n) : x.dp === f.r)) && (!q || (String(x.n.ten) + ' ' + tenNguoi(x.n)).toLowerCase().includes(q))).sort((a, b) => (NM_THUTU.indexOf(a.dp) < 0 ? 99 : NM_THUTU.indexOf(a.dp)) - (NM_THUTU.indexOf(b.n.danhPhan) < 0 ? 99 : NM_THUTU.indexOf(b.n.danhPhan)) || (b.n.haoCam || 0) - (a.n.haoCam || 0));
     const place = (n) => { try { const d = n.theLuc && G().env.world.diaDanh(n.theLuc); return d && d.ten ? d.ten : ''; } catch (e) { return ''; } };
     const gifts = (n) => { try { const gl = n.giftLike; if (Array.isArray(gl) && gl.length && gl.every((x) => typeof x === 'string')) return gl.map((id) => { const it = C().items.get(id); return it ? it.ten : id; }).join(', '); } catch (e) { /* bỏ qua */ } return ''; };
     let rcN = null; const rcGet = () => { if (!rcN) { try { rcN = ctx(); } catch (e) { rcN = false; } } return rcN; };
     const ddaOk = (n) => n.song !== false && ['dao_lu', 'ket_nghia', 'tri_ky', 'bang_huu'].includes(n.danhPhan);
-    const rowHtml = (x) => { const n = x.n, gf = gifts(n), pl = place(n), dpc = ddaOk(n) ? ddaTxt(ddaPc(n, rcGet())) : ''; let vt = ''; { const rc = rcGet(), sl = rc && nmViTri(rc, n); if (sl) { let y = NaN; try { y = Number(S.core.travelYears(rc, sl)); } catch (e) { /* bỏ dòng đường đi */ } vt = `<div class="vk-mu" style="font-size:12px">Đang ở <b>${esc(placeName(rc, sl))}</b>${isFinite(y) ? ' · cách ' + dpThoiGian(y) : ''} · ${nmSoCg(n, rc.run.nhanVat)}${sl === rc.run.viTri ? ' · <b class="vk-ok">cùng chỗ với bạn</b>' : nutDiDen(sl)}</div>`; } else if (n.song !== false) vt = `<div class="vk-mu" style="font-size:12px">${nmSoCg(n, run.nhanVat)}</div>`; } return `<div style="padding:7px 0;border-bottom:1px dashed var(--line);display:flex;gap:8px;align-items:flex-start">${nmMat(x.id, n, run, 44)}<div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(n.ten)}${n.song === false ? ' <span class="vk-bad">(Đã Mất)</span>' : ''}</b><span class="vk-mu">${esc(NM_TEN[x.dp] || x.dp || '')}${fateTag(n)}${dpc ? ' · <span title="Tỉ lệ nhận lời nếu mời đồng hành (lõi game tính theo hảo cảm, danh phận, chênh cảnh giới)">mời đồng hành ~' + dpc + '</span>' : ''}</span></div><div class="vk-mu" style="font-size:12px">${esc(x.d && x.d.goi || '')} · ${esc(realmLabel(n.canhGioi, n.tieuCanhGioi))} · ${Math.max(0, Math.floor(run.nam - n.namSinh))} tuổi · Hảo cảm <b>${num(Number(n.haoCam) || 0, 0)}</b>${pl ? ' · ' + esc(pl) : ''}</div>${vt}${gf ? `<div class="vk-mu" style="font-size:12px"><b>Thích:</b> ${esc(gf)}</div>` : ''}</div></div>`; };
+    const rowHtml = (x) => { const n = x.n, gf = gifts(n), pl = place(n), dpc = ddaOk(n) ? ddaTxt(ddaPc(n, rcGet())) : ''; let vt = ''; { const rc = rcGet(), sl = rc && nmViTri(rc, n); if (sl) { let y = NaN; try { y = Number(S.core.travelYears(rc, sl)); } catch (e) { /* bỏ dòng đường đi */ } vt = `<div class="vk-mu" style="font-size:12px">Đang ở <b>${esc(placeName(rc, sl))}</b>${isFinite(y) ? ' · cách ' + dpThoiGian(y) : ''} · ${nmSoCg(n, rc.run.nhanVat)}${sl === rc.run.viTri ? ' · <b class="vk-ok">cùng chỗ với bạn</b>' : nutDiDen(sl)}</div>`; } else if (n.song !== false) vt = `<div class="vk-mu" style="font-size:12px">${nmSoCg(n, run.nhanVat)}</div>`; } return `<div style="padding:7px 0;border-bottom:1px dashed var(--line);display:flex;gap:8px;align-items:flex-start">${nmMat(x.id, n, run, 44)}<div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(tenNguoi(n))}${n.song === false ? ' <span class="vk-bad">(Đã Mất)</span>' : ''}</b><span class="vk-mu">${esc(NM_TEN[x.dp] || x.dp || '')}${fateTag(n)}${dpc ? ' · <span title="Tỉ lệ nhận lời nếu mời đồng hành (lõi game tính theo hảo cảm, danh phận, chênh cảnh giới)">mời đồng hành ~' + dpc + '</span>' : ''}</span></div><div class="vk-mu" style="font-size:12px">${esc(x.d && x.d.goi || '')} · ${esc(realmLabel(n.canhGioi, n.tieuCanhGioi))} · ${Math.max(0, Math.floor(run.nam - n.namSinh))} tuổi · Hảo cảm <b>${num(Number(n.haoCam) || 0, 0)}</b>${pl ? ' · ' + esc(pl) : ''}</div>${vt}${gf ? `<div class="vk-mu" style="font-size:12px"><b>Thích:</b> ${esc(gf)}</div>` : ''}</div></div>`; };
     body.innerHTML = lhCard('Nhân Mạch', `<div class="vk-row"><span>Đã Gặp</span><b>${all.length} người (${all.filter((x) => x.n.song !== false).length} còn sống)</b></div>` + keys.map((k) => `<div class="vk-row"><span>${esc(NM_TEN[k] || k)}</span><b>${cnt[k]}</b></div>`).join('') +
       `<label style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0;font-size:13px"><span>Lọc Theo Quan Hệ</span><select class="vk-sel" id="nm-r" style="width:170px"><option value="all">Tất Cả</option><option value="than" ${f.r === 'than' ? 'selected' : ''}>Thân Cận (đạo lữ, bằng hữu, đồ đệ, hảo cảm 80+)</option>${keys.map((k) => `<option value="${esc(k)}" ${f.r === k ? 'selected' : ''}>${esc(NM_TEN[k] || k)}</option>`).join('')}</select></label><label style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0;font-size:13px"><span>Tìm Tên</span><input class="vk-sel" id="nm-q" type="text" value="${esc(f.q)}" style="width:170px"></label>`) +
       lhCard('Danh Sách', (ls.slice(0, f.hien || 60).map(rowHtml).join('') || lhNote('Chưa có ai khớp.')) + (ls.length > (f.hien || 60) ? `<div style="text-align:center;margin:6px 0"><button class="vk-btn sec" id="nm-them">Xem thêm 60 (đang hiện ${f.hien || 60}/${ls.length})</button></div>` : ''));
     try { body.insertAdjacentHTML('afterbegin', ntCardHtml()); ntBind(); } catch (e) { console.warn('[nguoithan] thẻ Nhân Mạch', e); }
     { const hp = hpView(); if (hp) { // 8.15.3-thu.11: thẻ thư mời hộ pháp trên cùng
-      body.insertAdjacentHTML('afterbegin', `<div class="vk-card"><h3>Thư mời hộ pháp</h3><div style="font-size:13px"><b>${esc(hp.name || hp.npc)}</b>${hp.realm ? ' (' + esc(hp.realm) + ')' : ''} mời bạn về hộ pháp${hp.place ? ' ở <b>' + esc(hp.place) + '</b>' : ''}.</div><div class="vk-mu" style="font-size:12.5px">Còn ${num(Number(hp.yearsLeft) || 0)} năm để nhận lời; đường đi ${num(Number(hp.travelYears) || 0)} năm.</div><button class="vk-btn" id="nm-hp" style="margin-top:6px">Nhận lời (sẽ đi tới nơi, tốn ${num(Number(hp.travelYears) || 0)} năm)</button></div>`);
+      body.insertAdjacentHTML('afterbegin', `<div class="vk-card"><h3>Thư mời hộ pháp</h3><div style="font-size:13px"><b>${esc(tenNguoi(hp.name || hp.npc))}</b>${hp.realm ? ' (' + esc(hp.realm) + ')' : ''} mời bạn về hộ pháp${hp.place ? ' ở <b>' + esc(hp.place) + '</b>' : ''}.</div><div class="vk-mu" style="font-size:12.5px">Còn ${num(Number(hp.yearsLeft) || 0)} năm để nhận lời; đường đi ${num(Number(hp.travelYears) || 0)} năm.</div><button class="vk-btn" id="nm-hp" style="margin-top:6px">Nhận lời (sẽ đi tới nơi, tốn ${num(Number(hp.travelYears) || 0)} năm)</button></div>`);
       const hb = body.querySelector('#nm-hp'); if (hb) hb.onclick = () => { if (!window.confirm('Nhận lời hộ pháp: nhân vật sẽ đi tới nơi, tốn ' + num(Number(hp.travelYears) || 0) + ' năm. Tiếp tục?')) return; try { G().answerGuardCall(hp.npc, hp.slot); } catch (e) { UI.notify('Không nhận lời được: ' + ((e && e.message) || e)); } tabNhanMach(); };
     } }
     if (S.core && typeof S.core.canInviteCompanion === 'function' && body.firstElementChild) body.firstElementChild.insertAdjacentHTML('afterend', '<div class="vk-card"><h3>Nên mời ai đồng hành</h3><div class="vk-mu" style="font-size:12px">Thử từng người mời được làm bạn đồng hành (cài trên bản sao) và đánh quái mẫu bằng Auto thật của game, so với đi một mình. Chỉ tính, không mời ai.</div><div style="margin:6px 0"><button class="vk-btn" id="vk-hhx-go">Đo sức bạn đồng hành</button></div><div id="vk-hhx-o">' + (HHX.res ? hhxHtml(HHX.res) : '') + '</div></div>');
@@ -24728,7 +25141,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     for (const [slot, nc] of Object.entries(c.run.noiChon || {})) {
       const dp = nc && nc.dongPhu; if (!dp || !Array.isArray(dp.linhDien) || !dp.linhDien.length) continue;
       const n = dp.linhDien.filter((l) => dpConLai(c, slot, l) <= 0).length;
-      if (n > 0) out.push(['', `Linh điền ở ${placeName(c, slot)} có ${n} luống đã chín: về thu (Tiền → Linh điền có nút Đi Đến).`, slot]);   // phần tử 3 = slot (Hộp Tin dùng cho nút Đi Đến)
+      if (n > 0) out.push(['', `Linh điền ở ${placeName(c, slot)} có ${n} luống đã chín: về thu (${TNAME.tien} → Linh điền có nút Đi Đến).`, slot]);   // phần tử 3 = slot (Hộp Tin dùng cho nút Đi Đến)
     }
     return out;
   }
@@ -24755,8 +25168,32 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     } else goiY = needMsg('năm chín linh điền');
     return khoi + `<div class="tc-sec"><b>Nên trồng gì</b>${goiY}</div>`;
   }
+  // ── Tự thu linh điền (8.19.1-thu.45): mặc định TẮT (ô tích ở thẻ Linh điền). Đứng ở động phủ của mình mà có luống chín thì gọi harvestHerbs() (game chỉ cho thu tại động phủ).
+  // Không chạy khi đang trận / sự kiện / biến cố / bí cảnh / có bảng thông báo. Chỉ dùng lệnh game, không đổi luật.
+  const TDIEN_KEY = 'vkx_tu_thu_dien';
+  const tdienOn = () => { try { return localStorage.getItem(TDIEN_KEY) === '1'; } catch (e) { return false; } };
+  let tdienBan = false, tdienNap = false;
+  function tdienXet() {
+    if (tdienBan || !tdienOn()) return;
+    const g = G(), run = g && g.state && g.state.run;
+    if (!run || run.ketThuc || gdGameBan() || run.thongBao || run.thongBaoDai || typeof g.harvestHerbs !== 'function') return;
+    const dp = ((run.noiChon || {})[run.viTri] || {}).dongPhu;
+    if (!dp || !Array.isArray(dp.linhDien) || !dp.linhDien.length) return;
+    if (!S.core) { if (!tdienNap) { tdienNap = true; loadCore(() => {}).then((k) => { if (!S.core) S.core = k; }).catch(() => {}).then(() => { tdienNap = false; }); } return; }
+    tdienBan = true;
+    try {
+      const chin = (r) => { const d = ((r.noiChon || {})[r.viTri] || {}).dongPhu, c = ctx(); return d && Array.isArray(d.linhDien) ? d.linhDien.filter((l) => dpConLai(c, r.viTri, l) <= 0).length : 0; };
+      const n0 = chin(run); if (!n0) return;
+      const r = auCall((gg) => gg.harvestHerbs());
+      if (r.ok) { const n1 = chin(G().state.run), n = Math.max(1, n0 - n1); try { UI.notify('Đã thu ' + n + ' luống linh điền', 3500); } catch (e) { /* bỏ qua */ } }
+      else vkxLoi('tdien', new Error(r.err));
+    } finally { tdienBan = false; }
+  }
+  try { nenSub('tdien', () => { tdienXet(); }); } catch (e) { /* bỏ qua */ }
+  try { nenInt('tdien', () => { tdienXet(); }, 5000); } catch (e) { /* bỏ qua */ }
+  const tdienBox = () => '<label style="display:block;font-size:13px;margin:2px 0 6px"><input type="checkbox" id="dien-tu"' + (tdienOn() ? ' checked' : '') + '> Tự thu linh điền khi đứng ở động phủ mà luống đã chín <span class="vk-mu" style="font-size:12px">(mặc định tắt; không thu khi đang trận / sự kiện; game chỉ cho thu tại động phủ)</span></label>';
   async function dkMount() {
-    body.insertAdjacentHTML('beforeend', `<div class="vk-card"><h3>Dọn kho</h3><div class="vk-mu" style="font-size:13px">Đồ trong túi bán được mà không còn việc gì (ngoài kinh mạch đang gắn, bộ đã lưu, Lộ trình, Săn Đồ, Auto Đấu Giá, Auto Build, bộ đang gom, nguyên liệu đan phương đã học, món bạn bấm Giữ), xếp theo tiền thu. Chỉ gợi ý, Tool không tự bán.</div><div id="dk-cfg">${dkCfgHtml()}</div><button class="vk-btn" id="dk-lap" style="margin:6px 0">Lập danh sách dọn kho</button>${progressHtml('dk-pr')}<div id="dk-out">${dkHtml()}</div></div>${bnCardHtml()}<div class="vk-card"><h3>Linh điền</h3>${dienHtml()}</div>`);
+    body.insertAdjacentHTML('beforeend', `<div class="vk-card"><h3>Dọn kho</h3><div class="vk-mu" style="font-size:13px">Đồ trong túi bán được mà không còn việc gì (ngoài kinh mạch đang gắn, bộ đã lưu, Lộ trình, Săn Đồ, Auto Đấu Giá, Auto Build, bộ đang gom, nguyên liệu đan phương đã học, món bạn bấm Giữ), xếp theo tiền thu. Chỉ gợi ý, Tool không tự bán.</div><div id="dk-cfg">${dkCfgHtml()}</div><button class="vk-btn" id="dk-lap" style="margin:6px 0">Lập danh sách dọn kho</button>${progressHtml('dk-pr')}<div id="dk-out">${dkHtml()}</div></div>${bnCardHtml()}<div class="vk-card"><h3>Linh điền</h3>${tdienBox()}${dienHtml()}</div>`);
     body.querySelector('#dk-lap').onclick = async (ev) => {
       if (DK.busy) return; DK.busy = true; S.abort = false; ev.target.disabled = true;
       const prog = bindProgress(body.querySelector('#dk-pr')), o = body.querySelector('#dk-out');
@@ -24786,14 +25223,105 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       dkSave(); ve();
     });
     bnBind();
+    { const t = body.querySelector('#dien-tu'); if (t) t.onchange = () => { try { localStorage.setItem(TDIEN_KEY, t.checked ? '1' : '0'); } catch (e) { /* bỏ qua */ } if (t.checked) { try { tdienXet(); } catch (e) { /* bỏ qua */ } } }; }
   }
 
+  // ═════ 8.19.1-thu.54: CHỈ MỤC TÊN THẺ (🔍 tìm được thẻ của tab chưa mở) ═════
+  // Mỗi tab có danh sách tiêu đề thẻ (<h3>, <summary>): danh sách gieo sẵn (TIM_THE_GIEO, sinh bằng window.__vkxTheDs() ở vkx_dev:
+  // vẽ lần lượt từng tab rồi gom tiêu đề) cộng tiêu đề chụp lúc chạy mỗi lần tab được vẽ (lưu localStorage vkx_tim_the), nên thẻ thêm
+  // sau này tự vào chỉ mục sau lần mở tab đầu tiên. Ô "Tìm mục…" bên trái chỉ tìm tab, không dùng chỉ mục này.
+  const TIM_THE_KEY = 'vkx_tim_the';
+  const TIM_THE_GIEO = {
+    tq: ['Cảnh Báo','Ý Cảnh','Cách Tích Điểm','Sư Môn','Cơ Duyên Sắp Hết Hạn','Độ Mạnh Chung','Ngưỡng Chỉ Số','Tẩy Tủy · Thông Mạch'],
+    tkc: ['Tàng Kinh Các (Công Pháp)','Tông Môn Của Ta','Nên Mua Gì?','Bảo Khố (Pháp Khí)','Đồ Mượn Của Tông','Tìm tông môn khác (chỉ xem)'],
+    dp: ['Tự Phá Bình Cảnh Tiểu Cảnh','Đạo Chướng','Kế Hoạch Tới Đại Viên Mãn','Chỗ Bế Quan Tốt Nhất Gần Đây','Hạn Mức Đan Trong Cảnh Giới Này','Đan Giúp Tu Vi Và Thọ','Đột Phá','Trùng Kết Đạo Cơ · Ôn Dưỡng'],
+    tr: ['Khảo Hạch Thăng Cấp Tông Môn','Nhiệm Vụ','Thử Đánh Quái Bất Kỳ','Vực Vô Nhai Uyên — Đánh Thử Tuần Này'],
+    tien: ['Cách Kiếm Linh Thạch','Chợ Ngập Hàng','Treo Thưởng','Đồ Trong Túi Bán Được','Dọn Kho','Bán Ở Đâu Lời Nhất','Linh Điền'],
+    cho: ['Đồ Đáng Mua Bằng Linh Thạch'],
+    ld: ['Điểm Của Bạn (Cao Hơn Thì Đỗ Dễ Hơn)','Chế Tạo Gộp','Tra Cứu Luyện Đan','Đan Phương Đã Thuộc','Lên Bậc Luyện Đan Nhanh Nhất'],
+    cph: ['Điểm Của Bạn (Cao Hơn Thì Đỗ Dễ Hơn)','Tra Cứu Chế Phù','Công Thức Chế Phù Đã Thuộc','Lên Bậc Chế Phù Nhanh Nhất'],
+    lbo: ['Điểm Của Bạn (Cao Hơn Thì Đỗ Dễ Hơn)','Tra Cứu Luyện Bảo','Công Thức Luyện Bảo Đã Thuộc','Lên Bậc Luyện Bảo Nhanh Nhất'],
+    tph: ['Điểm Của Bạn (Cao Hơn Thì Đỗ Dễ Hơn)','Tra Cứu Trận Pháp','Công Thức Trận Pháp Đã Thuộc','Lên Bậc Trận Pháp Nhanh Nhất'],
+    tt: ['Việc Đang Nhận','Bảng Treo Thưởng Quanh Đây'],
+    tcv: ['Bộ Lọc Nâng Cao'],
+    tcq: ['Bộ Lọc Nâng Cao'],
+    tcd: ['Tra Cứu Địa Danh'],
+    san: ['Đồ Nên Săn (Cả Game)'],
+    bd: ['Cơ Duyên Và Sự Kiện Trên Bản Đồ','Đường Đi An Toàn'],
+    db: ['Bất Chiết Kiếm','Thái Cổ Long Lân','Luân Hồi Chân Kinh','Toái Thiên Kiếm','Cam Lộ Tịnh Bình','Tụ Linh Châu','Tụ Bảo Bồn','Yêu Hoàng Huyết Kinh','Tam Sinh Thạch','Cửu U Hoàng Hỏa','Đoạn Thiên Chiến Kỳ','Phong Thiên Ấn','Thái Hư Chu','Vạn Kiếp Hồn Đăng','Càn Khôn Giới','Nghịch Mệnh Đan','Thần Nông Bách Thảo Kinh','Hỗn Nguyên Đan Đỉnh','Độ Hồn Linh','Chỉ Rơi Từ Boss Hóa Thần'],
+    bm: ['Bản Mệnh Pháp Bảo','Món Trong Túi Tế Luyện Được','Cách Bản Mệnh Lớn Lên','Gợi Ý Pháp Khí Làm Bản Mệnh','Bảng Văn Và Hiệu Quả'],
+    nlw: ['📖 Hướng Dẫn Ngự Linh: Chọn & Nuôi','🐾 Wiki Ngự Linh'],
+    nlm: ['🐾 Linh Vật Của Tôi','Lời Khuyên Cả Đàn','Cơ Duyên Tích Dần','Ấp Trứng: Tỉ Lệ Ra Phẩm','Lò Áp · Luyện','Đo Sức Linh Vật · Gợi Ý Ra Sân'],
+    nls: ['Sinh Vật Có Thể Ngự'],
+    nlv: ['Vật Phẩm Ngự Linh'],
+    nlc: ['Cơ Duyên Ngự Linh','★ Đang Quan Tâm'],
+    abb: ['Auto Buôn Bán','Tiến Trình','Nhật Ký'],
+    asy: ['Auto Săn Yêu','Tiến Trình','Nhật Ký'],
+    akm: ['Nhật Ký Auto','Bảng Điểm Chi Tiết','Phương Án','Ở Hóa Thần Cần Làm Gì','Luật Chung (Đọc Từ Code Game)','Auto Kinh Mạch','Tiến Trình Auto','Kiểm Tra Lưới Kinh Mạch','Trần Chỉ Số Của Game (đọc từ game)','Màu Ô Đang Thông','Món Mạnh Nhất Trên Lưới','Xếp Từ Đồ Trong Túi','Phép Tính Giả Định','Xếp Theo Cảnh Giới Và Bộ Lọc Đồ','Quét Kỹ Năng Trước Khi Xếp','Xếp Kinh Mạch Theo Hướng Này','Hướng Build Khả Dụng (Quét Từ Game)','Cách Xếp Trước','Đang Xếp Trong Game','Hai Bộ Kinh Mạch: Bế Quan Và Đánh','Ô Kinh Mạch Nên Mở','Lộ Trình Theo Cảnh Giới','Chép / Dán Kết Quả','Ô màu nào dùng được hệ nào','Xuất / Nhập Bộ Kinh Mạch (JSON)'],
+    arr: ['Auto Reroll Tư Chất','Xem Mô Tả Các Thể Chất','Giải Thích Thiên Mệnh','Giải Thích Đạo Lộ Đang Chọn','Chọn Mục Muốn Mua','Tiến Trình','Nhật Ký'],
+    atd: ['Tìm Đồ','Săn Đồ','Thu Được Theo Nguồn (Kiếp Này)'],
+    adg: ['Auto Đấu Giá','Tiến Trình Auto','Nhật Ký Auto','Nhà Đấu Giá Đã Biết','Thế Cục Đang Biết','Mở Để Kiểm Tra Từng Thế Cục Ghi Việc Gì','Lịch Đấu Giá Sắp Tới'],
+    aap: ['Auto Ấp Trứng','Tiến Trình Auto','Nhật Ký Auto'],
+    tlc: ['Linh Căn Của Bạn','Ngũ Hành','Hệ Biến Dị','Các Phẩm Linh Căn'],
+    tbm: ['Tra Cứu Bộ Món'],
+    tkh: ['Kế Hoạch Đi','Lộ Trình','Tìm Chỗ Linh Khí'],
+    lpk: ['Phái Của Bạn','Khuyến Cáo Cho Bạn','Các Phái Và Ảnh Hưởng'],
+    tcn: ['Thể Chất'],
+    syt: ['Săn Yêu: Các Bãi Quanh Đây'],
+    hth: ['Hái Thuốc: Ổ Thuốc Mùa Này'],
+    ssd: ['Sức Mạnh Từ Đâu','Từng Món Trên Kinh Mạch'],
+    tbc: ['Bí Cảnh Trên Bản Đồ','Đại Bí Cảnh · Triều Khư','Cẩm Nang Bí Cảnh'],
+    hts: ['Mod Khác Đang Chạy','Kho Dữ Liệu Game (API Sống)','Chi Tiết Đối Chiếu Lần Này','Giao Diện & Mắt','Hướng Dẫn & Hỏi Đáp','Làm Sao Biết Có Bản Mới, Cập Nhật Thế Nào?','Bản Mình Đang Dùng Là Bản Mấy?','Chấm Đỏ, Chấm Cam Là Gì?','Thu Gọn Và Mở Lại Tool?','Tool Có Khóa Tỉ Thí, Có Gian Lận Không?','Tân Thủ Và Thành Thạo Khác Gì?','Auto Nằm Đâu, Tắt Thế Nào?','Trên Điện Thoại Các Nút Nằm Đâu?','Gặp Lỗi Thì Làm Gì?','Cập Nhật Rồi Mà Không Thấy Đổi?','Cập Nhật','Khung Mẹo','Ẩn Mục','Chế Độ Hiển Thị','Chuyển Máy','Sao Lưu Kiếp','Tính Năng Chạy Ngầm','Tự Kiểm Tra','Xuất & Tải','Phím Tắt','Ủng Hộ Người Làm Tool','Cảm Ơn'],
+    aus: ['Auto Sự Kiện','Tùy Chọn','Sự Kiện Bỏ Qua','Nhật Ký Auto Sự Kiện'],
+    bl: ['Báo Lỗi / Góp Ý'],
+    htn: ['Hộp Tin'],
+    lhs: ['Điểm Luân Hồi','Căn Cốt Vĩnh Viễn','Mở Xuất Thân','Thiên Mệnh','Lộ Phí Qua Sông (Dùng Một Kiếp)'],
+    lht: ['Thành Tựu','Cảnh Giới','Phẩm Chất','Tông Môn','Nhân Mạch','Thiên Kiêu Bảng','Đột Phá','Trúc Cơ Theo Nước','Cách Chết','Nghề Luyện Chế','Bảo Lục','Vô Nhai Uyên','Tuyệt Mệnh','Khác'],
+    lhd: ['Dự Tính Điểm Luân Hồi','Sẽ Mua Được Thêm'],
+    tkb: ['Thiên Kiêu Bảng','Nếu Bảng Cập Nhật Ngay Bây Giờ','Xem Bí Mật (Lộ Cốt Truyện)','Bảng Hiện Tại'],
+    nmn: ['Nhân Mạch','Danh Sách','Báo Người Thân Gặp Nạn','Nên Mời Ai Đồng Hành'],
+  };
+  const timTheLuu = () => {
+    try {
+      const o = {};
+      for (const k of Object.keys(S.timThe)) { const g = TIM_THE_GIEO[k] || [], m = S.timThe[k].filter((t) => !g.includes(t)); if (m.length) o[k] = m; }
+      localStorage.setItem(TIM_THE_KEY, JSON.stringify(o));
+    } catch (e) { /* bỏ qua */ }
+  };
+  S.timThe = (() => {
+    const o = {};
+    for (const k of Object.keys(TIM_THE_GIEO)) o[k] = TIM_THE_GIEO[k].slice();
+    try {
+      const m = JSON.parse(localStorage.getItem(TIM_THE_KEY) || 'null');
+      if (m && typeof m === 'object') for (const k of Object.keys(m)) { if (!TNAME[k] || !Array.isArray(m[k])) continue; o[k] = o[k] || []; for (const t of m[k]) if (typeof t === 'string' && !o[k].includes(t)) o[k].push(t); }
+    } catch (e) { /* bỏ qua */ }
+    return o;
+  })();
+  // tiêu đề thẻ đang có trong body (bỏ tiêu đề quá ngắn/dài và tiêu đề kèm số: đó là kết quả tính, không phải tên thẻ)
+  function timTheLay() {
+    const out = [];
+    for (const el of body.querySelectorAll('h3, summary')) {
+      if (el.closest('.vkx-tim-nav')) continue;
+      const t = (el.textContent || '').replace(/^[▾▸✕×\s]+/, '').replace(/\s+/g, ' ').trim();   // bỏ ký hiệu thu gọn / đóng thẻ ở đầu
+      if (t.length < 3 || t.length > 60 || /\d/.test(t) || out.includes(t)) continue;
+      if (el.tagName === 'SUMMARY' && t.includes(' · ')) continue;   // dòng danh sách (vật phẩm, quái, thể chất…), không phải tên thẻ
+      out.push(t);
+    }
+    return out;
+  }
+  function timTheChup(k) {
+    try { const D = window.__vkxDich; if (D && D.lang && D.lang !== 'vi') return; } catch (e) { /* bỏ qua */ }   // đang dịch: tiêu đề trong DOM đã là chữ dịch, chỉ lưu chữ Việt gốc
+    const ds = timTheLay(); if (!ds.length) return;
+    const cu = S.timThe[k] || (S.timThe[k] = []); let moi = false;
+    for (const t of ds) if (cu.length < 60 && !cu.includes(t)) { cu.push(t); moi = true; }
+    if (moi) timTheLuu();
+  }
   // ═════ thu.34: TÌM TRONG MOD (nút 🔍 ở thanh trên) ═════
   // Tìm tên mục, vật phẩm, quái, địa danh, sự kiện; thêm chữ của các mục đã mở trong lần này (chụp textContent sau khi vẽ,
   // gồm cả nhãn tùy chọn ở các tab Auto). Mục chưa mở thì chưa có chữ để tìm (mỗi mục chỉ vẽ khi mở).
   S.timTxt = S.timTxt || {};
   function timChup(k) {
-    const chup = () => { try { if (S.tab === k) { const t = (body.textContent || '').replace(/\s+/g, ' ').slice(0, 300000); S.timTxt[k] = { t, ft: fold(t) }; } } catch (e) { /* bỏ qua */ } };
+    const chup = () => { try { if (S.tab === k) { const t = (body.textContent || '').replace(/\s+/g, ' ').slice(0, 300000); S.timTxt[k] = { t, ft: fold(t) }; timTheChup(k); } } catch (e) { /* bỏ qua */ } };
     // 8.4.2-thu.2: không chụp ngay lúc vẽ (đọc textContent + fold 300k ký tự làm nặng khi chuyển tab liên tục): hoãn lúc rảnh, bấm tab khác thì hủy;
     // chụp lần 2 sau 2 s cho tab vẽ chậm; ô tìm kiếm mở thì tự chụp tab hiện tại trước (timChupNgay)
     S.chupK = k; S.chupFn = chup; S.chupGen = S.gen;
@@ -24805,9 +25333,10 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   function timChupNgay() { try { if (S.chupFn && S.chupK === S.tab) S.chupFn(); } catch (e) { /* bỏ qua */ } }
   UI.moTab = (k) => timDen(k);
   UI.timDen = (k, q) => timDen(k, q);
-  function timDen(k, q) {
+  // q2 = chữ thay thế (tên thẻ ở tiếng khác); the = chỉ nhắm tiêu đề thẻ (h3 / summary)
+  function timDen(k, q, q2, the) {
     S.abort = true; S.tab = k; try { UI.open(); } catch (e) { /* bỏ qua */ } render();
-    if (q) setTimeout(() => timToSang(q), 350);
+    if (q) setTimeout(() => timToSang(q, q2, the), 350);
   }
   // Tìm mọi đoạn chữ khớp trong tab đang mở, đi tới từng chỗ bằng thanh nhỏ ◀ n/N ▶ (mở cả <details> đang gập chứa nó).
   // 8.15.3-thu.10: trước chỉ tới chỗ đầu tiên. Thanh nằm trong vùng cuộn (sticky đáy), vẽ lại tab thì tự mất.
@@ -24838,9 +25367,9 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     nav.onclick = (ev) => { const b = ev.target.closest('button'); if (!b) return; if (b.dataset.d === 'x') timDongNav(); else timDi(Number(b.dataset.d)); };
     body.appendChild(nav);
   }
-  function timToSang(q) {
+  function timToSang(q, q2, the) {
     timDongNav();
-    const f = fold(q).trim(); if (!f) return;
+    const gom = (f) => {
     const w = vkDoc().createTreeWalker(body, NodeFilter.SHOW_TEXT); let n; const ds = [];
     while ((n = w.nextNode())) {
       const el = n.parentElement; if (!el || el.closest('.vkx-tim-nav')) continue;
@@ -24851,8 +25380,22 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       if (!dong && !el.offsetParent && !el.getClientRects().length) continue;
       ds.push(el);
     }
+    if (the) { const hd = ds.filter((e) => e.closest('h3, summary')); if (hd.length) return hd; }
+    return ds;
+    };
+    let ds = [], dung = q;
+    for (const c of [q, q2]) {
+    if (!c || ds.length) continue;
+    const f = fold(c).trim(); if (!f) continue;
+    ds = gom(f); dung = c;
+    if (!ds.length && S.tab === 'hts') {   // 8.19.1-thu.4: chữ nằm ở tab con Hệ Thống đang ẩn thì mở tab con đó
+      const cu = S.htsTc;
+      for (const t of HTS_TC) { if (t[0] === cu) continue; htsTcVe(t[0]); ds = gom(f); if (ds.length) { htsTcDat(t[0]); break; } }
+      if (!ds.length) htsTcVe(cu);
+    }
+    }
     if (!ds.length) return;
-    S.timHit = { q, ds, i: -1, gen: S.gen, tab: S.tab };
+    S.timHit = { q: dung, ds, i: -1, gen: S.gen, tab: S.tab };
     timNavVe(); timDi(1);
   }
   try {
@@ -24878,6 +25421,20 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     const gTen = (k) => (grpOf(k) || [])[1] || '';
     // 1) tên mục
     nhom('Mục', GROUPS.flatMap((g) => g[2]).filter((k) => hit(TNAME[k]) || hit(gTen(k))).map((k) => ({ ten: TNAME[k], sub: gTen(k) + ' › ' + TNAME[k] + (anTabAn(k, grpOf(k)) ? ' · đang ẩn' : ''), go: () => timDen(k) })));
+    // 1b) tên thẻ trong mục (chỉ mục tĩnh S.timThe: tab chưa mở cũng tìm được); tìm theo cả chữ đang hiện lẫn chữ gốc, gõ không dấu cũng được
+    try {
+      const dich = (t) => { try { const D = window.__vkxDich, kk = (D && D.lang) + '|' + t; S.timTheDich = S.timTheDich || new Map(); if (S.timTheDich.has(kk)) return S.timTheDich.get(kk); const v = D && D.chu ? D.chu(t) : null, r = v && typeof v === 'string' ? v : t; S.timTheDich.set(kk, r); return r; } catch (e) { return t; } };
+      const th = [], da = new Set();
+      for (const k of Object.keys(S.timThe)) {
+        if (!TNAME[k]) continue;
+        for (const t of S.timThe[k]) {
+          const hien = dich(t); if (!(hit(t) || hit(hien))) continue;
+          const id = k + '|' + fold(hien); if (da.has(id) || fold(hien) === fold(TNAME[k])) continue; da.add(id);
+          th.push({ ten: hien + ' · ' + TNAME[k], sub: gTen(k) + ' › ' + TNAME[k] + (anTabAn(k, grpOf(k)) ? ' · đang ẩn' : ''), go: () => timDen(k, hien, t, true) });
+        }
+      }
+      nhom('Thẻ Trong Mục', th);
+    } catch (e) { /* bỏ qua */ }
     // 2) vật phẩm, quái
     try {
       const X = tcBuild();
@@ -24907,7 +25464,25 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     return out;
   };
   // 8.18.2-thu.13: móc cho bộ tự thử (cong-cu/tu-thu.js). Chỉ có khi bật vkx_dev; chỉ đọc, không đổi gì của người chơi thường.
-  if (vkxDev()) window.__vkxTest = { S, C, G, ctx, loadCore, has, AU_DEF, AU_HIEM, nearSlots, auIsWild, danger, dsHash, drugBound, skChuLoi, skDkVi, skItems, skPhanTich, skNoiTom, skKiemThoLo, bdTelePlan, auGiaiRange, auGiaiOK, auMucBad, auChoiceMuc, auHuntSpots, dktOk, dktCoTheTinh, dktTinh, tdVatTheoTen, tdLoc, thoGain, bmExpect, bmLife, dpNguong, dpBaiPhan, dpNghich, dpGradeRealms };
+  if (vkxDev()) window.__vkxTest = { nenBoc, VKX_TUTAT, SKC, skGapDem, S, UI, TIM_THE_GIEO, C, G, ctx, loadCore, has, AU_DEF, AU_HIEM, nearSlots, auIsWild, danger, dsHash, drugBound, skChuLoi, skDkVi, skItems, skPhanTich, skNoiTom, skKiemThoLo, bdTelePlan, auGiaiRange, auGiaiOK, auMucBad, auChoiceMuc, auHuntSpots, dktOk, dktCoTheTinh, dktTinh, tdVatTheoTen, tdLoc, thoGain, bmExpect, bmLife, dpNguong, dpBaiPhan, dpNghich, dpGradeRealms };
+  // 8.19.1-thu.54: công cụ dev sinh TIM_THE_GIEO (425): vẽ lần lượt mọi tab, gom tiêu đề thẻ; trả JSON {tab:[tiêu đề]}. Nên chạy ở ?lang=vi, có kiếp.
+  if (vkxDev()) window.__vkxTheDs = async () => {
+    const cu = S.tab, out = {};
+    try {
+      for (const [k] of TABS) { S.abort = true; S.tab = k; try { await render(); } catch (e) { /* bỏ qua */ } await new Promise((r) => setTimeout(r, 450)); const ds = timTheLay(); if (ds.length) out[k] = ds; }
+    } finally { S.tab = cu; try { render(); } catch (e) { /* bỏ qua */ } }
+    return JSON.stringify(out);
+  };
+  // 8.19.1-thu.30: công cụ dev. Duyệt hết sự kiện (như skKiemThoLo) và gom mọi chữ skViHoa TỰ ĐOÁN dấu từ từ điển học (không qua SK_CUM/SK_TU): trả chuỗi "số lần × id → chữ", mỗi dòng một cặp, nhiều lần nhất lên đầu. url (tùy chọn) = nơi POST kết quả (máy chủ cục bộ ghi ra file).
+  if (vkxDev()) window.__vkxSkViHoaDs = async (url) => {
+    S.skViDoan = new Map();
+    try { await skKiemThoLo(); } catch (e) { /* bỏ qua */ }
+    const m = S.skViDoan; S.skViDoan = null;
+    const dong = [...m.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([k, n]) => n + ' × ' + k);
+    const txt = dong.join('\n') + '\n';
+    if (url) { try { await fetch(url, { method: 'POST', body: txt }); } catch (e) { /* bỏ qua */ } }
+    return { dong: dong.length, txt };
+  };
   return { render: () => render(), stop: () => { if (!kmAutoRunning()) S.abort = true; } };
     })(UI);
 
@@ -24920,7 +25495,33 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     var HINT = 'Bản Mod chạy trong game, chỉ gồm phần Trợ Lý; số bản của Trợ Lý (Bản 2.x) được đánh riêng, độc lập với số Phiên Bản của Tool.';
 
     var LOG = [
-            { t: 'Phiên Bản 8.19.0 · Bản Mod', d: '05/12/2026', now: true,
+            { t: 'Phiên Bản 8.20.0 · Bản Mod', d: '06/12/2026', now: true,
+            moi: [
+                '<b>Ủng hộ:</b> tab con Ủng hộ ở Hệ Thống có QR (nút Lưu ảnh QR), nút Ủng hộ qua PayPal (dùng được ở nước ngoài; bản tiếng Anh/Trung đặt PayPal lên trước), nút Ủng hộ tác giả game mở bảng ủng hộ của chính game, mục Cảm ơn kèm link nhóm Facebook và Discord. Đã kiểm.',
+                '<b>Chế độ Tân thủ / Thành thạo:</b> nút 🌱/🎓 ở thanh trên; Tân thủ chỉ hiện các mục cần cho người mới, đổi lại trong Hệ Thống. Đã kiểm.',
+                '<b>Tự thu linh điền:</b> ô tích ở thẻ Linh điền (Kiếm Lời → Kiếm Linh Thạch), mặc định tắt; đứng ở động phủ có luống chín thì tự thu vào túi. Chưa kiểm.',
+                '<b>Hé lộ sự kiện · chế độ Gọn:</b> dòng gợi ý dưới lựa chọn chỉ giữ thưởng chắc chắn, cái hại, đối thủ mạnh và tỉ lệ thành dưới 50%. Đã kiểm.',
+                '<b>Tìm toàn mod:</b> nút 🔍 tìm được cả tên thẻ trong mọi mục (kể cả mục chưa mở), bấm là tới đúng thẻ; ô Tìm mục bên trái vẫn tìm mục. Đã kiểm.',
+                '<b>Mở lại game hỏi Săn tiếp:</b> đang chạy Auto Săn Yêu mà tải lại trang thì hiện thanh Săn tiếp / Thôi. Đã kiểm.'
+            ],
+            nang: [
+                '<b>Hé lộ sự kiện:</b> tên đồ tô màu theo phẩm; lựa chọn phải đánh trận nguy hiểm có chip đỏ khó thắng / tử địa; sự kiện gặp từ lần thứ 4 thu gọn thành một dòng, chạm để xem. Chưa kiểm.',
+                '<b>Auto:</b> nút ⏹ Tắt hết auto; Auto Săn Yêu chọn thứ tự uống đan chữa thương (nhỏ trước / lớn trước) và phẩm đan tối đa. Đã kiểm.',
+                '<b>Ngự Linh:</b> liệu tiến hóa còn thiếu có nút Tìm, nhảy sang Tìm & Săn Đồ với tên món điền sẵn. Đã kiểm.',
+                '<b>Hệ Thống:</b> chia tab con Cài đặt / Dữ liệu / Hướng dẫn / Ủng hộ cho dễ tìm. Đã kiểm.',
+                '<b>Nút nổi trên điện thoại:</b> nhỏ lại ở màn hẹp, tự mờ sau vài giây, kéo thả bám mép và nhớ vị trí. Đã kiểm.',
+                '<b>Đột Phá · trùng kết:</b> bảng trùng kết có cột Chạy thử ra và dấu ★ cho kết quả sẽ ra. Đã kiểm.',
+                '<b>Chuyển mục nhanh hơn:</b> bớt tính lại khi chuyển tab, đỡ giật trên save lớn. Đã kiểm.',
+                '<b>Bản tiếng Anh / Trung:</b> dịch thêm rất nhiều chỗ còn sót (Sự Kiện, Ngự Linh, Bản Mệnh, Auto Build, Auto Reroll, Đột Phá, Hướng build…); tên người và tên tông theo ngôn ngữ game; nhãn sự kiện có dấu đúng thay vì chữ không dấu. Đã kiểm.',
+                '<b>Chạy cùng mod khác:</b> một việc chạy ngầm lỗi liên tục thì chỉ việc đó tự tắt, tab Báo Lỗi ghi lại (kèm mod có thể gây lỗi) và có nút Bật lại. Đã kiểm.',
+                '<b>Theo bản game 06/12:</b> chip Luyện thử / Việc nghề hiện thêm số năm khi sự kiện có thời gian cố định. Chưa kiểm.'
+            ],
+            sua: [
+                '<b>Nút dạng link khó đọc:</b> chữ nút PayPal, Facebook, Discord không còn trùng màu nền. Chưa kiểm.',
+                '<b>Lời nhắc linh điền:</b> Hộp Tin ghi đúng tên mục Kiếm Linh Thạch → Linh điền. Chưa kiểm.'
+            ]
+            },
+            { t: 'Phiên Bản 8.19.0 · Bản Mod', d: '05/12/2026', now: false,
             moi: [
                 '<b>Tiếng Anh và tiếng Trung (giản thể):</b> Tool tự đổi theo ngôn ngữ đang chọn trong game (Cấu hình → Ngôn ngữ). Tên tab, nút, mô tả, sự kiện, chỉ dẫn đều được dịch, tên nội dung dùng đúng tên chính thức của game (Familiars/御灵, Sparring/切磋…). Chọn Tiếng Việt thì Tool y như cũ. Bản dịch do máy làm, chỗ nào dịch chưa hay cứ báo. Đã kiểm.',
                 '<b>Kiểm chữ chưa dịch:</b> khi chơi tiếng Anh/Trung, Tra Cứu → Sự Kiện có nút liệt kê chữ còn tiếng Việt để báo lại. Đã kiểm.'
