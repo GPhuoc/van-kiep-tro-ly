@@ -54554,10 +54554,11 @@
   ]
  },
  {
-  "vi": "đã có (ở {0})",
-  "loai": "mau",
+  "vi": "đã có ở",
+  "loai": "co_dinh",
   "manh": [
-   "400-luu-phai-dao-thong-nhom-dot-pha"
+   "400-luu-phai-dao-thong-nhom-dot-pha",
+   "410-tim-san-do-nhom-tu-dong"
   ]
  },
  {
@@ -55667,13 +55668,6 @@
  },
  {
   "vi": "kinh mạch đang gắn",
-  "loai": "co_dinh",
-  "manh": [
-   "410-tim-san-do-nhom-tu-dong"
-  ]
- },
- {
-  "vi": "đã có ở",
   "loai": "co_dinh",
   "manh": [
    "410-tim-san-do-nhom-tu-dong"
