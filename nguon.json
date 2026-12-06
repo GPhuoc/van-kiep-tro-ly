@@ -42536,7 +42536,14 @@
   ]
  },
  {
-  "vi": "{0}: {1}{2}, cách {3}",
+  "vi": "{0} phẩm {1}, cách {2}",
+  "loai": "mau",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "{0}, cách {1}",
   "loai": "mau",
   "manh": [
    "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
