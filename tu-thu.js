@@ -101,6 +101,29 @@
   }, 'chốt số dòng kiểm chữ thô sau khi chạy trong game (có thể = 0 hoặc 1)');
   await ca(SK, 'skKiemThoLo chạy < 5000 ms', () => kt ? dk(ktMs < 5000, ktMs + ' ms', '< 5000 ms') : bo('chưa chạy skKiemThoLo'), 'ngưỡng 5 s lấy từ kế hoạch; tab nền có thể chậm hơn');
 
+  // 8.20.1-thu.4: ô tìm của tab tra cứu khớp nguyên cụm, bí cảnh tìm được theo tên nơi, sự kiện không lẫn khớp rời từng từ
+  {
+    const cho = (ms) => new Promise((r) => setTimeout(r, ms));
+    const tim = async (tab, qid, sel, q) => {
+      T.UI.moTab(tab);
+      let el = null; for (let i = 0; i < 40 && !(el = document.getElementById(qid)); i++) await cho(300);
+      if (!el) return null;
+      el.value = q; el.dispatchEvent(new Event('input', { bubbles: true })); await cho(900);
+      return [...document.querySelectorAll(sel)].map((x) => x.textContent.replace(/s+/g, ' '));
+    };
+    await ca(SK, 'tab Bí Cảnh: gõ "đoạn tinh phủ" ra Thử Luyện Tháp (khi có nơi đó trên bản đồ)', async () => {
+      const tat = document.getElementById('tbc-hop'); if (tat && tat.checked) { tat.click(); await cho(500); }
+      const a = await tim('tbc', 'tbc-q', '#tbc-ds .vk-t tr td', 'đoạn tinh phủ');
+      if (!a) return bo('không thấy ô tìm tab Bí Cảnh');
+      return dk(a.length >= 1 && a.every((x) => /Đoạn Tinh Phủ/.test(x)) && a.some((x) => /Thử Luyện Tháp/.test(x)), a.map((x) => x.slice(0, 50)), 'mọi dòng là Đoạn Tinh Phủ · Thử Luyện Tháp');
+    });
+    await ca(SK, 'tab Sự Kiện: gõ "đoạn tinh phủ" không ra "Tĩnh Thất Hậu Viện", có sự kiện Thử Luyện Tháp', async () => {
+      const a = await tim('tce', 'tc-q', '#tc-list > details > summary', 'đoạn tinh phủ');
+      if (!a) return bo('không thấy ô tìm tab Sự Kiện');
+      return dk(!a.some((x) => /Tĩnh Thất Hậu Viện/.test(x)) && a.length <= 3, a.map((x) => x.slice(0, 40)), 'không có Tĩnh Thất Hậu Viện, <= 3 dòng');
+    });
+  }
+
   // ═══ TỰ ĐỘNG ═══
   const AUK = 'Tự động';
   await ca(AUK, 'auGiaiRange {giaiTu:2, giaiDen:4} = [2,4]', () => bang(T.auGiaiRange({ giaiTu: 2, giaiDen: 4 }), [2, 4]));
