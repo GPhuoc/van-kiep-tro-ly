@@ -28695,8 +28695,8 @@
   ]
  },
  {
-  "vi": "· pháp khí trong túi nuốt được: {0}",
-  "loai": "mau",
+  "vi": "pháp khí trong túi nuốt được:",
+  "loai": "co_dinh",
   "manh": [
    "250-7-17-4-thu-33-do-suc-doi-hinh-linh-thu-r"
   ]
@@ -52624,7 +52624,7 @@
   ]
  },
  {
-  "vi": "· {0} điểm/kiếp",
+  "vi": "{0} · {1} điểm/kiếp",
   "loai": "mau",
   "manh": [
    "390-auto-reroll-tu-chat-linh-can-the-chat"
