@@ -1,4 +1,12 @@
-# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.20.0)
+# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.20.1)
+
+## Bản 8.20.1 · Sửa điện thoại, tra cứu
+### Nâng cấp tính năng
+- **Tra cứu:** ô tìm ở Sự Kiện, Vật Phẩm, Quái Vật, Địa Danh, Thuật Ngữ ưu tiên khớp nguyên cụm và đúng dấu, hết ra kết quả lạc đề; tab Bí Cảnh có ô tìm theo tên nơi lẫn tên bí cảnh; gõ tên một bí cảnh ở Sự Kiện thì ra sự kiện của bí cảnh đó. Đã kiểm.
+
+### Sửa lỗi
+- **Điện thoại:** nút ✕ không còn bị đẩy ra ngoài màn hình (nút 🎓 và 📐 gom vào menu ⋯ khi màn hẹp), số bản không đè lên nút. Đã kiểm.
+- **Trong trận:** nút nổi ☯, thông báo nổi và thanh Săn tiếp không còn che nút Thoát thân / Auto / Đánh của game; hết trận nút ☯ về chỗ cũ. Đã kiểm.
 
 ## Bản 8.20.0 · Ủng hộ, Tìm toàn mod, Hé lộ Gọn
 ### Tính năng mới

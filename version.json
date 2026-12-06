@@ -1,31 +1,14 @@
 {
-  "version": "8.20.0",
+  "version": "8.20.1",
   "ngay": "06/12/2026",
-  "tep": "ban/8.20.0/main.js",
-  "kich_thuoc": 2835931,
-  "sha256": "2d2691ba9b72b9a67562e8047c0661146a9ceed073eb1b36bd582cffc1530cb1",
-  "moi": [
-    "<b>Ủng hộ:</b> tab con Ủng hộ ở Hệ Thống có QR (nút Lưu ảnh QR), nút Ủng hộ qua PayPal (dùng được ở nước ngoài; bản tiếng Anh/Trung đặt PayPal lên trước), nút Ủng hộ tác giả game mở bảng ủng hộ của chính game, mục Cảm ơn kèm link nhóm Facebook và Discord. Đã kiểm.",
-    "<b>Chế độ Tân thủ / Thành thạo:</b> nút 🌱/🎓 ở thanh trên; Tân thủ chỉ hiện các mục cần cho người mới, đổi lại trong Hệ Thống. Đã kiểm.",
-    "<b>Tự thu linh điền:</b> ô tích ở thẻ Linh điền (Kiếm Lời → Kiếm Linh Thạch), mặc định tắt; đứng ở động phủ có luống chín thì tự thu vào túi. Chưa kiểm.",
-    "<b>Hé lộ sự kiện · chế độ Gọn:</b> dòng gợi ý dưới lựa chọn chỉ giữ thưởng chắc chắn, cái hại, đối thủ mạnh và tỉ lệ thành dưới 50%. Đã kiểm.",
-    "<b>Tìm toàn mod:</b> nút 🔍 tìm được cả tên thẻ trong mọi mục (kể cả mục chưa mở), bấm là tới đúng thẻ; ô Tìm mục bên trái vẫn tìm mục. Đã kiểm.",
-    "<b>Mở lại game hỏi Săn tiếp:</b> đang chạy Auto Săn Yêu mà tải lại trang thì hiện thanh Săn tiếp / Thôi. Đã kiểm."
-  ],
+  "tep": "ban/8.20.1/main.js",
+  "kich_thuoc": 2845933,
+  "sha256": "044920d2610ee0ec2e1ecc4506cfd936c380f8eecb5a66f64db351d7caa3785a",
   "nang": [
-    "<b>Hé lộ sự kiện:</b> tên đồ tô màu theo phẩm; lựa chọn phải đánh trận nguy hiểm có chip đỏ khó thắng / tử địa; sự kiện gặp từ lần thứ 4 thu gọn thành một dòng, chạm để xem. Chưa kiểm.",
-    "<b>Auto:</b> nút ⏹ Tắt hết auto; Auto Săn Yêu chọn thứ tự uống đan chữa thương (nhỏ trước / lớn trước) và phẩm đan tối đa. Đã kiểm.",
-    "<b>Ngự Linh:</b> liệu tiến hóa còn thiếu có nút Tìm, nhảy sang Tìm & Săn Đồ với tên món điền sẵn. Đã kiểm.",
-    "<b>Hệ Thống:</b> chia tab con Cài đặt / Dữ liệu / Hướng dẫn / Ủng hộ cho dễ tìm. Đã kiểm.",
-    "<b>Nút nổi trên điện thoại:</b> nhỏ lại ở màn hẹp, tự mờ sau vài giây, kéo thả bám mép và nhớ vị trí. Đã kiểm.",
-    "<b>Đột Phá · trùng kết:</b> bảng trùng kết có cột Chạy thử ra và dấu ★ cho kết quả sẽ ra. Đã kiểm.",
-    "<b>Chuyển mục nhanh hơn:</b> bớt tính lại khi chuyển tab, đỡ giật trên save lớn. Đã kiểm.",
-    "<b>Bản tiếng Anh / Trung:</b> dịch thêm rất nhiều chỗ còn sót (Sự Kiện, Ngự Linh, Bản Mệnh, Auto Build, Auto Reroll, Đột Phá, Hướng build…); tên người và tên tông theo ngôn ngữ game; nhãn sự kiện có dấu đúng thay vì chữ không dấu. Đã kiểm.",
-    "<b>Chạy cùng mod khác:</b> một việc chạy ngầm lỗi liên tục thì chỉ việc đó tự tắt, tab Báo Lỗi ghi lại (kèm mod có thể gây lỗi) và có nút Bật lại. Đã kiểm.",
-    "<b>Theo bản game 06/12:</b> chip Luyện thử / Việc nghề hiện thêm số năm khi sự kiện có thời gian cố định. Chưa kiểm."
+    "<b>Tra cứu:</b> ô tìm ở Sự Kiện, Vật Phẩm, Quái Vật, Địa Danh, Thuật Ngữ ưu tiên khớp nguyên cụm và đúng dấu, hết ra kết quả lạc đề; tab Bí Cảnh có ô tìm theo tên nơi lẫn tên bí cảnh; gõ tên một bí cảnh ở Sự Kiện thì ra sự kiện của bí cảnh đó. Đã kiểm."
   ],
   "sua": [
-    "<b>Nút dạng link khó đọc:</b> chữ nút PayPal, Facebook, Discord không còn trùng màu nền. Chưa kiểm.",
-    "<b>Lời nhắc linh điền:</b> Hộp Tin ghi đúng tên mục Kiếm Linh Thạch → Linh điền. Chưa kiểm."
+    "<b>Điện thoại:</b> nút ✕ không còn bị đẩy ra ngoài màn hình (nút 🎓 và 📐 gom vào menu ⋯ khi màn hẹp), số bản không đè lên nút. Đã kiểm.",
+    "<b>Trong trận:</b> nút nổi ☯, thông báo nổi và thanh Săn tiếp không còn che nút Thoát thân / Auto / Đánh của game; hết trận nút ☯ về chỗ cũ. Đã kiểm."
   ]
 }

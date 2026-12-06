@@ -1,10 +1,10 @@
-/* Vạn Kiếp Tu Tiên Tool · Trợ Lý · Bản Mod 8.20.0
+/* Vạn Kiếp Tu Tiên Tool · Trợ Lý · Bản Mod 8.20.1
  * Viết bởi Minhndt3 và Shgphuoc cùng Kỹ Sư Claude. Mod cho Vạn Kiếp Tu Tiên (apiVersion 1): cài file .zip ở Cấu hình → Mods.
  * Toàn bộ phép tính gọi lõi game qua window.tuTien.core (tên hàm gốc, không dò regex). */
 (function () { // bọc để Nạp lại nhiều lần không báo khai báo trùng
 /* ── Bộ nạp bản tự cập nhật (8.1.0-thu.3): nếu trình duyệt đang giữ bản main.js mới hơn bản cài (lưu ở localStorage) thì chạy bản đó thay cho bản cài.
  * Lỗi / chạy hỏng 2 lần thì đánh dấu hỏng và quay về bản cài. Khóa: mod:van_kiep_tro_ly:cn_* (xem khối TỰ CẬP NHẬT trong ready). */
-const VKX_BAN_CAI = '8.20.0';
+const VKX_BAN_CAI = '8.20.1';
 function vkxSoBan(a, b) { // so X.Y.Z[-thu.N]: >0 nếu a mới hơn b; bản có đuôi -thu.N nhỏ hơn bản không đuôi cùng số
   const p = (v) => { const m = /^(\d+)\.(\d+)\.(\d+)(?:-thu\.(\d+))?/.exec(String(v || '')); return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1e9 : +m[4]] : [0, 0, 0, 0]; };
   const x = p(a), y = p(b);
@@ -150,7 +150,7 @@ function vkxNapBanMoi(tt, mod, chay) { // true = bộ nạp nhận việc chạy
 (window.tuTienMods ??= []).push({
   id: 'van_kiep_tro_ly',
   name: 'Vạn Kiếp Tu Tiên Tool · Trợ Lý',
-  version: '8.20.0',
+  version: '8.20.1',
   author: 'Minhndt3 · Shgphuoc · Kỹ Sư Claude',
   // Đồng tác giả: Minhndt3 & Shgphuoc (ngang hàng).
   apiVersion: 1,
@@ -165,7 +165,7 @@ function vkxNapBanMoi(tt, mod, chay) { // true = bộ nạp nhận việc chạy
     const vkxMoc = (n) => { try { const ms = Math.round(performance.now() - vkxT0); vkxMocL.push(n + " " + ms); if (n === "xong") console.info("[VKX] khởi động", ms + " ms", "(" + vkxMocL.join(" · ") + ")"); } catch (e) { /* bỏ qua */ } };
     try { (function (TT, MOD) { MOD = vkxGhiDk(MOD); // ghi danh sách đăng ký giao diện vào cn_dk (bộ nạp dùng để đăng ký trước)
   var gWin = window;
-  var TOOL_VER = '8.20.0';
+  var TOOL_VER = '8.20.1';
   if (gWin.__vkxMerged) {
     try { gWin.__vkxMerged.open(); } catch (e) {}
     // 8.7.1-thu.6: nạp lại mod không F5 mà số bản khác: bản cũ vẫn chạy (không tự dọn: nhiều listener), nhắc F5 thay vì lặng lẽ mở bản cũ
@@ -1228,6 +1228,58 @@ table.vk-t th { text-transform:none; letter-spacing:.2px; }
             fab.addEventListener('pointerup', end);
             fab.addEventListener('pointercancel', end);
             fab.addEventListener('click', function (e) { if (fab._dragged) { e.stopImmediatePropagation(); e.preventDefault(); fab._dragged = false; } }, true);
+        })();
+        /* ---- 8.20.1-thu.2: né trận. Đang trong trận (game hiện khung .hud-tran) thì nút ☯, báo nổi, thanh Săn tiếp, chip ghim không được che nút điều khiển
+           của game (Đánh / Tốc chiến / Thoát thân / Auto...). Nút ☯ dịch bằng thuộc tính `translate` (không đụng left/top/right/bottom đã lưu), hết trận trả lại chỗ cũ;
+           báo nổi chuyển lên mép trên; Săn tiếp và chip ghim ẩn trong trận. Đo bằng getBoundingClientRect của chính các nút trận. ---- */
+        (function () {
+            var NE_SEL = '.hud-tran button, .hud-tran label, .hud-tran input, .tran-thoat-pop button', M = 6;
+            var st = { tran: false, keo: false };
+            try {
+                var oc = document.getElementById('vkx-ne-css'); if (oc) oc.remove();
+                var cs = document.createElement('style'); cs.id = 'vkx-ne-css';
+                cs.textContent = '#vkx-toast.vkx-tt{bottom:auto !important;top:calc(8px + env(safe-area-inset-top,0px));transform:translate(-50%,-20px);transform-origin:50% 0}#vkx-toast.vkx-tt.on{transform:translate(-50%,0)}' +
+                    'body.vkx-trong-tran #vkx-santiep,body.vkx-trong-tran .vkx-pinchip{display:none !important}';
+                document.head.appendChild(cs);
+            } catch (e) { /* bỏ qua */ }
+            function trongTran() { var h = document.querySelector('.hud-tran'); return !!(h && h.getClientRects().length); }
+            function vuong(r, o, m) { return r.left < o.right + m && r.right > o.left - m && r.top < o.bottom + m && r.bottom > o.top - m; }
+            function hienTai() { var m = String(fab.style.translate || '').match(/-?[\d.]+/g) || []; return { dx: parseFloat(m[0]) || 0, dy: parseFloat(m[1]) || 0 }; } /* đọc thẳng từ style, không giữ biến riêng để khỏi lệch */
+            function dat(dx, dy) { fab.style.translate = (dx || dy) ? dx + 'px ' + dy + 'px' : ''; }
+            function tinh() {
+                var cu = hienTai(); if (!fab.getClientRects().length) { if (cu.dx || cu.dy) dat(0, 0); return; }
+                var r0 = fab.getBoundingClientRect(), b = { left: r0.left - cu.dx, right: r0.right - cu.dx, top: r0.top - cu.dy, bottom: r0.bottom - cu.dy };
+                var W = document.documentElement.clientWidth || window.innerWidth, H = window.innerHeight, obs = [];
+                Array.prototype.forEach.call(document.querySelectorAll(NE_SEL), function (e) { var q = e.getBoundingClientRect(); if (q.width > 0 && q.height > 0) obs.push(q); });
+                function ok(dx, dy) {
+                    var r = { left: b.left + dx, right: b.right + dx, top: b.top + dy, bottom: b.bottom + dy };
+                    if (r.left < 4 || r.top < 4 || r.right > W - 4 || r.bottom > H - 4) return false;
+                    for (var i = 0; i < obs.length; i++) if (vuong(r, obs[i], M)) return false;
+                    return true;
+                }
+                if (ok(0, 0)) { if (cu.dx || cu.dy) dat(0, 0); return; }
+                var c = [], i;
+                for (i = 0; i < obs.length; i++) { var o = obs[i]; c.push([0, o.top - M - b.bottom], [0, o.bottom + M - b.top], [o.left - M - b.right, 0], [o.right + M - b.left, 0]); }
+                var best = null, bs = 1e9;
+                for (i = 0; i < c.length; i++) { var s = Math.abs(c[i][0]) * 1.5 + Math.abs(c[i][1]); if (s < bs && ok(c[i][0], c[i][1])) { bs = s; best = c[i]; } }
+                if (!best) best = [W - 12 - b.left, 0]; /* hết chỗ: thu còn mép phải */
+                if (Math.abs(best[0] - cu.dx) > 0.5 || Math.abs(best[1] - cu.dy) > 0.5) dat(Math.round(best[0]), Math.round(best[1]));
+            }
+            function chay() {
+                var t = false; try { t = trongTran(); } catch (e) { t = false; }
+                if (t !== st.tran) {
+                    st.tran = t;
+                    try { document.body.classList.toggle('vkx-trong-tran', t); toastEl.classList.toggle('vkx-tt', t); } catch (e) { /* bỏ qua */ }
+                    if (!t) dat(0, 0);
+                }
+                if (t && !st.keo) { try { tinh(); } catch (e) { /* bỏ qua */ } }
+            }
+            fab.addEventListener('pointerdown', function () { st.keo = true; dat(0, 0); }, true);
+            var xong = function () { st.keo = false; setTimeout(chay, 80); };
+            fab.addEventListener('pointerup', xong); fab.addEventListener('pointercancel', xong);
+            window.addEventListener('resize', function () { setTimeout(chay, 60); });
+            setInterval(chay, 400);
+            api.neTran = chay;
         })();
         win.querySelector('#vkx-theme').onclick = function () {
             themeIdx = (themeIdx + 1) % THEMES.length;
@@ -4620,19 +4672,20 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       // Điện thoại / cửa sổ hẹp: gom ⟳ và ? vào nút ⋯ cho thanh trên đỡ chật (máy tính vẫn thấy từng nút).
       if (lg && lg.parentNode && !UI.win.querySelector('#vkx-more')) {
         const stM = document.createElement('style'); stM.id = 'vkx-more-css';
-        stM.textContent = '#vkx-win .vkx-hd{gap:4px}#vkx-win:not(.vkx-wide) .vkx-ttl{flex:1 1 0;min-width:0}#vkx-win .vkx-ver{white-space:nowrap;flex:0 0 auto}'
-          + '#vkx-win:not(.vkx-wide) #vkx-cn,#vkx-win:not(.vkx-wide) #vkx-help,#vkx-win:not(.vkx-wide) #vkx-tach{display:none}#vkx-win.vkx-wide #vkx-more,#vkx-win.vkx-wide #vkx-mnu{display:none!important}'
+        stM.textContent = '#vkx-win .vkx-hd{gap:4px}#vkx-win:not(.vkx-wide) .vkx-ttl{flex:1 1 0;min-width:0}#vkx-win .vkx-ver{white-space:nowrap;flex:0 0 auto}#vkx-win .vkx-hd{min-width:0;box-sizing:border-box}#vkx-win:not(.vkx-wide) .vkx-ttl{overflow:hidden}'
+          + '#vkx-win .vkx-hd>.vkx-ib:not(#vkx-close){flex:0 1 auto;min-width:0;overflow:hidden}#vkx-win .vkx-hd>#vkx-close{flex:0 0 auto;margin-left:auto;order:99}'
+          + '#vkx-win:not(.vkx-wide) #vkx-cn,#vkx-win:not(.vkx-wide) #vkx-help,#vkx-win:not(.vkx-wide) #vkx-tach,#vkx-win:not(.vkx-wide) #vkx-che,#vkx-win:not(.vkx-wide) #vkx-zoom{display:none}#vkx-win.vkx-wide #vkx-more,#vkx-win.vkx-wide #vkx-mnu{display:none!important}'
           + '#vkx-mnu{display:none;position:absolute;top:56px;right:10px;z-index:70;min-width:190px;padding:6px;border-radius:12px;background:var(--bg2,#111b18);border:1px solid var(--line,#233832);box-shadow:0 10px 30px rgba(0,0,0,.45)}'
           + '#vkx-mnu.on{display:block}#vkx-mnu button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--txt,#e7f1ec);font-size:14px;padding:11px 12px;border-radius:9px;cursor:pointer;position:relative}#vkx-mnu button:hover{background:var(--hi,#16231f)}';
         const ost = document.getElementById('vkx-more-css'); if (ost) ost.remove(); document.head.appendChild(stM);
         const mb = document.createElement('button'); mb.className = 'vkx-ib'; mb.id = 'vkx-more'; mb.title = 'Thêm'; mb.setAttribute('aria-label', 'Thêm'); mb.textContent = '⋯';
-        const mnu = document.createElement('div'); mnu.id = 'vkx-mnu'; let mnTach = null;
-        [['⟳  Cập nhật', '#vkx-cn'], ['?  Mục này làm gì', '#vkx-help'], ['⧉  Tách ra cửa sổ riêng', '#vkx-tach'], ['🐞  Báo lỗi', '']].forEach((m) => {
-          const b = document.createElement('button'); b.textContent = m[0]; if (m[1] === '#vkx-tach') { b.className = 'vkx-mt'; mnTach = b; }
+        const mnu = document.createElement('div'); mnu.id = 'vkx-mnu'; let mnTach = null, mnChe = null;
+        [['⟳  Cập nhật', '#vkx-cn'], ['?  Mục này làm gì', '#vkx-help'], ['🎓  Chế độ Tân thủ / Thành thạo', '#vkx-che'], ['📐  Cỡ giao diện', '#vkx-zoom'], ['⧉  Tách ra cửa sổ riêng', '#vkx-tach'], ['🐞  Báo lỗi', '']].forEach((m) => {
+          const b = document.createElement('button'); b.textContent = m[0]; if (m[1] === '#vkx-tach') { b.className = 'vkx-mt'; mnTach = b; } if (m[1] === '#vkx-che') mnChe = b;
           b.onclick = (e) => { e.stopPropagation(); mnu.classList.remove('on'); if (!m[1]) { blMo(); return; } const o = UI.win.querySelector(m[1]); if (o) o.click(); };
           mnu.appendChild(b);
         });
-        mb.onclick = (e) => { e.stopPropagation(); if (mnTach) mnTach.textContent = UI.tach ? '⧉  Gắn lại vào trang game' : '⧉  Tách ra cửa sổ riêng'; mnu.classList.toggle('on'); };
+        mb.onclick = (e) => { e.stopPropagation(); try { const cb = UI.win.querySelector('#vkx-che'); if (mnChe && cb) mnChe.textContent = cb.textContent === '🌱' ? '🌱  Đang Tân thủ · bấm để chuyển Thành thạo' : '🎓  Đang Thành thạo · bấm để chuyển Tân thủ'; } catch (e2) { /* bỏ qua */ } if (mnTach) mnTach.textContent = UI.tach ? '⧉  Gắn lại vào trang game' : '⧉  Tách ra cửa sổ riêng'; mnu.classList.toggle('on'); };
         lg.parentNode.insertBefore(mb, lg);
         UI.win.appendChild(mnu);
         const dongMnu = (e) => { if (mnu.classList.contains('on') && !mnu.contains(e.target) && e.target !== mb) mnu.classList.remove('on'); };
@@ -10585,8 +10638,8 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       f.loai = $('dd-loai').value; f.qg = $('dd-qg').value; f.cl = $('dd-cl').value; f.sort = $('dd-st').value || 'gan';
       f.he = $('dd-he')?.value || ''; f.phai = $('dd-phai')?.value || '';
       let cur = 0; try { cur = W.tho(run.viTri); } catch (e) { cur = 0; }
-      const knownSet = new Set(run.daKhamPha || []), q = fold(f.q).trim(), toks = q.split(/\s+/).filter(Boolean);
-      const res = [];
+      const knownSet = new Set(run.daKhamPha || []), Q = vkxQ(f.q), q = Q.q, toks = Q.toks;
+      let res = [];
       let nha = []; try { nha = ddNhaToc(c); } catch (e) { console.error(e); nha = []; }
       for (const x of X.list.concat(nha)) {
         if (f.loai && x.loai !== f.loai && !(x.gt && f.loai === 'gia_toc')) continue;
@@ -10603,6 +10656,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       if (f.sort === 'ten') res.sort((a, b) => a.name.localeCompare(b.name, 'vi'));
       else res.sort((a, b) => a.d - b.d || a.name.localeCompare(b.name, 'vi'));
       if (toks.length) res.sort((a, b) => (b.key.startsWith(q) ? 1 : 0) - (a.key.startsWith(q) ? 1 : 0));
+      res = vkxCum(res, Q, (x) => x.key, null, (x) => x.name, null); // thu.4: ưu tiên khớp nguyên cụm / đúng dấu
       if (f.focus) { const i = res.findIndex((x) => x.id === f.focus); if (i > 0) res.unshift(res.splice(i, 1)[0]); }
       shown = res.slice(0, f.n);
       let hereName = run.viTri; try { hereName = W.info(run.viTri).ten || run.viTri; } catch (e) { /* giữ mã */ }
@@ -11118,7 +11172,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
   // Chỉ đọc: chuyến đang đi (game.realmTripView + realm_trip/index), bí cảnh trên bản đồ (world/noi.secretRealmWindow...), Triều Khư (run.theGioi.dangDien),
   // cẩm nang từng khuôn (content.realmTemplates). Thiếu hàm nào thì bỏ dòng đó, không báo lỗi. Đi Đến dùng lại nutDiDen (delegation sẵn trên UI.win).
   const TBC_LK = 'vkx_tbc';
-  const TBC = { loc: null };
+  const TBC = { loc: null, q: '' };
   const tbcLoc = () => { if (!TBC.loc) { let o = {}; try { o = JSON.parse(localStorage.getItem(TBC_LK) || '{}') || {}; } catch (e) { o = {}; } TBC.loc = Object.assign({ hop: 1 }, o); } return TBC.loc; };
   const tbcLuu = () => { try { localStorage.setItem(TBC_LK, JSON.stringify(TBC.loc)); } catch (e) { /* bỏ qua */ } };
   const TBC_LUAT = { phong_tui: 'Phong ấn túi đồ', khi_khong_hoi: 'Khí không hồi', ep_canh_gioi: 'Cảnh giới bị ép' };
@@ -11255,10 +11309,14 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     const hop = ds.filter((r) => !r.lock), dangMo = hop.filter((r) => r.mo && !r.daVao);
     let rows = loc.hop ? hop : ds;
     const hang = (r) => (r.mo && !r.lock && !r.daVao && !r.muon ? 0 : r.mo && !r.daVao ? 1 : 2);
+    // thu.4: ô tìm theo tên nơi (Đoạn Tinh Phủ) hoặc tên bí cảnh (Thử Luyện Tháp); nguyên cụm trước, rời từ chỉ khi không có nguyên cụm
+    const Qb = vkxQ(TBC.q), kb = (r) => fold(r.ten + ' ' + (r.def ? cleanTxt(r.def.ten || r.def.id) : ''));
+    const nBc = rows.length;
+    if (Qb.q) { rows = rows.filter((r) => Qb.toks.every((tk) => kb(r).includes(tk))); rows = vkxCum(rows, Qb, kb, null, (r) => r.ten + ' ' + (r.def ? cleanTxt(r.def.ten || r.def.id) : ''), null); }
     rows = rows.slice().sort((a, b) => hang(a) - hang(b) || (Number.isFinite(a.y) ? a.y : 1e9) - (Number.isFinite(b.y) ? b.y : 1e9) || (a.w.opensAt - b.w.opensAt));
     let h = `<div style="font-weight:700;margin-bottom:4px"><span class="${dangMo.length ? 'vk-ok' : ''}">${dangMo.length}</span> bí cảnh hợp tu vi đang mở</div>
       <label style="display:flex;gap:6px;align-items:center;font-size:13px;margin-bottom:6px;cursor:pointer"><input type="checkbox" id="tbc-hop"${loc.hop ? ' checked' : ''}> Chỉ bí cảnh hợp tu vi</label>`;
-    if (!rows.length) return h + '<div class="vk-mu">Không có bí cảnh nào để hiện' + (loc.hop && ds.length ? ' (tắt ô lọc để xem cả bí cảnh chưa vào được)' : '') + '.</div>';
+    if (!rows.length) return h + (Qb.q && nBc ? '<div class="vk-mu">Không có bí cảnh nào khớp ô tìm.</div>' : '<div class="vk-mu">Không có bí cảnh nào để hiện' + (loc.hop && ds.length ? ' (tắt ô lọc để xem cả bí cảnh chưa vào được)' : '') + '.</div>');
     const T = (r) => {
       let tt;
       if (r.daVao) tt = `<span class="vk-mu">đã vào kỳ này, mở lại sau ~${num(Math.max(0, r.w.opensAt + r.w.period - nam))} năm</span>`;
@@ -11342,16 +11400,20 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     const c = ctx(); let h = '';
     try { h += tbcTrongHtml(c); } catch (e) { console.warn('[VKX tbc trong]', e); }
     let ds = []; try { ds = tbcDs(c); } catch (e) { console.warn('[VKX tbc ds]', e); }
-    h += `<div class="vk-card"><h3>Bí Cảnh Trên Bản Đồ</h3>${tbcDsHtml(c, ds)}</div>`;
+    h += `<div class="vk-card"><h3>Bí Cảnh Trên Bản Đồ</h3><input id="tbc-q" class="vk-in" type="text" placeholder="Tìm theo tên nơi hoặc tên bí cảnh…" value="${esc(TBC.q)}" style="width:100%;margin-bottom:6px"><div id="tbc-ds">${tbcDsHtml(c, ds)}</div></div>`;
     try { h += tbcDaiHtml(c); } catch (e) { console.warn('[VKX tbc dai]', e); }
     try { h += tbcCamNangHtml(); } catch (e) { console.warn('[VKX tbc cam nang]', e); }
     body.innerHTML = h;
-    const hop = body.querySelector('#tbc-hop'); if (hop) hop.onchange = () => { tbcLoc().hop = hop.checked ? 1 : 0; tbcLuu(); render(); };
-    body.querySelectorAll('.tbc-chi').forEach((b) => { b.onclick = () => {
-      const box = body.querySelector('#vk-guide'), slot = b.dataset.slot;
-      if (TBC.guide === slot) { TBC.guide = ''; if (box) box.innerHTML = ''; return; }
-      TBC.guide = slot; bdShowGuide(body, slot);
-    }; });
+    const gan = () => {
+      const hop = body.querySelector('#tbc-hop'); if (hop) hop.onchange = () => { tbcLoc().hop = hop.checked ? 1 : 0; tbcLuu(); render(); };
+      body.querySelectorAll('.tbc-chi').forEach((b) => { b.onclick = () => {
+        const box = body.querySelector('#vk-guide'), slot = b.dataset.slot;
+        if (TBC.guide === slot) { TBC.guide = ''; if (box) box.innerHTML = ''; return; }
+        TBC.guide = slot; bdShowGuide(body, slot);
+      }; });
+    };
+    gan();
+    { const qi = body.querySelector('#tbc-q'), vung = body.querySelector('#tbc-ds'); if (qi && vung) qi.oninput = () => { TBC.q = qi.value; TBC.guide = ''; vung.innerHTML = tbcDsHtml(c, ds); gan(); }; }
   }
   // vẽ lại tab khi vào / ra bí cảnh lúc đang mở tab (sự kiện mod của game)
   try {
@@ -11432,8 +11494,9 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     return out;
   }
   function ttnKq(box, ds) {
-    const q = fold(TTN.q).trim();
+    const Q = vkxQ(TTN.q), q = Q.q;
     let r = ds.filter((x) => (TTN.loai === 'all' || x.k === TTN.loai) && (!q || fold(x.ten + ' ' + x.nd + ' ' + x.phu).includes(q)));
+    r = vkxCum(r, Q, (x) => fold(x.ten), (x) => fold(x.nd + ' ' + x.phu), (x) => x.ten, (x) => x.nd);
     const tong = r.length; r = r.slice(0, 80);
     box.innerHTML = `<div class="vk-mu" style="font-size:12px;margin-bottom:4px">${tong} mục${tong > 80 ? ' (hiện 80 đầu, gõ thêm để thu hẹp)' : ''}</div>` + (r.length ? r.map((x) => `<div style="padding:5px 0;border-top:1px solid var(--line)"><b>${esc(x.ten)}</b> <span class="vk-mu" style="font-size:12px">${x.k === 'tn' ? 'thuật ngữ' : 'truyền thuyết · ' + esc(x.lop) + (x.nhom ? ' · ' + esc(x.nhom.replace(/_/g, ' ')) : '')}</span>${x.da ? ' <span class="vk-ok" style="font-size:12px">đã tìm được</span>' : ''}<div style="font-size:13px">${esc(x.nd)}</div></div>`).join('') : '<div class="vk-mu">Không có mục nào khớp.</div>');
   }
@@ -16441,21 +16504,47 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     }
     return x.full;
   }
+  // 8.20.1-thu.4: khớp ô tìm của các tab tra cứu. Cụm gõ nhiều từ thì ưu tiên KHỚP NGUYÊN CỤM (sau fold): nguyên cụm ở tên xếp đầu,
+  // rồi ở nội dung; khớp rời từng từ chỉ còn khi không có kết quả nguyên cụm nào, và từ rời thì phải cùng nằm ở tên/id, hoặc cả cụm liền ở nội dung (không trộn tên với nội dung).
+  // Gõ có dấu thì so có dấu trước (gõ "đoạn" ưu tiên "đoạn" hơn "đoàn").
+  function vkxQ(raw) {
+    const q = fold(raw).trim(), rq = String(raw || '').normalize('NFC').toLowerCase().trim().replace(/\s+/g, ' ');
+    return { q, toks: q.split(/\s+/).filter(Boolean), rq, dau: rq !== q };
+  }
+  // res: kết quả đã qua lọc rời từ (giữ thứ tự cũ); keyF/ndF: chuỗi đã fold của tên / nội dung (ndF có thể null); rawF/rawNdF: chữ gốc có dấu (có thể null)
+  function vkxCum(res, Q, keyF, ndF, rawF, rawNdF) {
+    if (!res.length || (!Q.dau && Q.toks.length < 2)) return res;
+    const lw = (s) => String(s || '').normalize('NFC').toLowerCase();
+    const tier = (x) => {
+      if (Q.dau && rawF && lw(rawF(x)).includes(Q.rq)) return 0;
+      if (Q.dau && rawNdF && lw(rawNdF(x)).includes(Q.rq)) return 1;
+      if (keyF(x).includes(Q.q)) return 2;
+      if (ndF && ndF(x).includes(Q.q)) return 3;
+      return 4;
+    };
+    let t = res.map((x, i) => ({ x, t: tier(x), i }));
+    if (Q.toks.length >= 2) {
+      const m = Math.min(...t.map((o) => o.t));
+      if (m < 4) t = t.filter((o) => (m <= 1 ? o.t <= 1 : o.t < 4));
+    }
+    return t.sort((a, b) => a.t - b.t || a.i - b.i).map((o) => o.x);
+  }
   function tcSearch(list, f, isV, accept) {
-    const q = fold(f.q).trim(), toks = q.split(/\s+/).filter(Boolean), out = [];
+    const Q = vkxQ(f.q), q = Q.q, toks = Q.toks, out = [];
     for (const x of list) {
       if (!accept(x)) continue;
       let sc = 0;
       if (toks.length) {
-        let ok = true;
-        for (const t of toks) { if (x.key.includes(t)) sc += x.key.startsWith(t) ? 3 : 2; else if (f.desc && tcFullKey(x, isV).includes(t)) sc += 1; else { ok = false; break; } }
+        let ok = true, nd = null;
+        for (const t of toks) { if (x.key.includes(t)) sc += x.key.startsWith(t) ? 3 : 2; else if (f.desc && tcFullKey(x, isV).includes(t)) { sc += 1; (nd || (nd = [])).push(t); } else { ok = false; break; } }
         if (!ok) continue;
+        if (toks.length > 1 && nd && (nd.length < toks.length || !tcFullKey(x, isV).includes(q))) continue; // thu.4: rời từ thì cả cụm ở tên, hoặc cả cụm liền ở mô tả; không trộn tên với mô tả
         if (x.nameKey === q) sc += 10;
       }
       out.push([x, sc]);
     }
     out.sort((a, b) => b[1] - a[1] || a[0].ord - b[0].ord);
-    return out.map((o) => o[0]);
+    return vkxCum(out.map((o) => o[0]), Q, (x) => x.key, f.desc ? (x) => tcFullKey(x, isV) : null, (x) => x.name, null);
   }
   function tcGo(k, id) {
     if (k === 'e') { skMo(id); return; }
@@ -17621,8 +17710,11 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     return h;
   }
   function skLoc(X, f) {
-    const toks = fold(f.q).trim().split(/\s+/).filter(Boolean), out = [];
+    const Q = vkxQ(f.q), toks = Q.toks, out = [], lienNoi = [];
     let vatIds = null, T = null;
+    // thu.4: gõ tên một bí cảnh cụ thể (vd Đoạn Tinh Phủ) thì ra luôn sự kiện loại bí cảnh của nơi đó (def.id của secretRealmType trùng id sự kiện)
+    let noiEv = null;
+    if (toks.length) { try { noiEv = new Map(); for (const r of tbcDs(ctx())) { if (r.def && r.def.id && fold(r.ten).includes(Q.q)) noiEv.set(r.def.id, r.ten); } if (!noiEv.size) noiEv = null; } catch (e) { noiEv = null; } }
     if (f.vat && fold(f.vat).trim()) { T = tcBuild(); const k = fold(f.vat).trim(); vatIds = T.items.filter((x) => x.nameKey === k || x.key.includes(k)).slice(0, 40).map((x) => x.id); }
     const cg0 = skCgNow(), hop = f.hop && !toks.length && cg0 !== null;
     for (const a of X.list) {
@@ -17642,15 +17734,18 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       if (f.nhom.length && (f.du ? !f.nhom.every((n) => a.nhomTot.has(n)) : !f.nhom.some((n) => a.nhomTot.has(n)))) continue;
       if (vatIds && !vatIds.some((id) => { const m = T.evItem.get(id); return m && m.has(a.id); })) continue;
       let sc = 0, nd = '';
+      if (toks.length && noiEv && noiEv.has(a.id)) { lienNoi.push({ a, sc: 100, nd: '', noi: noiEv.get(a.id) }); continue; }
       if (toks.length) {
+        const ndT = [];
         for (const t of toks) {
           if (f.ten && a.kTen.includes(t)) sc += a.kTen.startsWith(t) ? 4 : 3;
           else if (a.kId && a.kId.includes(t)) sc += 2;
           else if (a.kAn && a.kAn.includes(t)) sc += 2;
-          else if (f.nd && a.kNd.includes(t)) { sc += 1; if (!nd) nd = t; }
+          else if (f.nd && a.kNd.includes(t)) { sc += 1; ndT.push(t); if (!nd) nd = t; }
           else { sc = -1; break; }
         }
         if (sc < 0) continue;
+        if (toks.length > 1 && ndT.length && (ndT.length < toks.length || !a.kNd.includes(Q.q))) continue; // thu.4: rời từ thì cả cụm ở tên/id, hoặc cả cụm liền ở nội dung; không trộn tên với nội dung
         if (a.kTen === toks.join(' ')) sc += 10;
       }
       out.push({ a, sc, nd });
@@ -17659,7 +17754,9 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     if (f.sort === 'diem') { try { const c = ctx(); dmOf = (a) => { c.enc = { id: a.id, slot: c.run.viTri, vars: {}, nodeFlags: {} }; c.noi = c.run.viTri; return skDiem(a, c).d; }; for (const o of out) o.d = dmOf(o.a); } catch (e) { dmOf = null; } }
     const so = { ten: (x, y) => x.a.ten.localeCompare(y.a.ten, 'vi'), weight: (x, y) => (y.a.weight ?? 1) - (x.a.weight ?? 1), cg: (x, y) => ((x.a.cg ? x.a.cg[0] : 0) - (y.a.cg ? y.a.cg[0] : 0)), diem: (x, y) => (y.d || 0) - (x.d || 0) }[f.sort] || ((x, y) => 0);
     out.sort((x, y) => y.sc - x.sc || so(x, y) || x.a.ten.localeCompare(y.a.ten, 'vi'));
-    return out;
+    const kq = vkxCum(out, Q, (o) => o.a.kTen + ' ' + o.a.kId, (o) => o.a.kNd, (o) => o.a.ten, (o) => o.a.tx);
+    if (Q.toks.length > 1) for (const o of kq) if (!o.nd && o.a.kNd.includes(Q.q) && !o.a.kTen.includes(Q.q)) o.nd = Q.q;
+    return lienNoi.concat(kq);
   }
   function skMo(id) {
     let a; try { a = skIndex().byId.get(id); } catch (e) { return; }
@@ -17862,7 +17959,7 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
       $('tc-cnt').textContent = `${res.length} / ${X.list.length} sự kiện trong dữ liệu game hiện tại.` + (f.hop && !fold(f.q).trim() && skCgNow() !== null ? ' (đang lọc theo cảnh giới của bạn)' : '');
       $('tc-list').innerHTML = shown.map((o, i) => {
         const a = o.a, ico = [...a.nhomTot].filter((n) => SK_NHOM_ICO[n]).map((n) => SK_NHOM_ICO[n]).join('') + (a.coTran ? '⚔' : '');
-        const meta = [SK_KIND[a.kind] || a.kind, a.noi.map(tcNoi).join('/'), a.cg ? tcRng(a.cg) : '', a.mot ? 'chọn một' : '', a.weight !== undefined ? 'hay gặp ' + a.weight : '', o.d !== undefined ? '≈ ' + Math.round(o.d) + ' điểm' : ''].filter(Boolean).join(' · ');
+        const meta = [SK_KIND[a.kind] || a.kind, o.noi ? 'loại bí cảnh của ' + o.noi : '', a.noi.map(tcNoi).join('/'), a.cg ? tcRng(a.cg) : '', a.mot ? 'chọn một' : '', a.weight !== undefined ? 'hay gặp ' + a.weight : '', o.d !== undefined ? '≈ ' + Math.round(o.d) + ' điểm' : ''].filter(Boolean).join(' · ');
         let sn = '';
         if (o.nd) { const t = a.tx.normalize('NFC'), ft = fold(t), p = ft.length === t.length ? ft.indexOf(o.nd) : -1; if (p >= 0) sn = `<div class="vk-mu" style="font-size:11px;margin-top:2px">khớp nội dung: …${esc(t.slice(Math.max(0, p - 30), p + 70))}…</div>`; }
         return `<details class="vk-card tc-card" style="--tq:${SK_KCOL[a.kind] || '#6b7280'}" data-i="${i}" ${f.focus === a.id ? 'open' : ''}><summary><span class="tc-q tx">${esc(a.kind === 'bi_canh' ? 'BC' : a.kind === 'chien_dau' ? 'ĐÁNH' : 'SK')}</span><span class="tc-nm"><b>${esc(a.ten)}</b>${skAnHuyHieu(a)}${qtSao(a.id)}<small>${esc(meta)} ${ico}</small>${sn}</span></summary><div class="tc-bd"></div></details>`;
@@ -25495,7 +25592,16 @@ const KM_NG_K = 0.03;   // 8.3.1-thu.2: phạt điểm nghịch (khi không Ma t
     var HINT = 'Bản Mod chạy trong game, chỉ gồm phần Trợ Lý; số bản của Trợ Lý (Bản 2.x) được đánh riêng, độc lập với số Phiên Bản của Tool.';
 
     var LOG = [
-            { t: 'Phiên Bản 8.20.0 · Bản Mod', d: '06/12/2026', now: true,
+            { t: 'Phiên Bản 8.20.1 · Bản Mod', d: '06/12/2026', now: true,
+            nang: [
+                '<b>Tra cứu:</b> ô tìm ở Sự Kiện, Vật Phẩm, Quái Vật, Địa Danh, Thuật Ngữ ưu tiên khớp nguyên cụm và đúng dấu, hết ra kết quả lạc đề; tab Bí Cảnh có ô tìm theo tên nơi lẫn tên bí cảnh; gõ tên một bí cảnh ở Sự Kiện thì ra sự kiện của bí cảnh đó. Đã kiểm.'
+            ],
+            sua: [
+                '<b>Điện thoại:</b> nút ✕ không còn bị đẩy ra ngoài màn hình (nút 🎓 và 📐 gom vào menu ⋯ khi màn hẹp), số bản không đè lên nút. Đã kiểm.',
+                '<b>Trong trận:</b> nút nổi ☯, thông báo nổi và thanh Săn tiếp không còn che nút Thoát thân / Auto / Đánh của game; hết trận nút ☯ về chỗ cũ. Đã kiểm.'
+            ]
+            },
+            { t: 'Phiên Bản 8.20.0 · Bản Mod', d: '06/12/2026', now: false,
             moi: [
                 '<b>Ủng hộ:</b> tab con Ủng hộ ở Hệ Thống có QR (nút Lưu ảnh QR), nút Ủng hộ qua PayPal (dùng được ở nước ngoài; bản tiếng Anh/Trung đặt PayPal lên trước), nút Ủng hộ tác giả game mở bảng ủng hộ của chính game, mục Cảm ơn kèm link nhóm Facebook và Discord. Đã kiểm.',
                 '<b>Chế độ Tân thủ / Thành thạo:</b> nút 🌱/🎓 ở thanh trên; Tân thủ chỉ hiện các mục cần cho người mới, đổi lại trong Hệ Thống. Đã kiểm.',
