@@ -37704,14 +37704,6 @@
   "ascii": true
  },
  {
-  "vi": "Mini game",
-  "loai": "co_dinh",
-  "manh": [
-   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
-  ],
-  "ascii": true
- },
- {
   "vi": "Song tu",
   "loai": "co_dinh",
   "manh": [
@@ -41242,15 +41234,14 @@
   ]
  },
  {
-  "vi": "bậc {0}",
+  "vi": "nghề {0}",
   "loai": "mau",
   "manh": [
-   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha",
-   "410-tim-san-do-nhom-tu-dong"
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
   ]
  },
  {
-  "vi": "nghề {0}{1}",
+  "vi": "nghề {0} bậc {1}",
   "loai": "mau",
   "manh": [
    "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
@@ -57720,6 +57711,13 @@
  {
   "vi": "Sẽ Mua Được Thêm",
   "loai": "co_dinh",
+  "manh": [
+   "410-tim-san-do-nhom-tu-dong"
+  ]
+ },
+ {
+  "vi": "bậc {0}",
+  "loai": "mau",
   "manh": [
    "410-tim-san-do-nhom-tu-dong"
   ]
