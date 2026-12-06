@@ -41074,27 +41074,6 @@
   ]
  },
  {
-  "vi": "trả 2% thọ nguyên",
-  "loai": "co_dinh",
-  "manh": [
-   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
-  ]
- },
- {
-  "vi": "trả 3% thọ nguyên",
-  "loai": "co_dinh",
-  "manh": [
-   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
-  ]
- },
- {
-  "vi": "trả 5% thọ nguyên",
-  "loai": "co_dinh",
-  "manh": [
-   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
-  ]
- },
- {
   "vi": "lấy dị bảo {0}",
   "loai": "mau",
   "manh": [
@@ -43924,6 +43903,13 @@
  {
   "vi": "Việc riêng bí cảnh",
   "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "trả {0}% thọ nguyên",
+  "loai": "mau",
   "manh": [
    "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
   ]
