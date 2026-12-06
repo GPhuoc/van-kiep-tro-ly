@@ -33507,7 +33507,8 @@
   "vi": "đại tông môn",
   "loai": "co_dinh",
   "manh": [
-   "280-ban-7-4-0-kiem-tra-luoi-kinh-mach"
+   "280-ban-7-4-0-kiem-tra-luoi-kinh-mach",
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
   ]
  },
  {
@@ -39503,8 +39504,8 @@
   ]
  },
  {
-  "vi": "# có từ không đoán được, giữ không dấu",
-  "loai": "co_dinh",
+  "vi": "{0} # có từ không chắc, giữ id thô",
+  "loai": "mau",
   "manh": [
    "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
   ]
@@ -40590,6 +40591,272 @@
  },
  {
   "vi": "đệ tử nhân mạch",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "luyện thành",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "luyện ra phẩm thượng",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "luyện ra phẩm hạ",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "luyện hỏng",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "hỏng lò",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "tính cách NPC",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "lợi dụng",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "không nhận",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "có dụng cụ",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "sư phụ giảng luyện bảo",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "sư phụ giảng luyện đan",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "sư phụ giảng ngộ tính",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "Trảm Ma khách",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "Trảm Ma chân nhân",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "trảm tâm ma",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "giữ đài",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "người giữ đài",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "hỏi cách thu",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "tầng thế lực tà",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "Thanh Vân",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "xuống núi chuộc được",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "xuống núi được",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "bùa trừ tà",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "đỉnh núi",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "khe núi",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "hành lang gia tộc",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "từ đường gia tộc",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "lên lão tổ được",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "luyện chế được",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "tiến cử được",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "tiền tiêu",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "tiền viện",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "trận Chu Thiên Tụ Linh",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "trận Ngũ Hành Tụ Linh",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "truyền nghề",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "Vạn Yêu Phiên",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "xâm phạm",
+  "loai": "co_dinh",
+  "manh": [
+   "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
+  ]
+ },
+ {
+  "vi": "đã chọn lữ khách",
   "loai": "co_dinh",
   "manh": [
    "310-7-17-4-thu-49-loc-vat-pham-theo-pham-cha"
