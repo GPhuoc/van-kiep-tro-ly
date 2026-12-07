@@ -1,4 +1,36 @@
-# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.20.1)
+# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.22.0)
+
+## Bản 8.22.0 · Thiên Bảng, Tìm NPC, Nhân Mạch
+### Tính năng mới
+- **Thiên Bảng (Nhân Mạch):** xếp hạng mọi tu sĩ còn sống trong kiếp, kể cả người chưa gặp; cho biết hạng của bạn trên toàn giới và trong cùng cảnh giới. Xếp theo cảnh giới rồi tiểu cảnh như game so sức, cùng tiểu cảnh thì đồng hạng (không bịa thứ tự); có bảng phân bố cảnh giới và lọc theo cảnh giới. Đã kiểm.
+- **Tìm NPC (Tra Cứu):** tìm mọi NPC trong kiếp theo tên, danh xưng hoặc thế lực (không cần dấu), kể cả người chưa gặp và người đã mất; xem nơi đang ở, cách bao lâu, nút Đi Đến và Xem nơi này. Đã kiểm.
+- **Nhân vật chí (Nhân Mạch):** người cố định (thiên kiêu, sư môn, người theo qua các kiếp) có mục Nhân vật chí: điều đã biết, kiếp này, kiếp trước; thêm thẻ Nhân Vật Chí liệt kê tất cả. Chưa kiểm.
+- **Các Cảnh Giới (Đột Phá & Thọ):** thẻ giải thích đại cảnh, tiểu cảnh, Đại viên mãn; mỗi cảnh giới có tu vi cần, thọ, sức so với phàm nhân, tỉ lệ đột phá; dòng của bạn nổi lên. Chưa kiểm.
+
+### Nâng cấp tính năng
+- **Nhân Mạch:** danh sách chia khối gập theo quan hệ (Đạo lữ, Đồ đệ, Bằng hữu…) hoặc theo thế lực (Tán tu cuối), mỗi khối có số người và nút Xem thêm riêng. Chưa kiểm.
+- **Thiên Kiêu Bảng:** hạng 1–3 thành bục, các hạng sau xếp lưới như game; bảng giả định có ▲/▼ đổi hạng; thêm thẻ Vạn Tông Đại Hội các năm. Chưa kiểm.
+- **Auto Reroll / Thể Chất:** ẩn 16 thể chất huyết mạch (tỉ lệ 0, không bao giờ ra khi tạo nhân vật) khỏi ô tick Auto Reroll; tab Thể Chất ghi rõ thay cho "tỉ lệ ?". Chưa kiểm.
+
+### Sửa lỗi
+- **Thi nghề:** đã lên bậc cao nhất (Đan Thánh, Trận Thánh…) thì không còn hiện bảng thi lên bậc kèm dòng "Chưa thi được". Chưa kiểm.
+
+## Bản 8.21.0 · Chữ hiển thị sạch, chip trận, hộ pháp
+### Tính năng mới
+- **Nhân Mạch:** cạnh tỉ lệ mời đồng hành hiện lý do chưa rủ được (đủ người đồng hành, còn nghỉ ~N năm, hết lượt mời). Chưa kiểm.
+- **Hộ pháp:** có thư mời hộ pháp mới thì báo nổi 📜 một lần và ghi vào Hộp Tin (bấm mở Nhân Mạch); Kế Hoạch Đi hiện dòng nhắc ai, ở đâu, còn bao lâu. Chưa kiểm.
+- **Đột Phá:** báo dòng đỏ khi một mod khác chặn lên cảnh giới kế, kèm lý do. Chưa kiểm.
+- **Thương Thế:** thẻ Tình trạng cho biết hồi máu trong trận giúp lành sớm bao nhiêu năm. Chưa kiểm.
+
+### Nâng cấp tính năng
+- **Chữ hiển thị:** hết chữ không dấu và id thô ở mọi tab: điều kiện sự kiện ra chữ có dấu theo chính lời sự kiện (vd "được trứng"), nhóm truyền thuyết "Đoạn Thiên", "Thần Thú"; chữ chưa chắc hiện kèm dấu ? thay vì id. Đã kiểm.
+- **Sự kiện:** thêm khoảng 100 nhãn cho điều kiện và cờ sự kiện mới của game (là cung phụng, lập động phủ được, ở hoang dã, săn yêu được, loại sản nghiệp…). Đã kiểm.
+- **Tiếng Anh / Trung:** tiêu đề nhật ký cập nhật tự dịch theo số bản; chip trận trên điện thoại cũng được dịch. Chưa kiểm.
+
+### Sửa lỗi
+- **Trong trận (điện thoại dọc):** khối Trợ Lý thu thành chip nổi "☯ thắng · máu thấp nhất …", không còn đẩy hàng nút Auto / Đánh của game ra khỏi màn hình; chạm chip mở chi tiết và Dự Kiến Thật. Đã kiểm.
+- **Tên địch:** hiện "(Tinh Anh)" thay cho "[tinh anh]" ở gợi ý sự kiện và bảng Soi. Đã kiểm.
+- **Auto Đấu Giá:** bảng thế cục không còn hiện id thô kiểu world.the_luc_tranh_vi. Đã kiểm.
 
 ## Bản 8.20.1 · Sửa điện thoại, tra cứu
 ### Nâng cấp tính năng
