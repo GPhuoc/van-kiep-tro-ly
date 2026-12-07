@@ -72,6 +72,19 @@
       return [co(s, mong), khongCo(s, '_')];
     });
   }
+  // 8.20.2-thu.1: 5 khóa điều kiện hiện id thô trong Kiểm Chữ Thô (game 0.3.2) không quay lại
+  for (const [k, v, mong] of [['la_cung_phung', true, 'cung phụng'], ['lap_dong_phu_duoc', true, 'lập động phủ'], ['o_hoang_da', true, 'hoang dã'], ['san_yeu_duoc', true, 'săn yêu'], ['san_nghiep_loai', 'garden', 'vườn']]) {
+    await ca(SK, 'skDkVi ' + k + ' ra chữ có "' + mong + '", không còn "_"', () => {
+      const s = T.skDkVi(k, v);
+      return [co(s, mong), khongCo(s, '_')];
+    });
+  }
+  await ca(SK, 'tên địch trong lựa chọn sự kiện không còn ngoặc vuông thô ("[tinh anh]")', () => {
+    const def = T.C().encounters.get('ev.san_yeu'); if (!def) return bo('không có ev.san_yeu');
+    const a = T.skPhanTich(def); let n = 0, xau = '';
+    for (const l of a.lc.concat(...Object.values(a.scenes).map((x) => x.lc))) for (const it of l.items) { const t = String(it.txt || it.ct || ''); if (/combat|Trận đánh/.test(t) || /Trận đánh/.test(it.nhan || '')) n++; if (/[[^]]*]/.test(t)) xau = t; }
+    return [dk(!xau, xau || 'sạch', 'không có [..] trong chữ lựa chọn'), dk(n >= 0, n, 'đã duyệt')];
+  });
   await ca(SK, 'skItems danh_vong {huyen_vu:5} có "Huyền Vũ Môn" và "+5"', () => {
     const s = txtMuc(T.skItems('danh_vong', { huyen_vu: 5 }, {}, null, { id: 'thu' }, {}));
     return [co(s, 'Huyền Vũ Môn'), co(s, '+5')];
@@ -99,6 +112,7 @@
     const a = Date.now(); kt = await T.skKiemThoLo(); ktMs = Date.now() - a;
     return dk(kt.rows.length <= 1, kt.rows.length + ' dòng: ' + kt.gom.slice(0, 3).map((g) => g.loai + '/' + g.chip).join('; '), '<= 1 dòng');
   }, 'chốt số dòng kiểm chữ thô sau khi chạy trong game (có thể = 0 hoặc 1)');
+  await ca(SK, 'skKiemThoLo không còn id thô (snake_case) nào', () => kt ? dk(!kt.gom.some((g) => /id thô/.test(g.loai)), kt.gom.filter((g) => /id thô/.test(g.loai)).map((g) => g.chip).slice(0, 8).join(', ') || 'sạch', '0 id thô') : bo('chưa chạy skKiemThoLo'));
   await ca(SK, 'skKiemThoLo chạy < 5000 ms', () => kt ? dk(ktMs < 5000, ktMs + ' ms', '< 5000 ms') : bo('chưa chạy skKiemThoLo'), 'ngưỡng 5 s lấy từ kế hoạch; tab nền có thể chậm hơn');
 
   // 8.20.1-thu.4: ô tìm của tab tra cứu khớp nguyên cụm, bí cảnh tìm được theo tên nơi, sự kiện không lẫn khớp rời từng từ
