@@ -1,4 +1,24 @@
-# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.22.0)
+# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.23.0)
+
+## Bản 8.23.0 · Thử đánh NPC, Auto Săn truy đuổi, lọc Reroll, giảm lag, dịch đủ en/zh
+### Tính năng mới
+- **Thử đánh NPC:** thẻ Trận có chế độ Người (tỉ thí có luật, hòa, sinh tử); nút ⚔ ở Tìm NPC và Thiên Bảng để xem trước trận với một người. Đã kiểm.
+- **Auto Săn Yêu bị truy đuổi:** khi bị yêu thú đuổi, Tool tính thử rồi quay lại đánh nếu thắng chắc, không thì về nơi lánh; thêm săn gọn theo vùng và bộ mặc định an toàn (ý tưởng từ Mèo Lão Tổ). Đã kiểm.
+- **Auto Reroll lọc xuất thân, chỉ số, huyệt đạo:** chọn xuất thân, ngưỡng chỉ số và huyệt cần có, đặt nhiều điều kiện cùng lúc; nút Kiếm nghịch thiên đặt sẵn bộ lọc. Đã kiểm.
+- **Đo lag 1 phút:** nút ở tab Báo Lỗi, đo thời gian từng việc chạy ngầm, khung hình và máy, có nút Chép kết quả để gửi khi báo lag. Đã kiểm.
+- **Chế độ nhẹ tự bật trên điện thoại:** lần đầu mở trên điện thoại Tool tự bật Chế độ nhẹ (có thông báo, tắt được). Đã kiểm.
+
+### Nâng cấp tính năng
+- **Giảm lag (4 đợt):** giãn nhịp các việc chạy ngầm, lớp bản đồ chỉ vẽ lại dấu đổi, bỏ tính lại nặng trong trận, gộp bộ đếm giờ. Đo trên save Hóa Thần: Tool chỉ thêm khoảng 8% so với chơi không mod. Đã kiểm.
+- **Tiếng Anh và tiếng Trung:** dịch thêm gần 300 câu mỗi thứ tiếng, dịch nhãn bản đồ, chữ Tool chèn vào giao diện game, tiêu đề panel, hộp hỏi xác nhận; tên vật phẩm, chiêu thức, nước trong câu của Tool dùng đúng tên chính thức của game. Đã kiểm.
+- **Chip dự kiến trận:** nhẹ hơn, có nút ✕ và ô tắt ở Giao Diện & Mắt. Đã kiểm.
+- **Nhãn sự kiện dễ hiểu hơn:** phúc phần ghi đúng nghĩa (cảnh giới này, trong bao nhiêu năm), giá trị điều kiện ghi bằng chữ (quan hệ, hệ, danh hiệu, đạo thống, chướng…), tên cảnh ghi Vòng/Tầng, tên người trong sự kiện. Đã kiểm.
+- **Thẻ Cảm ơn:** viết lại, ghi rõ công của game và các mod làm nguồn ý tưởng. Đã kiểm.
+
+### Sửa lỗi
+- **Chữ sự kiện thô / đoán:** rà toàn bộ 3043 sự kiện, hết id thô, chữ thiếu dấu, nhãn đoán (429 chỗ về 0). Đã kiểm.
+- **Kết Đan undefined:** phần thưởng linh thạch theo bậc ghi đúng cảnh giới và số linh thạch. Đã kiểm.
+- **Tra cứu Sự Kiện:** sửa chữ khó hiểu ở tộc địch, độ khó, huy hiệu loại, nghĩa vụ đêm, bộ lọc mỗi kiếp. Đã kiểm.
 
 ## Bản 8.22.0 · Thiên Bảng, Tìm NPC, Nhân Mạch
 ### Tính năng mới

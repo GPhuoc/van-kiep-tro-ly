@@ -1,31 +1,26 @@
 {
-  "version": "8.22.0",
-  "ngay": "07/12/2026",
-  "tep": "ban/8.22.0/main.js",
-  "kich_thuoc": 2901905,
-  "sha256": "6479df90523b383879db38975db7220a98c70cf130b42e9975e82f3fa2b0b718",
+  "version": "8.23.0",
+  "ngay": "08/12/2026",
+  "tep": "ban/8.23.0/main.js",
+  "kich_thuoc": 2999077,
+  "sha256": "7856f3b50306c90ca6d64c622b9029f103e924cc09d6250caed646ec90acc231",
   "moi": [
-    "<b>Thiên Bảng (Nhân Mạch):</b> xếp hạng mọi tu sĩ còn sống trong kiếp, kể cả người chưa gặp; cho biết hạng của bạn trên toàn giới và trong cùng cảnh giới. Xếp theo cảnh giới rồi tiểu cảnh như game so sức, cùng tiểu cảnh thì đồng hạng (không bịa thứ tự); có bảng phân bố cảnh giới và lọc theo cảnh giới. Đã kiểm.",
-    "<b>Tìm NPC (Tra Cứu):</b> tìm mọi NPC trong kiếp theo tên, danh xưng hoặc thế lực (không cần dấu), kể cả người chưa gặp và người đã mất; xem nơi đang ở, cách bao lâu, nút Đi Đến và Xem nơi này. Đã kiểm.",
-    "<b>Nhân vật chí (Nhân Mạch):</b> người cố định (thiên kiêu, sư môn, người theo qua các kiếp) có mục Nhân vật chí: điều đã biết, kiếp này, kiếp trước; thêm thẻ Nhân Vật Chí liệt kê tất cả. Chưa kiểm.",
-    "<b>Các Cảnh Giới (Đột Phá & Thọ):</b> thẻ giải thích đại cảnh, tiểu cảnh, Đại viên mãn; mỗi cảnh giới có tu vi cần, thọ, sức so với phàm nhân, tỉ lệ đột phá; dòng của bạn nổi lên. Chưa kiểm.",
-    "<b>Nhân Mạch:</b> cạnh tỉ lệ mời đồng hành hiện lý do chưa rủ được (đủ người đồng hành, còn nghỉ ~N năm, hết lượt mời). Chưa kiểm.",
-    "<b>Hộ pháp:</b> có thư mời hộ pháp mới thì báo nổi 📜 một lần và ghi vào Hộp Tin (bấm mở Nhân Mạch); Kế Hoạch Đi hiện dòng nhắc ai, ở đâu, còn bao lâu. Chưa kiểm.",
-    "<b>Đột Phá:</b> báo dòng đỏ khi một mod khác chặn lên cảnh giới kế, kèm lý do. Chưa kiểm.",
-    "<b>Thương Thế:</b> thẻ Tình trạng cho biết hồi máu trong trận giúp lành sớm bao nhiêu năm. Chưa kiểm."
+    "<b>Thử đánh NPC:</b> thẻ Trận có chế độ Người (tỉ thí có luật, hòa, sinh tử); nút ⚔ ở Tìm NPC và Thiên Bảng để xem trước trận với một người. Đã kiểm.",
+    "<b>Auto Săn Yêu bị truy đuổi:</b> khi bị yêu thú đuổi, Tool tính thử rồi quay lại đánh nếu thắng chắc, không thì về nơi lánh; thêm săn gọn theo vùng và bộ mặc định an toàn (ý tưởng từ Mèo Lão Tổ). Đã kiểm.",
+    "<b>Auto Reroll lọc xuất thân, chỉ số, huyệt đạo:</b> chọn xuất thân, ngưỡng chỉ số và huyệt cần có, đặt nhiều điều kiện cùng lúc; nút Kiếm nghịch thiên đặt sẵn bộ lọc. Đã kiểm.",
+    "<b>Đo lag 1 phút:</b> nút ở tab Báo Lỗi, đo thời gian từng việc chạy ngầm, khung hình và máy, có nút Chép kết quả để gửi khi báo lag. Đã kiểm.",
+    "<b>Chế độ nhẹ tự bật trên điện thoại:</b> lần đầu mở trên điện thoại Tool tự bật Chế độ nhẹ (có thông báo, tắt được). Đã kiểm."
   ],
   "nang": [
-    "<b>Nhân Mạch:</b> danh sách chia khối gập theo quan hệ (Đạo lữ, Đồ đệ, Bằng hữu…) hoặc theo thế lực (Tán tu cuối), mỗi khối có số người và nút Xem thêm riêng. Chưa kiểm.",
-    "<b>Thiên Kiêu Bảng:</b> hạng 1–3 thành bục, các hạng sau xếp lưới như game; bảng giả định có ▲/▼ đổi hạng; thêm thẻ Vạn Tông Đại Hội các năm. Chưa kiểm.",
-    "<b>Auto Reroll / Thể Chất:</b> ẩn 16 thể chất huyết mạch (tỉ lệ 0, không bao giờ ra khi tạo nhân vật) khỏi ô tick Auto Reroll; tab Thể Chất ghi rõ thay cho \"tỉ lệ ?\". Chưa kiểm.",
-    "<b>Chữ hiển thị:</b> hết chữ không dấu và id thô ở mọi tab: điều kiện sự kiện ra chữ có dấu theo chính lời sự kiện (vd \"được trứng\"), nhóm truyền thuyết \"Đoạn Thiên\", \"Thần Thú\"; chữ chưa chắc hiện kèm dấu ? thay vì id. Đã kiểm.",
-    "<b>Sự kiện:</b> thêm khoảng 100 nhãn cho điều kiện và cờ sự kiện mới của game (là cung phụng, lập động phủ được, ở hoang dã, săn yêu được, loại sản nghiệp…). Đã kiểm.",
-    "<b>Tiếng Anh / Trung:</b> tiêu đề nhật ký cập nhật tự dịch theo số bản; chip trận trên điện thoại cũng được dịch. Chưa kiểm."
+    "<b>Giảm lag (4 đợt):</b> giãn nhịp các việc chạy ngầm, lớp bản đồ chỉ vẽ lại dấu đổi, bỏ tính lại nặng trong trận, gộp bộ đếm giờ. Đo trên save Hóa Thần: Tool chỉ thêm khoảng 8% so với chơi không mod. Đã kiểm.",
+    "<b>Tiếng Anh và tiếng Trung:</b> dịch thêm gần 300 câu mỗi thứ tiếng, dịch nhãn bản đồ, chữ Tool chèn vào giao diện game, tiêu đề panel, hộp hỏi xác nhận; tên vật phẩm, chiêu thức, nước trong câu của Tool dùng đúng tên chính thức của game. Đã kiểm.",
+    "<b>Chip dự kiến trận:</b> nhẹ hơn, có nút ✕ và ô tắt ở Giao Diện & Mắt. Đã kiểm.",
+    "<b>Nhãn sự kiện dễ hiểu hơn:</b> phúc phần ghi đúng nghĩa (cảnh giới này, trong bao nhiêu năm), giá trị điều kiện ghi bằng chữ (quan hệ, hệ, danh hiệu, đạo thống, chướng…), tên cảnh ghi Vòng/Tầng, tên người trong sự kiện. Đã kiểm.",
+    "<b>Thẻ Cảm ơn:</b> viết lại, ghi rõ công của game và các mod làm nguồn ý tưởng. Đã kiểm."
   ],
   "sua": [
-    "<b>Thi nghề:</b> đã lên bậc cao nhất (Đan Thánh, Trận Thánh…) thì không còn hiện bảng thi lên bậc kèm dòng \"Chưa thi được\". Chưa kiểm.",
-    "<b>Trong trận (điện thoại dọc):</b> khối Trợ Lý thu thành chip nổi \"☯ thắng · máu thấp nhất …\", không còn đẩy hàng nút Auto / Đánh của game ra khỏi màn hình; chạm chip mở chi tiết và Dự Kiến Thật. Đã kiểm.",
-    "<b>Tên địch:</b> hiện \"(Tinh Anh)\" thay cho \"[tinh anh]\" ở gợi ý sự kiện và bảng Soi. Đã kiểm.",
-    "<b>Auto Đấu Giá:</b> bảng thế cục không còn hiện id thô kiểu world.the_luc_tranh_vi. Đã kiểm."
+    "<b>Chữ sự kiện thô / đoán:</b> rà toàn bộ 3043 sự kiện, hết id thô, chữ thiếu dấu, nhãn đoán (429 chỗ về 0). Đã kiểm.",
+    "<b>Kết Đan undefined:</b> phần thưởng linh thạch theo bậc ghi đúng cảnh giới và số linh thạch. Đã kiểm.",
+    "<b>Tra cứu Sự Kiện:</b> sửa chữ khó hiểu ở tộc địch, độ khó, huy hiệu loại, nghĩa vụ đêm, bộ lọc mỗi kiếp. Đã kiểm."
   ]
 }
