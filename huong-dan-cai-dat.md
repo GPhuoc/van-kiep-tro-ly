@@ -1,4 +1,31 @@
-# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.23.0)
+# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.24.0)
+
+## Bản 8.24.0 · Mượt toàn Tool, Bản Mệnh Chấm Kỹ, Tìm Đồ chạy nền
+### Tính năng mới
+- **Bản Mệnh · Chấm Kỹ:** chấm món bản mệnh và văn theo bộ đang xếp bằng trận thật (tháp Vô Nhai Uyên, boss đỉnh, lão tổ 5 đại tông), có sai số theo trận, nút Xem từng trận, so các văn Nhiễm, tính cả tốc độ; mục Lấy văn ở đâu + Mục đích. Đã kiểm.
+- **Treo Thưởng:** tự nhận thưởng và nút Làm Lần Lượt. Đã kiểm.
+- **Tìm NPC · Tìm Đồ Đệ Theo Căn Cốt:** lọc người có căn cốt hợp để thu đồ đệ. Đã kiểm.
+- **Đặt Hàng Nguyên Liệu Thiếu:** đặt hàng ở tiệm cho nguyên liệu công thức còn thiếu. Đã kiểm.
+- **Bán Đồ Theo Bộ Lọc + Theo Dõi Bộ:** bán nhanh theo bộ lọc, Auto Săn tự đi bán khi túi đầy. Đã kiểm.
+- **Tự Lặn Vô Nhai Uyên:** tự đánh tiếp các tầng vực. Đã kiểm.
+- **Auto Truyền Tống:** Đi tới / Đi bán / Auto Săn / Auto Buôn tự dùng trận truyền tống khi nhanh hơn đi bộ đáng kể (có ngưỡng phí). Đã kiểm.
+- **Nút Auto nổi + đích trên bản đồ + Đi bán trên thẻ món:** nút nổi tạm dừng/kết thúc Auto, đánh dấu đích đỏ trên bản đồ game, thẻ món có nút Đi bán ½/1/2 năm và Nguồn. Đã kiểm.
+- **Hộp Tin · Thế cục sắp mở, nút Đánh thử ở thẻ người; Dị bảo ngẫu nhiên có Đi tới / Ghim / Quan tâm.** Đã kiểm.
+
+### Nâng cấp tính năng
+- **Mượt toàn Tool:** mọi tab mở lần đầu sau F5 dưới ~100 ms kể cả save lớn (trước có tab 1 giây); trận có mod không còn chậm vì dòng dự kiến; Linh Vật hiện 12 dòng + Xem thêm; lưới kinh mạch vẽ nhẹ hơn. Đã kiểm.
+- **Tìm Đồ chạy nền:** nhanh hơn ~3 lần, không giật khi đang tìm; đóng Tool hay đổi tab vẫn tìm tiếp, mở lại thấy kết quả. Đã kiểm.
+- **Auto Săn:** Rút khi dự đoán máu thấp, việc lạ chỉ đánh khi chắc thắng, ra bí cảnh tự chạy lại, lịch luyện đầy thì bế quan, tải lại trang tự săn tiếp, xử lý túi đầy. Đã kiểm.
+- **Soi Sự Kiện gọn + Auto Build Ưu Tiên Tuyệt Đối;** bản mệnh tính vào đếm chiêu. Đã kiểm.
+- **Đấu giá / Săn Đồ:** món chưa đủ điều kiện (vd Trận pháp ≥ Trận tông) không còn tính vào xác suất, hiện dòng mờ ghi điều kiện. Đã kiểm.
+- **Chữ có dấu:** từ điển dựng nền lúc khởi động, không còn chữ không dấu ở tab chưa mở Sự Kiện. Đã kiểm.
+
+### Sửa lỗi
+- **Auto Kinh Mạch:** chỉ tick bộ Đột Phá thì không còn đè bộ 1 (đánh); mỗi loại xếp đúng bộ của nó (đánh 1, thủ 2, đột phá 3). Đã kiểm.
+- **Lỗi `reading 'dp'`** ở Trận Pháp / Luyện Bảo khi chưa có công thức. Đã kiểm.
+- **Auto chọn trả linh thạch dạng bậc** và Auto Săn đi bán lòng vòng. Đã kiểm.
+- **Đóng Tool bằng X:** Tìm Đồ, Tìm Đồ bế quan và Lộ trình không còn bị dừng / cụt giữa chừng. Đã kiểm.
+- **Vào bí cảnh giật rồi văng:** thêm chặn phòng thủ. Chưa kiểm (chưa tái hiện được).
 
 ## Bản 8.23.0 · Thử đánh NPC, Auto Săn truy đuổi, lọc Reroll, giảm lag, dịch đủ en/zh
 ### Tính năng mới

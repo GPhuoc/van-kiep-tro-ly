@@ -1,26 +1,33 @@
 {
-  "version": "8.23.0",
-  "ngay": "08/12/2026",
-  "tep": "ban/8.23.0/main.js",
-  "kich_thuoc": 2999077,
-  "sha256": "7856f3b50306c90ca6d64c622b9029f103e924cc09d6250caed646ec90acc231",
+  "version": "8.24.0",
+  "ngay": "11/12/2026",
+  "tep": "ban/8.24.0/main.js",
+  "kich_thuoc": 3375913,
+  "sha256": "54ab413731dd4debea0b9d4045a47d73ad2901abc00c2fe03e393ed3c030b758",
   "moi": [
-    "<b>Thử đánh NPC:</b> thẻ Trận có chế độ Người (tỉ thí có luật, hòa, sinh tử); nút ⚔ ở Tìm NPC và Thiên Bảng để xem trước trận với một người. Đã kiểm.",
-    "<b>Auto Săn Yêu bị truy đuổi:</b> khi bị yêu thú đuổi, Tool tính thử rồi quay lại đánh nếu thắng chắc, không thì về nơi lánh; thêm săn gọn theo vùng và bộ mặc định an toàn (ý tưởng từ Mèo Lão Tổ). Đã kiểm.",
-    "<b>Auto Reroll lọc xuất thân, chỉ số, huyệt đạo:</b> chọn xuất thân, ngưỡng chỉ số và huyệt cần có, đặt nhiều điều kiện cùng lúc; nút Kiếm nghịch thiên đặt sẵn bộ lọc. Đã kiểm.",
-    "<b>Đo lag 1 phút:</b> nút ở tab Báo Lỗi, đo thời gian từng việc chạy ngầm, khung hình và máy, có nút Chép kết quả để gửi khi báo lag. Đã kiểm.",
-    "<b>Chế độ nhẹ tự bật trên điện thoại:</b> lần đầu mở trên điện thoại Tool tự bật Chế độ nhẹ (có thông báo, tắt được). Đã kiểm."
+    "<b>Bản Mệnh · Chấm Kỹ:</b> chấm món bản mệnh và văn theo bộ đang xếp bằng trận thật (tháp Vô Nhai Uyên, boss đỉnh, lão tổ 5 đại tông), có sai số theo trận, nút Xem từng trận, so các văn Nhiễm, tính cả tốc độ; mục Lấy văn ở đâu + Mục đích. Đã kiểm.",
+    "<b>Treo Thưởng:</b> tự nhận thưởng và nút Làm Lần Lượt. Đã kiểm.",
+    "<b>Tìm NPC · Tìm Đồ Đệ Theo Căn Cốt:</b> lọc người có căn cốt hợp để thu đồ đệ. Đã kiểm.",
+    "<b>Đặt Hàng Nguyên Liệu Thiếu:</b> đặt hàng ở tiệm cho nguyên liệu công thức còn thiếu. Đã kiểm.",
+    "<b>Bán Đồ Theo Bộ Lọc + Theo Dõi Bộ:</b> bán nhanh theo bộ lọc, Auto Săn tự đi bán khi túi đầy. Đã kiểm.",
+    "<b>Tự Lặn Vô Nhai Uyên:</b> tự đánh tiếp các tầng vực. Đã kiểm.",
+    "<b>Auto Truyền Tống:</b> Đi tới / Đi bán / Auto Săn / Auto Buôn tự dùng trận truyền tống khi nhanh hơn đi bộ đáng kể (có ngưỡng phí). Đã kiểm.",
+    "<b>Nút Auto nổi + đích trên bản đồ + Đi bán trên thẻ món:</b> nút nổi tạm dừng/kết thúc Auto, đánh dấu đích đỏ trên bản đồ game, thẻ món có nút Đi bán ½/1/2 năm và Nguồn. Đã kiểm.",
+    "<b>Hộp Tin · Thế cục sắp mở, nút Đánh thử ở thẻ người; Dị bảo ngẫu nhiên có Đi tới / Ghim / Quan tâm.</b> Đã kiểm."
   ],
   "nang": [
-    "<b>Giảm lag (4 đợt):</b> giãn nhịp các việc chạy ngầm, lớp bản đồ chỉ vẽ lại dấu đổi, bỏ tính lại nặng trong trận, gộp bộ đếm giờ. Đo trên save Hóa Thần: Tool chỉ thêm khoảng 8% so với chơi không mod. Đã kiểm.",
-    "<b>Tiếng Anh và tiếng Trung:</b> dịch thêm gần 300 câu mỗi thứ tiếng, dịch nhãn bản đồ, chữ Tool chèn vào giao diện game, tiêu đề panel, hộp hỏi xác nhận; tên vật phẩm, chiêu thức, nước trong câu của Tool dùng đúng tên chính thức của game. Đã kiểm.",
-    "<b>Chip dự kiến trận:</b> nhẹ hơn, có nút ✕ và ô tắt ở Giao Diện & Mắt. Đã kiểm.",
-    "<b>Nhãn sự kiện dễ hiểu hơn:</b> phúc phần ghi đúng nghĩa (cảnh giới này, trong bao nhiêu năm), giá trị điều kiện ghi bằng chữ (quan hệ, hệ, danh hiệu, đạo thống, chướng…), tên cảnh ghi Vòng/Tầng, tên người trong sự kiện. Đã kiểm.",
-    "<b>Thẻ Cảm ơn:</b> viết lại, ghi rõ công của game và các mod làm nguồn ý tưởng. Đã kiểm."
+    "<b>Mượt toàn Tool:</b> mọi tab mở lần đầu sau F5 dưới ~100 ms kể cả save lớn (trước có tab 1 giây); trận có mod không còn chậm vì dòng dự kiến; Linh Vật hiện 12 dòng + Xem thêm; lưới kinh mạch vẽ nhẹ hơn. Đã kiểm.",
+    "<b>Tìm Đồ chạy nền:</b> nhanh hơn ~3 lần, không giật khi đang tìm; đóng Tool hay đổi tab vẫn tìm tiếp, mở lại thấy kết quả. Đã kiểm.",
+    "<b>Auto Săn:</b> Rút khi dự đoán máu thấp, việc lạ chỉ đánh khi chắc thắng, ra bí cảnh tự chạy lại, lịch luyện đầy thì bế quan, tải lại trang tự săn tiếp, xử lý túi đầy. Đã kiểm.",
+    "<b>Soi Sự Kiện gọn + Auto Build Ưu Tiên Tuyệt Đối;</b> bản mệnh tính vào đếm chiêu. Đã kiểm.",
+    "<b>Đấu giá / Săn Đồ:</b> món chưa đủ điều kiện (vd Trận pháp ≥ Trận tông) không còn tính vào xác suất, hiện dòng mờ ghi điều kiện. Đã kiểm.",
+    "<b>Chữ có dấu:</b> từ điển dựng nền lúc khởi động, không còn chữ không dấu ở tab chưa mở Sự Kiện. Đã kiểm."
   ],
   "sua": [
-    "<b>Chữ sự kiện thô / đoán:</b> rà toàn bộ 3043 sự kiện, hết id thô, chữ thiếu dấu, nhãn đoán (429 chỗ về 0). Đã kiểm.",
-    "<b>Kết Đan undefined:</b> phần thưởng linh thạch theo bậc ghi đúng cảnh giới và số linh thạch. Đã kiểm.",
-    "<b>Tra cứu Sự Kiện:</b> sửa chữ khó hiểu ở tộc địch, độ khó, huy hiệu loại, nghĩa vụ đêm, bộ lọc mỗi kiếp. Đã kiểm."
+    "<b>Auto Kinh Mạch:</b> chỉ tick bộ Đột Phá thì không còn đè bộ 1 (đánh); mỗi loại xếp đúng bộ của nó (đánh 1, thủ 2, đột phá 3). Đã kiểm.",
+    "<b>Lỗi `reading 'dp'`</b> ở Trận Pháp / Luyện Bảo khi chưa có công thức. Đã kiểm.",
+    "<b>Auto chọn trả linh thạch dạng bậc</b> và Auto Săn đi bán lòng vòng. Đã kiểm.",
+    "<b>Đóng Tool bằng X:</b> Tìm Đồ, Tìm Đồ bế quan và Lộ trình không còn bị dừng / cụt giữa chừng. Đã kiểm.",
+    "<b>Vào bí cảnh giật rồi văng:</b> thêm chặn phòng thủ. Chưa kiểm (chưa tái hiện được)."
   ]
 }
