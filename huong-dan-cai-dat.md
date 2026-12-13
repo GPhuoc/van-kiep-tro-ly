@@ -1,4 +1,36 @@
-# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.24.0)
+# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.25.0)
+
+## Bản 8.25.0 · Quỷ Thị, Dị Hỏa, hướng Nho/Ma, tu vi mượn, giảm lag
+### Tính năng mới
+- **Quỷ Thị (game 0.3.3):** tab mới ở Kiếm Lời: kệ hàng dự đoán, gợi ý đồ đem đổi, ô Hỏi tìm món. Đã kiểm hàm và chữ; chưa so kệ dự đoán với kệ thật khi đứng trong Quỷ thị.
+- **Dị Hỏa:** tab mới ở Nhân Vật: lửa đang có, thôn phệ, luyện hóa, cho ăn, nút mở màn Dưỡng hỏa; nhắc luyện hóa dị hỏa ở Tổng Quan. Đã kiểm.
+- **Thẻ món vũ khí:** rê chuột món vũ khí thấy loại vũ khí, nét, kiểu dị hỏa; Vật Phẩm > Công Dụng lọc được theo loại vũ khí. Đã kiểm.
+- **Xem trước trận trùm / đầu lĩnh:** thẻ Quái Vật (Tra Cứu) có nút Xem trước trận: dựng bản địch rồi dự đoán thắng thua. Đã kiểm.
+- **Hướng build Nho Tu và Ma Tu · Huyết:** Auto Build có hai hướng mới, ghi rõ luật khóa chiêu cần chính khí khi đi đường tà, cảnh báo đỏ. Đã kiểm; chưa thử save đi đường tà thật.
+- **Khung Pháp lực (Auto Build):** sức chứa, phần vượt, trước/sau và uy vũ khí khi chọn món. Đã kiểm.
+- **Ý Cảnh · Đánh thử hai nhánh + tab Tra Cứu Ý Cảnh:** cách kiếm điểm, bậc và buff từng ý; thẻ đánh thử nhánh với quái thường / tinh anh. Đã kiểm hàm; chưa thử khi có ý cảnh đang chờ chọn nhánh.
+- **Linh thú theo hệ:** Ngự Linh Của Tôi có thẻ chọn hệ địch rồi Xếp con mang đi đánh; thẻ tìm âm địa gần cho thi khôi, dòng chôn thi khôi (game 0.3.3). Đã kiểm hàm; chưa thử thi đang chôn thật.
+- **Lộ trình Auto Kinh Mạch:** lập từng chặng + Bắt đầu lại, mục Món không dùng, Tối ưu thêm bước này. Chưa kiểm với kết quả nhiều chặng thật.
+- **Bí Cảnh theo mục tiêu + loại Di tích:** chọn bí cảnh theo thứ cần, gợi ý đội cử đi thay, loại Di tích (mở lại sau N năm). Đã kiểm hàm.
+- **Tu vi mượn, tán hỏa độc, Né trùm:** dòng tu vi mượn ở Tổng Quan / Đột Phá (sức mạnh trừ theo hàm game), gợi ý tán hỏa độc, ô Né trùm cho Auto Săn. Chưa kiểm với tu vi mượn thật.
+- **Kế hoạch Dị văn, Sao lưu kiếp, Cài đặt:** mô phỏng nuốt Dị văn ở Bản Mệnh; tự cất kiếp (giữ 3/5/10 bản), nạp từ file .vkt, Báo lỗi kèm save, mức báo Hộp Tin theo loại tin. Đã kiểm.
+- **Chủ đề Theo Game + Wiki Lộ trình nuôi ngự linh:** giao diện dùng màu và font game, icon món thật ở Săn Đồ / Tìm Đồ / Đấu Giá; Auto Ấp dừng đủ tất cả. Đã kiểm.
+
+### Nâng cấp tính năng
+- **Đột Phá:** bảng Ra phẩm nào, số game đã gieo cho lần xung kích, chuỗi nếu bại lần 2-3, Trùng kết hiện Lên / Giữ / Tụt như game, khối Chạy thử. Đã kiểm.
+- **Bản Mệnh trong bộ:** món bản mệnh đếm vào bộ như game 0.3.3 ở Tra Cứu Bộ Món, tóm tắt Auto Build và chấm xếp. Đã kiểm.
+- **Tra Cứu nhớ bộ lọc:** nhớ bộ lọc, số đếm cạnh lựa chọn, nút Bỏ lọc; điểm sự kiện trên bản đồ báo món cần. Đã kiểm.
+- **Dị hỏa theo số mới của game 0.3.3:** đọc sống từ cân bằng game, thể chất Thú Tâm, trần tư chất ngự linh theo khuôn, thẻ cổ có đàn. Đã kiểm.
+- **Chữ và giao diện:** nút / nhãn viết hoa đầu câu, khung mẹo đóng sẵn, khung hẹp điện thoại gọn hơn, sửa chữ theo rà soát ngôn ngữ, thêm bản dịch en / zh cho chuỗi mới. Đã kiểm.
+- **Chợ Quanh Đây:** thêm món bán kèm. Chưa kiểm với tiệm có món bán kèm thật.
+- **Giảm lag:** Auto Build, Tổng Quan, Tra Cứu Vật Phẩm, Đột Phá mở lần đầu nhẹ hơn; việc nền khởi động chia lát 8 ms, làm nóng dữ liệu lúc rảnh; Tool tách cửa sổ bớt lag; Tìm Đồ / Auto không bị bóp khi ẩn tab. Đã đo trên save lớn: không tab nào vượt ngưỡng.
+
+### Sửa lỗi
+- **Bảo khố tông:** dự đoán sự kiện không còn che lưới Đổi. Đã kiểm hàm; chưa thử màn Bảo khố thật.
+- **Hotfix game 0.3.3:** số dị hỏa mới, chữ Thả lửa đi, câu hỏa độc. Đã kiểm.
+- **Mã kinh mạch và Lộ trình:** sửa mã ngoài dải cảnh giới, báo nên chạy lại, Lộ trình báo thiếu sai, dòng Ma khí khi đặt ngưỡng. Đã kiểm.
+- **Tu vi mượn:** sửa tính tu vi mượn (cần dữ liệu kinh mạch). Đã kiểm hàm.
+- **Chữ thô:** hết chữ thô ở Đạo Chướng, nhãn Thọ nguyên, nhãn nguồn đột phá lạ (hỏa độc / nội sư môn), hết lỗi cuộn tab chưa mở. Đã kiểm.
 
 ## Bản 8.24.0 · Mượt toàn Tool, Bản Mệnh Chấm Kỹ, Tìm Đồ chạy nền
 ### Tính năng mới
