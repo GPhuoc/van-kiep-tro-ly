@@ -1,38 +1,30 @@
 {
-  "version": "8.25.0",
-  "ngay": "13/12/2026",
-  "tep": "ban/8.25.0/main.js",
-  "kich_thuoc": 3677033,
-  "sha256": "f961759411baeed5d6325dc3055312a8963fb5118ddc0fd8b523ed365b35b2a1",
+  "version": "8.26.0",
+  "ngay": "14/12/2026",
+  "tep": "ban/8.26.0/main.js",
+  "kich_thuoc": 3787621,
+  "sha256": "278752e7e0f1cd2eafe89ce3139bc1f43ad2a83c17fd1231e59ef36ee3564d03",
   "moi": [
-    "<b>Quỷ Thị (game 0.3.3):</b> tab mới ở Kiếm Lời: kệ hàng dự đoán, gợi ý đồ đem đổi, ô Hỏi tìm món. Đã kiểm hàm và chữ; chưa so kệ dự đoán với kệ thật khi đứng trong Quỷ thị.",
-    "<b>Dị Hỏa:</b> tab mới ở Nhân Vật: lửa đang có, thôn phệ, luyện hóa, cho ăn, nút mở màn Dưỡng hỏa; nhắc luyện hóa dị hỏa ở Tổng Quan. Đã kiểm.",
-    "<b>Thẻ món vũ khí:</b> rê chuột món vũ khí thấy loại vũ khí, nét, kiểu dị hỏa; Vật Phẩm > Công Dụng lọc được theo loại vũ khí. Đã kiểm.",
-    "<b>Xem trước trận trùm / đầu lĩnh:</b> thẻ Quái Vật (Tra Cứu) có nút Xem trước trận: dựng bản địch rồi dự đoán thắng thua. Đã kiểm.",
-    "<b>Hướng build Nho Tu và Ma Tu · Huyết:</b> Auto Build có hai hướng mới, ghi rõ luật khóa chiêu cần chính khí khi đi đường tà, cảnh báo đỏ. Đã kiểm; chưa thử save đi đường tà thật.",
-    "<b>Khung Pháp lực (Auto Build):</b> sức chứa, phần vượt, trước/sau và uy vũ khí khi chọn món. Đã kiểm.",
-    "<b>Ý Cảnh · Đánh thử hai nhánh + tab Tra Cứu Ý Cảnh:</b> cách kiếm điểm, bậc và buff từng ý; thẻ đánh thử nhánh với quái thường / tinh anh. Đã kiểm hàm; chưa thử khi có ý cảnh đang chờ chọn nhánh.",
-    "<b>Linh thú theo hệ:</b> Ngự Linh Của Tôi có thẻ chọn hệ địch rồi Xếp con mang đi đánh; thẻ tìm âm địa gần cho thi khôi, dòng chôn thi khôi (game 0.3.3). Đã kiểm hàm; chưa thử thi đang chôn thật.",
-    "<b>Lộ trình Auto Kinh Mạch:</b> lập từng chặng + Bắt đầu lại, mục Món không dùng, Tối ưu thêm bước này. Chưa kiểm với kết quả nhiều chặng thật.",
-    "<b>Bí Cảnh theo mục tiêu + loại Di tích:</b> chọn bí cảnh theo thứ cần, gợi ý đội cử đi thay, loại Di tích (mở lại sau N năm). Đã kiểm hàm.",
-    "<b>Tu vi mượn, tán hỏa độc, Né trùm:</b> dòng tu vi mượn ở Tổng Quan / Đột Phá (sức mạnh trừ theo hàm game), gợi ý tán hỏa độc, ô Né trùm cho Auto Săn. Chưa kiểm với tu vi mượn thật.",
-    "<b>Kế hoạch Dị văn, Sao lưu kiếp, Cài đặt:</b> mô phỏng nuốt Dị văn ở Bản Mệnh; tự cất kiếp (giữ 3/5/10 bản), nạp từ file .vkt, Báo lỗi kèm save, mức báo Hộp Tin theo loại tin. Đã kiểm.",
-    "<b>Chủ đề Theo Game + Wiki Lộ trình nuôi ngự linh:</b> giao diện dùng màu và font game, icon món thật ở Săn Đồ / Tìm Đồ / Đấu Giá; Auto Ấp dừng đủ tất cả. Đã kiểm."
+    "<b>Canh món ngay ở Tìm:</b> mỗi món trong kết quả Tìm có nút ☆, bấm là thêm vào Săn Đồ (★), bấm lại là bỏ canh. Chưa kiểm.",
+    "<b>Màu 3 mức cho Tìm và Săn Đồ:</b> chấm đỏ = đang có, đi kịp; vàng = sắp có trong 5 năm; xám = còn xa / không đoán trước. Chưa kiểm.",
+    "<b>Viền độ hợp ở Tìm:</b> viền xanh = hợp bạn (xếp lên đầu), vàng = lộ trình sắp cần, đỏ = chưa hợp (hệ / phẩm); rê chuột xem lý do. Chưa kiểm.",
+    "<b>Luật lên kệ theo phẩm:</b> món phẩm Tiên / Thần ghi rõ chỉ lên kệ ở kinh đô, đại tông môn, Phân hội Vạn Bảo hay chỉ có qua đấu giá, cơ duyên, bí cảnh. Chưa kiểm.",
+    "<b>Bản Mệnh chấm Tương lai:</b> chấm theo nhân vật ở cảnh giới cuối với bộ kinh mạch mạnh nhất, chọn hoặc tự suy hướng build. Chưa kiểm.",
+    "<b>Ghim mảnh kinh mạch:</b> Auto Kinh Mạch, Auto Build và Xếp tay giữ nguyên mảnh đã ghim. Đã kiểm.",
+    "<b>Ngự Linh lộ trình 9 bước:</b> Wiki có lộ trình, mỗi con có dòng Bước kế tiếp. Đã kiểm."
   ],
   "nang": [
-    "<b>Đột Phá:</b> bảng Ra phẩm nào, số game đã gieo cho lần xung kích, chuỗi nếu bại lần 2-3, Trùng kết hiện Lên / Giữ / Tụt như game, khối Chạy thử. Đã kiểm.",
-    "<b>Bản Mệnh trong bộ:</b> món bản mệnh đếm vào bộ như game 0.3.3 ở Tra Cứu Bộ Món, tóm tắt Auto Build và chấm xếp. Đã kiểm.",
-    "<b>Tra Cứu nhớ bộ lọc:</b> nhớ bộ lọc, số đếm cạnh lựa chọn, nút Bỏ lọc; điểm sự kiện trên bản đồ báo món cần. Đã kiểm.",
-    "<b>Dị hỏa theo số mới của game 0.3.3:</b> đọc sống từ cân bằng game, thể chất Thú Tâm, trần tư chất ngự linh theo khuôn, thẻ cổ có đàn. Đã kiểm.",
-    "<b>Chữ và giao diện:</b> nút / nhãn viết hoa đầu câu, khung mẹo đóng sẵn, khung hẹp điện thoại gọn hơn, sửa chữ theo rà soát ngôn ngữ, thêm bản dịch en / zh cho chuỗi mới. Đã kiểm.",
-    "<b>Chợ Quanh Đây:</b> thêm món bán kèm. Chưa kiểm với tiệm có món bán kèm thật.",
-    "<b>Giảm lag:</b> Auto Build, Tổng Quan, Tra Cứu Vật Phẩm, Đột Phá mở lần đầu nhẹ hơn; việc nền khởi động chia lát 8 ms, làm nóng dữ liệu lúc rảnh; Tool tách cửa sổ bớt lag; Tìm Đồ / Auto không bị bóp khi ẩn tab. Đã đo trên save lớn: không tab nào vượt ngưỡng."
+    "<b>Săn Đồ dạng thẻ:</b> mỗi món một thẻ thu gọn, mở ra sửa số cần, giá tối đa, nút Bỏ canh; có Mở hết / Thu gọn hết; dòng ➜ nói nên làm gì bây giờ. Chưa kiểm.",
+    "<b>Giảm lag máy yếu:</b> Bản Mệnh, Auto Build, Ngự Linh, Nhật ký, Bản đồ mở nhanh hơn; bản đồ game nghỉ vẽ khi bảng Tool che màn hình; bỏ làm mờ nền. Đã kiểm.",
+    "<b>Auto Sự Kiện:</b> kiểu chỉ lấy tu vi, né sự kiện đổi thọ; Auto Săn ưu tiên màu cao, có chốt chặn tổng. Đã kiểm.",
+    "<b>Dị Hỏa:</b> hỏa độc tan theo đại cảnh giới (game 0.3.3), đánh thử với hỏa linh, giả định tính cả ngọn đang có. Đã kiểm.",
+    "<b>Tra cứu quái:</b> mục Đang Gặp Ở (quái đang có trên bản đồ, nút Đi đến); bảng đan đột phá ghi nguồn khác khi tiệm không bán. Chưa kiểm.",
+    "<b>Thể chất, thẻ món, đấu giá:</b> dòng Trong trận + tỉ lệ Luân hồi; bị động phái, thức ăn cổ trùng; đấu giá ước kịp; Auto Ấp Trứng báo trần tư chất. Chưa kiểm."
   ],
   "sua": [
-    "<b>Bảo khố tông:</b> dự đoán sự kiện không còn che lưới Đổi. Đã kiểm hàm; chưa thử màn Bảo khố thật.",
-    "<b>Hotfix game 0.3.3:</b> số dị hỏa mới, chữ Thả lửa đi, câu hỏa độc. Đã kiểm.",
-    "<b>Mã kinh mạch và Lộ trình:</b> sửa mã ngoài dải cảnh giới, báo nên chạy lại, Lộ trình báo thiếu sai, dòng Ma khí khi đặt ngưỡng. Đã kiểm.",
-    "<b>Tu vi mượn:</b> sửa tính tu vi mượn (cần dữ liệu kinh mạch). Đã kiểm hàm.",
-    "<b>Chữ thô:</b> hết chữ thô ở Đạo Chướng, nhãn Thọ nguyên, nhãn nguồn đột phá lạ (hỏa độc / nội sư môn), hết lỗi cuộn tab chưa mở. Đã kiểm."
+    "<b>iPhone không nạp được Tool:</b> sửa lỗi \"Invalid regular expression: invalid group specifier name\" trên iOS dưới 16.4. Chưa kiểm trên iPhone thật.",
+    "<b>Auto Reroll dò mãi:</b> chọn phẩm + hệ không bao giờ ra (vd Biến dị + Hỏa, Thiên + Lôi, Thiên + đủ 2 hệ) giờ báo Chưa Chạy Được kèm lý do thay vì chạy không dừng. Đã kiểm.",
+    "<b>Bản Mệnh:</b> nút Chấm và ô lọc không còn chết sau khi thẻ pháp khí tính lười; lệch cuộn đã sửa. Đã kiểm.",
+    "<b>Tương thích Họa Đồ Giám:</b> chữ Tool không làm lệch mod Họa Đồ Giám ở đấu giá. Đã kiểm."
   ]
 }

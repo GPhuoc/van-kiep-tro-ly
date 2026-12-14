@@ -1,4 +1,28 @@
-# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.25.0)
+# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.26.0)
+
+## Bản 8.26.0 · Canh đồ gọn, sửa iPhone
+### Tính năng mới
+- **Canh món ngay ở Tìm:** mỗi món trong kết quả Tìm có nút ☆, bấm là thêm vào Săn Đồ (★), bấm lại là bỏ canh. Chưa kiểm.
+- **Màu 3 mức cho Tìm và Săn Đồ:** chấm đỏ = đang có, đi kịp; vàng = sắp có trong 5 năm; xám = còn xa / không đoán trước. Chưa kiểm.
+- **Viền độ hợp ở Tìm:** viền xanh = hợp bạn (xếp lên đầu), vàng = lộ trình sắp cần, đỏ = chưa hợp (hệ / phẩm); rê chuột xem lý do. Chưa kiểm.
+- **Luật lên kệ theo phẩm:** món phẩm Tiên / Thần ghi rõ chỉ lên kệ ở kinh đô, đại tông môn, Phân hội Vạn Bảo hay chỉ có qua đấu giá, cơ duyên, bí cảnh. Chưa kiểm.
+- **Bản Mệnh chấm Tương lai:** chấm theo nhân vật ở cảnh giới cuối với bộ kinh mạch mạnh nhất, chọn hoặc tự suy hướng build. Chưa kiểm.
+- **Ghim mảnh kinh mạch:** Auto Kinh Mạch, Auto Build và Xếp tay giữ nguyên mảnh đã ghim. Đã kiểm.
+- **Ngự Linh lộ trình 9 bước:** Wiki có lộ trình, mỗi con có dòng Bước kế tiếp. Đã kiểm.
+
+### Nâng cấp tính năng
+- **Săn Đồ dạng thẻ:** mỗi món một thẻ thu gọn, mở ra sửa số cần, giá tối đa, nút Bỏ canh; có Mở hết / Thu gọn hết; dòng ➜ nói nên làm gì bây giờ. Chưa kiểm.
+- **Giảm lag máy yếu:** Bản Mệnh, Auto Build, Ngự Linh, Nhật ký, Bản đồ mở nhanh hơn; bản đồ game nghỉ vẽ khi bảng Tool che màn hình; bỏ làm mờ nền. Đã kiểm.
+- **Auto Sự Kiện:** kiểu chỉ lấy tu vi, né sự kiện đổi thọ; Auto Săn ưu tiên màu cao, có chốt chặn tổng. Đã kiểm.
+- **Dị Hỏa:** hỏa độc tan theo đại cảnh giới (game 0.3.3), đánh thử với hỏa linh, giả định tính cả ngọn đang có. Đã kiểm.
+- **Tra cứu quái:** mục Đang Gặp Ở (quái đang có trên bản đồ, nút Đi đến); bảng đan đột phá ghi nguồn khác khi tiệm không bán. Chưa kiểm.
+- **Thể chất, thẻ món, đấu giá:** dòng Trong trận + tỉ lệ Luân hồi; bị động phái, thức ăn cổ trùng; đấu giá ước kịp; Auto Ấp Trứng báo trần tư chất. Chưa kiểm.
+
+### Sửa lỗi
+- **iPhone không nạp được Tool:** sửa lỗi "Invalid regular expression: invalid group specifier name" trên iOS dưới 16.4. Chưa kiểm trên iPhone thật.
+- **Auto Reroll dò mãi:** chọn phẩm + hệ không bao giờ ra (vd Biến dị + Hỏa, Thiên + Lôi, Thiên + đủ 2 hệ) giờ báo Chưa Chạy Được kèm lý do thay vì chạy không dừng. Đã kiểm.
+- **Bản Mệnh:** nút Chấm và ô lọc không còn chết sau khi thẻ pháp khí tính lười; lệch cuộn đã sửa. Đã kiểm.
+- **Tương thích Họa Đồ Giám:** chữ Tool không làm lệch mod Họa Đồ Giám ở đấu giá. Đã kiểm.
 
 ## Bản 8.25.0 · Quỷ Thị, Dị Hỏa, hướng Nho/Ma, tu vi mượn, giảm lag
 ### Tính năng mới
