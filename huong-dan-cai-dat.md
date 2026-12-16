@@ -1,4 +1,32 @@
-# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.26.0)
+# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.27.0)
+
+## Bản 8.27.0 · So bộ ở Vực, xem trước sự kiện
+### Tính năng mới
+- **Ẩn dấu điểm nghịch trên lưới game:** tab Auto Build hoặc Hệ Thống có ô tích để giấu tam giác đỏ trên lưới kinh mạch. Chỉ giấu hình, điểm nghịch vẫn tính. Mặc định tắt. Đã kiểm.
+- **So Sức Ở Vực:** bảng trong Chấm Các Bộ, cho các bộ đánh cùng tầng Vực, có cột điểm nghịch làm mất bao nhiêu và kết luận. Đã kiểm.
+- **Vực đánh thử từ tầng cũ:** Trận > Vực chọn được tầng bắt đầu, hoặc thử từng tầng riêng với đầy máu. Đã kiểm.
+- **Sự kiện xem trước nhiều bước:** mở từng lựa chọn con, thấy được / mất gì; trận trong đó được đánh thử. Đã kiểm.
+- **Auto Build tính đồ cất trong động phủ, tĩnh thất:** ghi rõ nơi cất và món cần lấy về. Đã kiểm.
+- **Thanh dẫn từng chặng:** theo dõi đường đi nhiều chặng, tới nơi tự sang chặng sau. Đã kiểm.
+- **Đan khai thông:** nút Uống hoặc Tìm chỗ bán ngay ở phần Mở Ô kinh mạch khi còn ô tắc. Đã kiểm hiển thị, chưa kiểm uống thật.
+- **Ma khí:** dòng Ma khí ở Tổng Quan; Auto không về sư môn khi dễ bị nhận ra. Đã kiểm trên bản sao.
+- **Báo hái được ngay chỗ đứng:** báo nổi khi nơi đang đứng có thuốc hái được, bật ở tab Hái Thuốc (mặc định tắt). Chưa kiểm.
+- **Đột phá ghi rõ hậu quả khi bại:** bảng Nếu bại và nút Chạy thử. Chưa kiểm.
+
+### Nâng cấp tính năng
+- **Auto Build:** chấm theo sức đánh thật, không trả về bộ yếu hơn bộ đã lưu. Thiếu ngự lực thì trừ điểm theo số con phải ở lại, không ép đủ cả đàn. Bộ xếp ra vẫn có thể kém bộ tự xếp tay, nên so ở Chấm Các Bộ trước khi dùng. Đã kiểm.
+- **Món Chủ Đạo:** đặt mức riêng từng món, có mức Tối đa. Chưa kiểm hết.
+- **Săn Đồ:** thêm nguồn Bảo khố tông, nhãn Gấp, chọn tầm xa 5 / 10 / 20. Đã kiểm.
+- **Tìm Theo Hình:** có Bộ Lọc Nâng Cao như Vật Phẩm. Chưa kiểm hết.
+- **Giá bán so với thường:** bảng đan, phù, bảo, trận ghi đắt hay rẻ hơn mấy phần trăm. Chưa kiểm hết.
+- **Theo luật game 14-16/12:** điểm nghịch, Ngũ hành linh căn, dị hỏa, ngự linh. Đã kiểm phần điểm nghịch.
+- **Nhẹ hơn:** bớt việc lúc tải trang, các tab danh sách dài vẽ ít hơn. Đã kiểm.
+
+### Sửa lỗi
+- **Hướng Dẫn Nhanh:** đóng Tool giữa chừng không còn khung che màn game. Đã kiểm.
+- **Thanh dẫn chặng trên điện thoại:** không còn đè hộp hành động của game. Đã kiểm.
+- **Auto Reroll Ô Chọn:** chỉ cho chọn tổ hợp huyệt game gieo ra được. Chưa kiểm hết.
+- **Bảng Vực:** đếm đúng khi đã qua tầng 32, Tự Lặn không dừng sai từ tầng 62. Đã kiểm.
 
 ## Bản 8.26.0 · Canh đồ gọn, sửa iPhone
 ### Tính năng mới

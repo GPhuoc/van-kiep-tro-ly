@@ -1,30 +1,34 @@
 {
-  "version": "8.26.0",
-  "ngay": "14/12/2026",
-  "tep": "ban/8.26.0/main.js",
-  "kich_thuoc": 3787621,
-  "sha256": "278752e7e0f1cd2eafe89ce3139bc1f43ad2a83c17fd1231e59ef36ee3564d03",
+  "version": "8.27.0",
+  "ngay": "16/12/2026",
+  "tep": "ban/8.27.0/main.js",
+  "kich_thuoc": 4068753,
+  "sha256": "2f1a409355f140a56fb1fee4b8601e441c4ee16a5b9baa488aa83e738a300da7",
   "moi": [
-    "<b>Canh món ngay ở Tìm:</b> mỗi món trong kết quả Tìm có nút ☆, bấm là thêm vào Săn Đồ (★), bấm lại là bỏ canh. Chưa kiểm.",
-    "<b>Màu 3 mức cho Tìm và Săn Đồ:</b> chấm đỏ = đang có, đi kịp; vàng = sắp có trong 5 năm; xám = còn xa / không đoán trước. Chưa kiểm.",
-    "<b>Viền độ hợp ở Tìm:</b> viền xanh = hợp bạn (xếp lên đầu), vàng = lộ trình sắp cần, đỏ = chưa hợp (hệ / phẩm); rê chuột xem lý do. Chưa kiểm.",
-    "<b>Luật lên kệ theo phẩm:</b> món phẩm Tiên / Thần ghi rõ chỉ lên kệ ở kinh đô, đại tông môn, Phân hội Vạn Bảo hay chỉ có qua đấu giá, cơ duyên, bí cảnh. Chưa kiểm.",
-    "<b>Bản Mệnh chấm Tương lai:</b> chấm theo nhân vật ở cảnh giới cuối với bộ kinh mạch mạnh nhất, chọn hoặc tự suy hướng build. Chưa kiểm.",
-    "<b>Ghim mảnh kinh mạch:</b> Auto Kinh Mạch, Auto Build và Xếp tay giữ nguyên mảnh đã ghim. Đã kiểm.",
-    "<b>Ngự Linh lộ trình 9 bước:</b> Wiki có lộ trình, mỗi con có dòng Bước kế tiếp. Đã kiểm."
+    "<b>Ẩn dấu điểm nghịch trên lưới game:</b> tab Auto Build hoặc Hệ Thống có ô tích để giấu tam giác đỏ trên lưới kinh mạch. Chỉ giấu hình, điểm nghịch vẫn tính. Mặc định tắt. Đã kiểm.",
+    "<b>So Sức Ở Vực:</b> bảng trong Chấm Các Bộ, cho các bộ đánh cùng tầng Vực, có cột điểm nghịch làm mất bao nhiêu và kết luận. Đã kiểm.",
+    "<b>Vực đánh thử từ tầng cũ:</b> Trận > Vực chọn được tầng bắt đầu, hoặc thử từng tầng riêng với đầy máu. Đã kiểm.",
+    "<b>Sự kiện xem trước nhiều bước:</b> mở từng lựa chọn con, thấy được / mất gì; trận trong đó được đánh thử. Đã kiểm.",
+    "<b>Auto Build tính đồ cất trong động phủ, tĩnh thất:</b> ghi rõ nơi cất và món cần lấy về. Đã kiểm.",
+    "<b>Thanh dẫn từng chặng:</b> theo dõi đường đi nhiều chặng, tới nơi tự sang chặng sau. Đã kiểm.",
+    "<b>Đan khai thông:</b> nút Uống hoặc Tìm chỗ bán ngay ở phần Mở Ô kinh mạch khi còn ô tắc. Đã kiểm hiển thị, chưa kiểm uống thật.",
+    "<b>Ma khí:</b> dòng Ma khí ở Tổng Quan; Auto không về sư môn khi dễ bị nhận ra. Đã kiểm trên bản sao.",
+    "<b>Báo hái được ngay chỗ đứng:</b> báo nổi khi nơi đang đứng có thuốc hái được, bật ở tab Hái Thuốc (mặc định tắt). Chưa kiểm.",
+    "<b>Đột phá ghi rõ hậu quả khi bại:</b> bảng Nếu bại và nút Chạy thử. Chưa kiểm."
   ],
   "nang": [
-    "<b>Săn Đồ dạng thẻ:</b> mỗi món một thẻ thu gọn, mở ra sửa số cần, giá tối đa, nút Bỏ canh; có Mở hết / Thu gọn hết; dòng ➜ nói nên làm gì bây giờ. Chưa kiểm.",
-    "<b>Giảm lag máy yếu:</b> Bản Mệnh, Auto Build, Ngự Linh, Nhật ký, Bản đồ mở nhanh hơn; bản đồ game nghỉ vẽ khi bảng Tool che màn hình; bỏ làm mờ nền. Đã kiểm.",
-    "<b>Auto Sự Kiện:</b> kiểu chỉ lấy tu vi, né sự kiện đổi thọ; Auto Săn ưu tiên màu cao, có chốt chặn tổng. Đã kiểm.",
-    "<b>Dị Hỏa:</b> hỏa độc tan theo đại cảnh giới (game 0.3.3), đánh thử với hỏa linh, giả định tính cả ngọn đang có. Đã kiểm.",
-    "<b>Tra cứu quái:</b> mục Đang Gặp Ở (quái đang có trên bản đồ, nút Đi đến); bảng đan đột phá ghi nguồn khác khi tiệm không bán. Chưa kiểm.",
-    "<b>Thể chất, thẻ món, đấu giá:</b> dòng Trong trận + tỉ lệ Luân hồi; bị động phái, thức ăn cổ trùng; đấu giá ước kịp; Auto Ấp Trứng báo trần tư chất. Chưa kiểm."
+    "<b>Auto Build:</b> chấm theo sức đánh thật, không trả về bộ yếu hơn bộ đã lưu. Thiếu ngự lực thì trừ điểm theo số con phải ở lại, không ép đủ cả đàn. Bộ xếp ra vẫn có thể kém bộ tự xếp tay, nên so ở Chấm Các Bộ trước khi dùng. Đã kiểm.",
+    "<b>Món Chủ Đạo:</b> đặt mức riêng từng món, có mức Tối đa. Chưa kiểm hết.",
+    "<b>Săn Đồ:</b> thêm nguồn Bảo khố tông, nhãn Gấp, chọn tầm xa 5 / 10 / 20. Đã kiểm.",
+    "<b>Tìm Theo Hình:</b> có Bộ Lọc Nâng Cao như Vật Phẩm. Chưa kiểm hết.",
+    "<b>Giá bán so với thường:</b> bảng đan, phù, bảo, trận ghi đắt hay rẻ hơn mấy phần trăm. Chưa kiểm hết.",
+    "<b>Theo luật game 14-16/12:</b> điểm nghịch, Ngũ hành linh căn, dị hỏa, ngự linh. Đã kiểm phần điểm nghịch.",
+    "<b>Nhẹ hơn:</b> bớt việc lúc tải trang, các tab danh sách dài vẽ ít hơn. Đã kiểm."
   ],
   "sua": [
-    "<b>iPhone không nạp được Tool:</b> sửa lỗi \"Invalid regular expression: invalid group specifier name\" trên iOS dưới 16.4. Chưa kiểm trên iPhone thật.",
-    "<b>Auto Reroll dò mãi:</b> chọn phẩm + hệ không bao giờ ra (vd Biến dị + Hỏa, Thiên + Lôi, Thiên + đủ 2 hệ) giờ báo Chưa Chạy Được kèm lý do thay vì chạy không dừng. Đã kiểm.",
-    "<b>Bản Mệnh:</b> nút Chấm và ô lọc không còn chết sau khi thẻ pháp khí tính lười; lệch cuộn đã sửa. Đã kiểm.",
-    "<b>Tương thích Họa Đồ Giám:</b> chữ Tool không làm lệch mod Họa Đồ Giám ở đấu giá. Đã kiểm."
+    "<b>Hướng Dẫn Nhanh:</b> đóng Tool giữa chừng không còn khung che màn game. Đã kiểm.",
+    "<b>Thanh dẫn chặng trên điện thoại:</b> không còn đè hộp hành động của game. Đã kiểm.",
+    "<b>Auto Reroll Ô Chọn:</b> chỉ cho chọn tổ hợp huyệt game gieo ra được. Chưa kiểm hết.",
+    "<b>Bảng Vực:</b> đếm đúng khi đã qua tầng 32, Tự Lặn không dừng sai từ tầng 62. Đã kiểm."
   ]
 }
