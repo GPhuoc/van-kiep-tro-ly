@@ -1,4 +1,31 @@
-# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.27.0)
+# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.28.0)
+
+## Bản 8.28.0 · Tìm bộ đánh mạnh nhất, Bảng Nhanh
+### Tính năng mới
+- **Tìm Bộ Đánh Mạnh Nhất:** thẻ mới trong tab Auto Build. Tool thử nhiều cách cài đặt (mục tiêu Chiến đấu / Công / Thủ, hướng xếp, ghim chiêu mạnh nhất mức Tối đa), cho mọi bộ tìm được cùng bộ đang xếp và bộ đã lưu đánh chung một bộ trận thật rồi xếp hạng; mỗi hàng có nút Áp dụng (hoàn tác được) và Dùng cài đặt này. Tìm nhanh vài phút; Tìm kỹ lâu hơn, loại dần qua 3 vòng, có kiểm chéo bộ bị loại. Chạy nền, không đổi cài đặt của bạn. Đã kiểm (Tìm kỹ đã kiểm bản rút gọn).
+- **Bảng Nhanh (màn đầu Tool):** lối tắt, công tắc, ghim, mục Tôi muốn…, hàng Hay Dùng, thẻ Tùy Chỉnh Tool (phím tắt, nút nổi, ẩn mục, chạy ngầm); 🔍 tìm cả công tắc và nút. Đã kiểm.
+- **Tra cứu vật phẩm theo loại:** lưới Món theo loại như túi game, chọn loại con, dòng Đang xem, gõ từ đồng nghĩa cũng ra loại. Đã kiểm.
+- **Kỳ Trùng Bảng:** tab mới trong Ngự Linh (Thập Đại Kỳ Trùng, hạng, cây tiến hóa, chỗ gặp). Ngự Linh Của Tôi có nút Ấp trứng, Cho ăn tự động (mặc định tắt). Đã kiểm.
+- **Giải trò trong sự kiện:** thẻ gợi ý giải trận / phá cơ quan. Bí cảnh có chip Bước kế (cửa ra gần nhất, khu đích). Vực Vô Nhai Uyên có dòng dị bảo theo tầng. Đã kiểm.
+- **Món Chủ Đạo:** ô Giữ linh lực ≥ 3 lượt và ô Giữ sát thương khi nén pháp lực; bảng Phân tích món chủ đạo; lưới xem trước đánh dấu món chủ đạo (K) và kinh lộ. Đã kiểm.
+- **Nút Tối ưu thêm (Auto Build):** chạy thêm từ bộ vừa tìm để ra bộ tốt hơn. Đã kiểm.
+
+### Nâng cấp tính năng
+- **Nhãn trận đúng như game:** chip trên nút lựa chọn ghi dự kiến thật của game (Tốc chiến được / Thắng lành lặn / Thắng thương nhẹ / thương nặng / Dự kiến thua); tên cảnh giới địch đúng cách game gọi. Đã kiểm.
+- **Ghim chiêu mức Tối đa:** giữ được hệ số món chính như bộ xếp tay (kiếm tu: ×13,4 bằng bộ tay khi cho dùng món tà, ×12,5 khi Tiên Tu). Đã kiểm.
+- **Auto Build báo rõ:** nói từng món vì sao bộ đang xếp bị loại kèm cách sửa, cảnh báo khi chiêu mạnh nhất bị hạ (có nút ghim), dòng bộ mới đánh yếu hơn. Đã kiểm.
+- **Sự kiện:** hiện thêm 6 loại hậu quả trước bị bỏ, mức chữ dưới lựa chọn Tối giản / Vừa / Đủ, màu dịu hơn khi bảo vệ mắt; Auto Sự Kiện có chip hậu quả chấp nhận. Đã kiểm.
+- **Auto Săn, Bán Đồ, Sao Lưu Kiếp:** xử trí kẻ bại thêm Phế tu vi / Sưu hồn; Bán Đồ có ô Giữ Món; Sao Lưu gom theo kiếp, giữ tới 20 bản. Đã kiểm.
+- **Tìm NPC, Tìm Đồ, Kế Hoạch Đi, Chỉ đường:** nút Quan tâm NPC, Tìm chỗ khác khi tới nơi không thấy, ghé hảo hữu, điểm dừng tránh tử địa. Đã kiểm.
+- **Đỡ lag:** thẻ ngoài màn hình chưa vẽ tới khi cuộn tới; tab Auto Build mở lần đầu ~85 ms (trước 120-140); tab Luyện Đan không tính lại công thức; Luyện Đan / Thành Tựu / Thiên Kiêu hiện khung trước. Đã kiểm.
+- **Bản tiếng Anh / Trung:** dịch đủ chữ mới; 'Tối đa' (mức món chủ đạo) dịch là Max / 最大. Đã kiểm.
+
+### Sửa lỗi
+- **Auto Build treo lâu:** hai lần xếp chạy cùng lúc (Auto chạy nền + bấm tay) làm đồng hồ đứng, chạy tới 5-15 phút; nay dừng đúng hạn. Đã kiểm.
+- **Tìm bộ, Áp dụng kết quả cũ:** đổi bộ kinh mạch sau khi tìm thì không áp nhầm; đổi bố cục thì hỏi lại. Đã kiểm.
+- **Hướng build:** bị động theo loại vũ khí ghi 'Vũ Khí Uy (Kiếm) +4,0%' thay vì '+[object Object]'. Đã kiểm.
+- **Sao lưu kiếp:** không tự sao lưu 'sắp đột phá lớn' khi đã ở Hóa Thần đại viên mãn. Đã kiểm.
+- **Bản Mệnh:** nhận 3 văn mới (Phản Đòn, Hồi Xuân, Tịnh Hóa) và tên văn đọc sống từ game. Đã kiểm.
 
 ## Bản 8.27.0 · So bộ ở Vực, xem trước sự kiện
 ### Tính năng mới
