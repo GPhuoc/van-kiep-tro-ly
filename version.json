@@ -1,33 +1,35 @@
 {
-  "version": "8.28.0",
-  "ngay": "18/12/2026",
-  "tep": "ban/8.28.0/main.js",
-  "kich_thuoc": 4308252,
-  "sha256": "e41a6125cd663259e1dd9f4305c122f62da40e80c3992dbadf24c0ad1e328eae",
+  "version": "8.29.0",
+  "ngay": "21/12/2026",
+  "tep": "ban/8.29.0/main.js",
+  "kich_thuoc": 4844091,
+  "sha256": "bdc61868533a2f61bd102b4e60c2b24e4ab34cc4bc693f3b8d0d824f6fa53260",
   "moi": [
-    "<b>Tìm Bộ Đánh Mạnh Nhất:</b> thẻ mới trong tab Auto Build. Tool thử nhiều cách cài đặt (mục tiêu Chiến đấu / Công / Thủ, hướng xếp, ghim chiêu mạnh nhất mức Tối đa), cho mọi bộ tìm được cùng bộ đang xếp và bộ đã lưu đánh chung một bộ trận thật rồi xếp hạng; mỗi hàng có nút Áp dụng (hoàn tác được) và Dùng cài đặt này. Tìm nhanh vài phút; Tìm kỹ lâu hơn, loại dần qua 3 vòng, có kiểm chéo bộ bị loại. Chạy nền, không đổi cài đặt của bạn. Đã kiểm (Tìm kỹ đã kiểm bản rút gọn).",
-    "<b>Bảng Nhanh (màn đầu Tool):</b> lối tắt, công tắc, ghim, mục Tôi muốn…, hàng Hay Dùng, thẻ Tùy Chỉnh Tool (phím tắt, nút nổi, ẩn mục, chạy ngầm); 🔍 tìm cả công tắc và nút. Đã kiểm.",
-    "<b>Tra cứu vật phẩm theo loại:</b> lưới Món theo loại như túi game, chọn loại con, dòng Đang xem, gõ từ đồng nghĩa cũng ra loại. Đã kiểm.",
-    "<b>Kỳ Trùng Bảng:</b> tab mới trong Ngự Linh (Thập Đại Kỳ Trùng, hạng, cây tiến hóa, chỗ gặp). Ngự Linh Của Tôi có nút Ấp trứng, Cho ăn tự động (mặc định tắt). Đã kiểm.",
-    "<b>Giải trò trong sự kiện:</b> thẻ gợi ý giải trận / phá cơ quan. Bí cảnh có chip Bước kế (cửa ra gần nhất, khu đích). Vực Vô Nhai Uyên có dòng dị bảo theo tầng. Đã kiểm.",
-    "<b>Món Chủ Đạo:</b> ô Giữ linh lực ≥ 3 lượt và ô Giữ sát thương khi nén pháp lực; bảng Phân tích món chủ đạo; lưới xem trước đánh dấu món chủ đạo (K) và kinh lộ. Đã kiểm.",
-    "<b>Nút Tối ưu thêm (Auto Build):</b> chạy thêm từ bộ vừa tìm để ra bộ tốt hơn. Đã kiểm."
+    "<b>Đột Phá nhìn một cái:</b> tab Đột Phá & Thọ mở ra là một thẻ \"Lần Đột Phá Này Thành Hay Bại?\" (câu kết luận, tỉ lệ, nếu bại thì ra sao) và bảng Mọi Cảnh Giới Sắp Tới (dễ / vừa / khó). Ô nổi \"Đột phá\" trong nút Mod (tắt được ở Bảng Nhanh). Auto Reroll lọc được theo số gieo đột phá (khi bạn đã đồng ý xem số gieo). Đã kiểm.",
+    "<b>Cần Làm Ngay:</b> thẻ ở Bảng Nhanh gom việc nên làm bây giờ (đột phá, đan, đặt hàng, sơn trang, chuỗi kỳ ngộ đang đi, việc định kỳ của tông / nhà), bấm là tới đúng chỗ. Đã kiểm.",
+    "<b>Đời phàm, sơn trang, chuỗi đang đi:</b> thẻ Nhập Thế (thọ còn lại, nới bình cảnh nhờ đời phàm), thẻ sơn trang, chuỗi kỳ ngộ đang đi và việc định kỳ. Đã kiểm.",
+    "<b>Chạy Lộ Trình (Kế Hoạch Đi):</b> lập lộ trình nhiều điểm có hái thuốc và săn rồi để Tool tự đi; tránh nơi nguy hiểm; với ổ thuốc có kẻ canh thì Tool ước thắng trước rồi mới hái. Đã kiểm.",
+    "<b>Tab Auto Săn Yêu</b> riêng, gọn hơn. Đã kiểm.",
+    "<b>Auto mini game:</b> chọn Bỏ qua / Tự chơi / Né khi gặp mini game ở Auto Sự Kiện, Auto Săn, Auto Buôn. Đã kiểm.",
+    "<b>Auto Reroll Thử Thách:</b> mục Thử Thách (Khổ Tu), cả Tuyệt Mệnh; lưới huyệt đạo dễ chọn hơn (Thẳng hàng / Dồn cụm / Ô tự chọn kèm tỉ lệ); ô Tên nhân vật. Đã kiểm.",
+    "<b>Sự kiện xem kết quả ngay trong hộp của game:</b> dòng kết quả gắn dưới từng lựa chọn của game, không trùng phần xem trước của game; \"Mở tiếp N lựa chọn\" bấm vào xem kết quả từng lựa chọn sau. Đã kiểm.",
+    "<b>Tìm Đồ: đấu giá sắp tới và truyền tống:</b> xem trước đấu giá sắp mở (món nào có / không), dòng trận truyền tống gần nhất dưới mỗi tiệm. Đã kiểm.",
+    "<b>Tra cứu đủ:</b> Địa Danh có cả nơi ẩn, nơi còn phủ mây, sông, đảo; Tìm nhanh có thêm Thể Chất, Linh Căn, Thuật Ngữ, NPC Có Tên; vật phẩm mới cập nhật có chip \"mới\". Đã kiểm.",
+    "<b>Đo lag 1 phút (tab Báo Lỗi):</b> nay ghi cả khung bị đứng, do đoạn mã nào (Tool hay game), lúc đó đang gõ / cuộn / đổi cỡ. Bị lag thì bấm đo, làm lại việc gây lag, rồi Chép kết quả gửi người làm Tool. Đã kiểm."
   ],
   "nang": [
-    "<b>Nhãn trận đúng như game:</b> chip trên nút lựa chọn ghi dự kiến thật của game (Tốc chiến được / Thắng lành lặn / Thắng thương nhẹ / thương nặng / Dự kiến thua); tên cảnh giới địch đúng cách game gọi. Đã kiểm.",
-    "<b>Ghim chiêu mức Tối đa:</b> giữ được hệ số món chính như bộ xếp tay (kiếm tu: ×13,4 bằng bộ tay khi cho dùng món tà, ×12,5 khi Tiên Tu). Đã kiểm.",
-    "<b>Auto Build báo rõ:</b> nói từng món vì sao bộ đang xếp bị loại kèm cách sửa, cảnh báo khi chiêu mạnh nhất bị hạ (có nút ghim), dòng bộ mới đánh yếu hơn. Đã kiểm.",
-    "<b>Sự kiện:</b> hiện thêm 6 loại hậu quả trước bị bỏ, mức chữ dưới lựa chọn Tối giản / Vừa / Đủ, màu dịu hơn khi bảo vệ mắt; Auto Sự Kiện có chip hậu quả chấp nhận. Đã kiểm.",
-    "<b>Auto Săn, Bán Đồ, Sao Lưu Kiếp:</b> xử trí kẻ bại thêm Phế tu vi / Sưu hồn; Bán Đồ có ô Giữ Món; Sao Lưu gom theo kiếp, giữ tới 20 bản. Đã kiểm.",
-    "<b>Tìm NPC, Tìm Đồ, Kế Hoạch Đi, Chỉ đường:</b> nút Quan tâm NPC, Tìm chỗ khác khi tới nơi không thấy, ghé hảo hữu, điểm dừng tránh tử địa. Đã kiểm.",
-    "<b>Đỡ lag:</b> thẻ ngoài màn hình chưa vẽ tới khi cuộn tới; tab Auto Build mở lần đầu ~85 ms (trước 120-140); tab Luyện Đan không tính lại công thức; Luyện Đan / Thành Tựu / Thiên Kiêu hiện khung trước. Đã kiểm.",
-    "<b>Bản tiếng Anh / Trung:</b> dịch đủ chữ mới; 'Tối đa' (mức món chủ đạo) dịch là Max / 最大. Đã kiểm."
+    "<b>Auto Build ít đồ:</b> Ưu tiên kín ô, Món chính (Có mặt / Dồn mạnh / Dồn hết, Để Tool chọn giúp), thẻ \"Kín N/M ô\", Món mạnh không vào bộ, So với bộ bạn tự xếp. Đã kiểm.",
+    "<b>Bố cục dễ nhìn:</b> chữ to hơn (không còn chữ dưới 13), thanh đầu gọn (nút phụ vào menu ⋯), nút Cách dùng, Gập hết, ô tìm dính trên đầu. Đã kiểm.",
+    "<b>Theo game 0.3.4 và các bản 19-20/12:</b> nhãn sự kiện mới (uy áp cảnh giới, tha / nhận lễ tạ tội / lễ mừng, sai đệ tử đi thay, đánh người thân), thành tựu Danh Tiếng và Ác Danh, cứu viện giữa trận (Auto Rút cùng), chia đồ bí cảnh, linh điền trụ sở, món khóa không bị cho linh vật ăn. Đã kiểm.",
+    "<b>Đọc số sống từ game:</b> trần chỉ số, sức thể tu, sinh khắc, huyệt, tên nơi, tính cách, loài… lấy từ game thay cho số chép sẵn, game đổi là Tool đổi theo. Đã kiểm.",
+    "<b>Quỷ Thị:</b> nhãn GIẢ / thật / đã đổi ngay dưới tên món. Bản Đồ ước sức dần khi rảnh, không còn nút Ước trận. Đã kiểm.",
+    "<b>Dịch tiếng Anh / tiếng Trung:</b> thêm vài nghìn chuỗi, không còn câu lẫn tiếng Việt (trừ tên riêng). Đã kiểm."
   ],
   "sua": [
-    "<b>Auto Build treo lâu:</b> hai lần xếp chạy cùng lúc (Auto chạy nền + bấm tay) làm đồng hồ đứng, chạy tới 5-15 phút; nay dừng đúng hạn. Đã kiểm.",
-    "<b>Tìm bộ, Áp dụng kết quả cũ:</b> đổi bộ kinh mạch sau khi tìm thì không áp nhầm; đổi bố cục thì hỏi lại. Đã kiểm.",
-    "<b>Hướng build:</b> bị động theo loại vũ khí ghi 'Vũ Khí Uy (Kiếm) +4,0%' thay vì '+[object Object]'. Đã kiểm.",
-    "<b>Sao lưu kiếp:</b> không tự sao lưu 'sắp đột phá lớn' khi đã ở Hóa Thần đại viên mãn. Đã kiểm.",
-    "<b>Bản Mệnh:</b> nhận 3 văn mới (Phản Đòn, Hồi Xuân, Tịnh Hóa) và tên văn đọc sống từ game. Đã kiểm."
+    "<b>Tìm & Săn Đồ đơ cứng:</b> mở tab khi danh sách Săn Đồ có món không còn đứng hình cả phút; bấm Tìm nhanh hơn, quét nền nhẹ hơn. Đã kiểm.",
+    "<b>Đỡ lag nhiều tab:</b> danh sách dài vẽ phần đầu trước, phần nặng vẽ sau theo lát (Đột Phá, Kinh Mạch, Bảng Nhanh, Ngự Linh, Tra Cứu); Đánh thử không đơ; quay lại tab giữ đúng chỗ cuộn. Đã kiểm.",
+    "<b>Gợi ý tên khi gõ:</b> thay danh sách gợi ý của trình duyệt bằng hộp gợi ý của Tool, chọn được cả khi bàn phím điện thoại đang ghép chữ. Đã kiểm.",
+    "<b>Chữ hiển thị sai nghĩa / chữ thô:</b> tâm ma bớt / tăng đúng dấu, nhãn trận đúng như game, sự kiện không còn mã thô, số nhỏ không về 0. Đã kiểm.",
+    "<b>Hệ Thống, Hộp Tin, Báo Lỗi mở được ở Bến Vong Xuyên.</b> Đã kiểm."
   ]
 }

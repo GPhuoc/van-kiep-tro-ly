@@ -1,4 +1,33 @@
-# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.28.0)
+# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.29.0)
+
+## Bản 8.29.0 · Đột phá nhìn một cái, Tìm Đồ hết đơ
+### Tính năng mới
+- **Đột Phá nhìn một cái:** tab Đột Phá & Thọ mở ra là một thẻ "Lần Đột Phá Này Thành Hay Bại?" (câu kết luận, tỉ lệ, nếu bại thì ra sao) và bảng Mọi Cảnh Giới Sắp Tới (dễ / vừa / khó). Ô nổi "Đột phá" trong nút Mod (tắt được ở Bảng Nhanh). Auto Reroll lọc được theo số gieo đột phá (khi bạn đã đồng ý xem số gieo). Đã kiểm.
+- **Cần Làm Ngay:** thẻ ở Bảng Nhanh gom việc nên làm bây giờ (đột phá, đan, đặt hàng, sơn trang, chuỗi kỳ ngộ đang đi, việc định kỳ của tông / nhà), bấm là tới đúng chỗ. Đã kiểm.
+- **Đời phàm, sơn trang, chuỗi đang đi:** thẻ Nhập Thế (thọ còn lại, nới bình cảnh nhờ đời phàm), thẻ sơn trang, chuỗi kỳ ngộ đang đi và việc định kỳ. Đã kiểm.
+- **Chạy Lộ Trình (Kế Hoạch Đi):** lập lộ trình nhiều điểm có hái thuốc và săn rồi để Tool tự đi; tránh nơi nguy hiểm; với ổ thuốc có kẻ canh thì Tool ước thắng trước rồi mới hái. Đã kiểm.
+- **Tab Auto Săn Yêu** riêng, gọn hơn. Đã kiểm.
+- **Auto mini game:** chọn Bỏ qua / Tự chơi / Né khi gặp mini game ở Auto Sự Kiện, Auto Săn, Auto Buôn. Đã kiểm.
+- **Auto Reroll Thử Thách:** mục Thử Thách (Khổ Tu), cả Tuyệt Mệnh; lưới huyệt đạo dễ chọn hơn (Thẳng hàng / Dồn cụm / Ô tự chọn kèm tỉ lệ); ô Tên nhân vật. Đã kiểm.
+- **Sự kiện xem kết quả ngay trong hộp của game:** dòng kết quả gắn dưới từng lựa chọn của game, không trùng phần xem trước của game; "Mở tiếp N lựa chọn" bấm vào xem kết quả từng lựa chọn sau. Đã kiểm.
+- **Tìm Đồ: đấu giá sắp tới và truyền tống:** xem trước đấu giá sắp mở (món nào có / không), dòng trận truyền tống gần nhất dưới mỗi tiệm. Đã kiểm.
+- **Tra cứu đủ:** Địa Danh có cả nơi ẩn, nơi còn phủ mây, sông, đảo; Tìm nhanh có thêm Thể Chất, Linh Căn, Thuật Ngữ, NPC Có Tên; vật phẩm mới cập nhật có chip "mới". Đã kiểm.
+- **Đo lag 1 phút (tab Báo Lỗi):** nay ghi cả khung bị đứng, do đoạn mã nào (Tool hay game), lúc đó đang gõ / cuộn / đổi cỡ. Bị lag thì bấm đo, làm lại việc gây lag, rồi Chép kết quả gửi người làm Tool. Đã kiểm.
+
+### Nâng cấp tính năng
+- **Auto Build ít đồ:** Ưu tiên kín ô, Món chính (Có mặt / Dồn mạnh / Dồn hết, Để Tool chọn giúp), thẻ "Kín N/M ô", Món mạnh không vào bộ, So với bộ bạn tự xếp. Đã kiểm.
+- **Bố cục dễ nhìn:** chữ to hơn (không còn chữ dưới 13), thanh đầu gọn (nút phụ vào menu ⋯), nút Cách dùng, Gập hết, ô tìm dính trên đầu. Đã kiểm.
+- **Theo game 0.3.4 và các bản 19-20/12:** nhãn sự kiện mới (uy áp cảnh giới, tha / nhận lễ tạ tội / lễ mừng, sai đệ tử đi thay, đánh người thân), thành tựu Danh Tiếng và Ác Danh, cứu viện giữa trận (Auto Rút cùng), chia đồ bí cảnh, linh điền trụ sở, món khóa không bị cho linh vật ăn. Đã kiểm.
+- **Đọc số sống từ game:** trần chỉ số, sức thể tu, sinh khắc, huyệt, tên nơi, tính cách, loài… lấy từ game thay cho số chép sẵn, game đổi là Tool đổi theo. Đã kiểm.
+- **Quỷ Thị:** nhãn GIẢ / thật / đã đổi ngay dưới tên món. Bản Đồ ước sức dần khi rảnh, không còn nút Ước trận. Đã kiểm.
+- **Dịch tiếng Anh / tiếng Trung:** thêm vài nghìn chuỗi, không còn câu lẫn tiếng Việt (trừ tên riêng). Đã kiểm.
+
+### Sửa lỗi
+- **Tìm & Săn Đồ đơ cứng:** mở tab khi danh sách Săn Đồ có món không còn đứng hình cả phút; bấm Tìm nhanh hơn, quét nền nhẹ hơn. Đã kiểm.
+- **Đỡ lag nhiều tab:** danh sách dài vẽ phần đầu trước, phần nặng vẽ sau theo lát (Đột Phá, Kinh Mạch, Bảng Nhanh, Ngự Linh, Tra Cứu); Đánh thử không đơ; quay lại tab giữ đúng chỗ cuộn. Đã kiểm.
+- **Gợi ý tên khi gõ:** thay danh sách gợi ý của trình duyệt bằng hộp gợi ý của Tool, chọn được cả khi bàn phím điện thoại đang ghép chữ. Đã kiểm.
+- **Chữ hiển thị sai nghĩa / chữ thô:** tâm ma bớt / tăng đúng dấu, nhãn trận đúng như game, sự kiện không còn mã thô, số nhỏ không về 0. Đã kiểm.
+- **Hệ Thống, Hộp Tin, Báo Lỗi mở được ở Bến Vong Xuyên.** Đã kiểm.
 
 ## Bản 8.28.0 · Tìm bộ đánh mạnh nhất, Bảng Nhanh
 ### Tính năng mới
