@@ -1,4 +1,9 @@
-# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.30.0)
+# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.30.1)
+
+## Bản 8.30.1 · Sửa lỗi cập nhật trên iPhone cũ
+### Sửa lỗi
+- **iPhone / iPad đời cũ:** bản 8.30.0 báo lỗi "Invalid regular expression" khi cập nhật và không mở được Tool. Đã bỏ đoạn mã mà Safari cũ không hiểu. Chưa thử trên máy thật đời cũ.
+- **Đổi tab khi Tool đang tính:** Đo giá trị bảo khố, Quét chợ, Tìm bộ, Tìm chỗ bế quan và việc treo thưởng không còn báo lỗi hay bỏ dở khi bạn sang tab khác. Tool tính tiếp, mở lại tab là thấy kết quả. Đã kiểm.
 
 ## Bản 8.30.0 · Tự Đi Tìm và Mức hé lộ
 ### Tính năng mới

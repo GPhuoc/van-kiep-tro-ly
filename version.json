@@ -1,38 +1,11 @@
 {
-  "version": "8.30.0",
+  "version": "8.30.1",
   "ngay": "23/12/2026",
-  "tep": "ban/8.30.0/main.js",
-  "kich_thuoc": 5328831,
-  "sha256": "e81e8c91591849472dcc44ecf1d137ca6ef90774900adabe7f9debe444f73c10",
-  "moi": [
-    "<b>Auto Sự Kiện có chế độ Tự Đi Tìm:</b> Tool tự đi tới nơi có sự kiện đáng làm rồi làm, rời đi khi không có lối nào lợi, và báo lý do khi dừng. Đã kiểm.",
-    "<b>Nên để ý (Bảng Nhanh):</b> nhắc dị bảo sắp mở, bổng và thư gọi về núi sắp hết hạn, hướng ý cảnh đang chờ chọn, linh thú đủ điều kiện tiến hóa, còn được vắng mặt mấy năm. Nhóm và tab có số nhắc. Đã kiểm.",
-    "<b>Auto tự làm thêm việc, bạn bật từng quyền:</b> cách xử trí khi game cảnh báo hậu quả, bảng xác nhận được phép đồng ý, trận Đỏ / Tím trong trần bạn đặt. Tool tự cất bản lưu trước việc nguy hiểm và không bấm lối chết. Đã kiểm.",
-    "<b>Phiếu Chết:</b> chết thì Tool ghi lại vì sao và những bước cuối trước đó. Đã kiểm.",
-    "<b>Mức hé lộ (Hệ Thống → Cài đặt):</b> chọn Tool được lộ trước tới đâu: Tự mò, Chỉ tỉ lệ, Theo cảnh giới, Xem hết hoặc Tùy chỉnh. Người đang dùng Tool giữ nguyên như bản cũ. Đã kiểm.",
-    "<b>Xem trước đấu giá 20 năm và lịch theo danh mục thật:</b> món nào sẽ lên sàn, năm nào, ở đâu. Đã kiểm.",
-    "<b>Tìm đồ ở tông và nhà:</b> thêm phòng tông (đổi cống hiến), đồ trấn phái và gia truyền: ai đang giữ, lấy bằng cách nào, nút Đi đến. Đã kiểm.",
-    "<b>Thẻ mới ở Nhân Mạch:</b> Truy sát · truy nã, Thách đấu tông môn và Xin luận bàn (tông nào nhận, vì sao không), tìm tông theo hệ / đường tu / linh căn. Đã kiểm.",
-    "<b>Ý cảnh:</b> đánh thử hai hướng ngay trong bảng của game, còn mấy trận tính điểm, ý nào sắp đổi, nơi phá chướng gần nhất. Đã kiểm.",
-    "<b>Kinh Mạch:</b> chọn ưu tiên Nhiều huyệt hoặc Nhiều tương sinh, giữ nguyên những món bạn tự đặt. Đã kiểm."
-  ],
-  "nang": [
-    "<b>Theo game tới 23/12:</b> luật ngộ đạo và phẩm đột phá mới, đan bớt tâm ma, trảm tâm ma khi bế quan, khảo hạch Trưởng lão, vốn của tiệm, thách đấu theo cảnh giới và bậc tông, linh thú đầy tu vi vẫn ăn món thích. Đã kiểm.",
-    "<b>Bán đồ và Kế hoạch buôn:</b> tính theo số linh thạch tiệm còn trả nổi và giá đang bị chuyện thời sự đẩy lên xuống. Auto Săn đầy túi thì tự đổi tiệm khi tiệm hết tiền. Đã kiểm.",
-    "<b>Lộ Trình Build:</b> lập lại vẫn giữ bộ cũ, chỉ đổi khi mạnh hơn rõ và ghi lý do. Bấm Dừng thì trả lại lộ trình cũ. Muốn làm lại hết thì bấm Lập mới từ đầu. Đã kiểm.",
-    "<b>Tìm trong mô tả:</b> tìm đúng chữ trên thẻ của game, icon món giống hệt game. Đã kiểm.",
-    "<b>Auto Reroll:</b> lọc số gieo theo từng ải, không giới hạn số dòng, nhận cả linh căn của mod khác. Đã kiểm.",
-    "<b>Đột Phá:</b> tính cả nhánh thua hay bỏ chạy trước tâm ma, phẩm nếu thành, cảnh báo chết trước khi gieo, không gợi ý đốt thọ tới mức chết. Đã kiểm.",
-    "<b>Thanh tiến độ cho việc tính lâu:</b> đổi tab hay đóng Tool vẫn chạy tiếp, thanh không lùi, thời gian còn lại sát thực tế. Đã kiểm.",
-    "<b>Tiếng Anh / tiếng Trung:</b> dịch cả chữ nằm ngoài cửa sổ Tool (thanh Auto nền, thanh dẫn chặng, nhãn trên bản đồ, Phiếu Chết). Đã kiểm."
-  ],
+  "tep": "ban/8.30.1/main.js",
+  "kich_thuoc": 5330329,
+  "sha256": "fb5dfb337c49d640012f2d77558b87bec82bfeb4fe7a13edafe206ab16ac2ab4",
   "sua": [
-    "<b>Tìm nơi bán và kế hoạch buôn chậm trên save lớn:</b> tìm nơi bán từ hơn 2 phút còn khoảng 10 giây, xem kế hoạch buôn từ 11 phút còn khoảng 20 giây, kết quả không đổi. Đã kiểm.",
-    "<b>Mở tab nhẹ hơn:</b> Dị Bảo, Luyện Đan, Sự Kiện, Bản Mệnh, Thành Tựu, Thiên Kiêu, Tìm NPC vẽ phần nặng sau; dò món ở save lớn hết khựng. Đã kiểm.",
-    "<b>Số tính sai:</b> số gieo Hóa Thần, tỉ lệ đột phá trên ô nổi, tỉ lệ gặp địch trong sự kiện, linh lực, hái thuốc, quặng, đồ săn yêu rơi: nay chạy bằng chính hàm của game. Đã kiểm.",
-    "<b>Auto bấm nhầm Đồng ý ở bảng đỏ:</b> nay đóng đúng nút. Đã kiểm.",
-    "<b>Không chen vào trận chỉ để xem</b> (linh thú độ kiếp, đồ đệ thi đấu): Auto dừng và nói lý do, bạn xem xong thì bấm chạy lại. Đã kiểm với trận của linh thú.",
-    "<b>Báo nhầm game đổi hàm:</b> khi mod khác thay hàm của game thì Tool nói đúng là do mod khác. Đã kiểm.",
-    "<b>Chữ khó đọc và chữ thô:</b> chữ tối ở theme tối, bảng bị ép cột khi cửa sổ hẹp, nhãn sự kiện thiếu. Đã kiểm."
+    "<b>iPhone / iPad đời cũ:</b> bản 8.30.0 báo lỗi \"Invalid regular expression\" khi cập nhật và không mở được Tool. Đã bỏ đoạn mã mà Safari cũ không hiểu. Chưa thử trên máy thật đời cũ.",
+    "<b>Đổi tab khi Tool đang tính:</b> Đo giá trị bảo khố, Quét chợ, Tìm bộ, Tìm chỗ bế quan và việc treo thưởng không còn báo lỗi hay bỏ dở khi bạn sang tab khác. Tool tính tiếp, mở lại tab là thấy kết quả. Đã kiểm."
   ]
 }
