@@ -1,4 +1,36 @@
-# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.29.0)
+# Vạn Kiếp Tu Tiên Tool · Trợ Lý (Bản Mod 8.30.0)
+
+## Bản 8.30.0 · Tự Đi Tìm và Mức hé lộ
+### Tính năng mới
+- **Auto Sự Kiện có chế độ Tự Đi Tìm:** Tool tự đi tới nơi có sự kiện đáng làm rồi làm, rời đi khi không có lối nào lợi, và báo lý do khi dừng. Đã kiểm.
+- **Nên để ý (Bảng Nhanh):** nhắc dị bảo sắp mở, bổng và thư gọi về núi sắp hết hạn, hướng ý cảnh đang chờ chọn, linh thú đủ điều kiện tiến hóa, còn được vắng mặt mấy năm. Nhóm và tab có số nhắc. Đã kiểm.
+- **Auto tự làm thêm việc, bạn bật từng quyền:** cách xử trí khi game cảnh báo hậu quả, bảng xác nhận được phép đồng ý, trận Đỏ / Tím trong trần bạn đặt. Tool tự cất bản lưu trước việc nguy hiểm và không bấm lối chết. Đã kiểm.
+- **Phiếu Chết:** chết thì Tool ghi lại vì sao và những bước cuối trước đó. Đã kiểm.
+- **Mức hé lộ (Hệ Thống → Cài đặt):** chọn Tool được lộ trước tới đâu: Tự mò, Chỉ tỉ lệ, Theo cảnh giới, Xem hết hoặc Tùy chỉnh. Người đang dùng Tool giữ nguyên như bản cũ. Đã kiểm.
+- **Xem trước đấu giá 20 năm và lịch theo danh mục thật:** món nào sẽ lên sàn, năm nào, ở đâu. Đã kiểm.
+- **Tìm đồ ở tông và nhà:** thêm phòng tông (đổi cống hiến), đồ trấn phái và gia truyền: ai đang giữ, lấy bằng cách nào, nút Đi đến. Đã kiểm.
+- **Thẻ mới ở Nhân Mạch:** Truy sát · truy nã, Thách đấu tông môn và Xin luận bàn (tông nào nhận, vì sao không), tìm tông theo hệ / đường tu / linh căn. Đã kiểm.
+- **Ý cảnh:** đánh thử hai hướng ngay trong bảng của game, còn mấy trận tính điểm, ý nào sắp đổi, nơi phá chướng gần nhất. Đã kiểm.
+- **Kinh Mạch:** chọn ưu tiên Nhiều huyệt hoặc Nhiều tương sinh, giữ nguyên những món bạn tự đặt. Đã kiểm.
+
+### Nâng cấp tính năng
+- **Theo game tới 23/12:** luật ngộ đạo và phẩm đột phá mới, đan bớt tâm ma, trảm tâm ma khi bế quan, khảo hạch Trưởng lão, vốn của tiệm, thách đấu theo cảnh giới và bậc tông, linh thú đầy tu vi vẫn ăn món thích. Đã kiểm.
+- **Bán đồ và Kế hoạch buôn:** tính theo số linh thạch tiệm còn trả nổi và giá đang bị chuyện thời sự đẩy lên xuống. Auto Săn đầy túi thì tự đổi tiệm khi tiệm hết tiền. Đã kiểm.
+- **Lộ Trình Build:** lập lại vẫn giữ bộ cũ, chỉ đổi khi mạnh hơn rõ và ghi lý do. Bấm Dừng thì trả lại lộ trình cũ. Muốn làm lại hết thì bấm Lập mới từ đầu. Đã kiểm.
+- **Tìm trong mô tả:** tìm đúng chữ trên thẻ của game, icon món giống hệt game. Đã kiểm.
+- **Auto Reroll:** lọc số gieo theo từng ải, không giới hạn số dòng, nhận cả linh căn của mod khác. Đã kiểm.
+- **Đột Phá:** tính cả nhánh thua hay bỏ chạy trước tâm ma, phẩm nếu thành, cảnh báo chết trước khi gieo, không gợi ý đốt thọ tới mức chết. Đã kiểm.
+- **Thanh tiến độ cho việc tính lâu:** đổi tab hay đóng Tool vẫn chạy tiếp, thanh không lùi, thời gian còn lại sát thực tế. Đã kiểm.
+- **Tiếng Anh / tiếng Trung:** dịch cả chữ nằm ngoài cửa sổ Tool (thanh Auto nền, thanh dẫn chặng, nhãn trên bản đồ, Phiếu Chết). Đã kiểm.
+
+### Sửa lỗi
+- **Tìm nơi bán và kế hoạch buôn chậm trên save lớn:** tìm nơi bán từ hơn 2 phút còn khoảng 10 giây, xem kế hoạch buôn từ 11 phút còn khoảng 20 giây, kết quả không đổi. Đã kiểm.
+- **Mở tab nhẹ hơn:** Dị Bảo, Luyện Đan, Sự Kiện, Bản Mệnh, Thành Tựu, Thiên Kiêu, Tìm NPC vẽ phần nặng sau; dò món ở save lớn hết khựng. Đã kiểm.
+- **Số tính sai:** số gieo Hóa Thần, tỉ lệ đột phá trên ô nổi, tỉ lệ gặp địch trong sự kiện, linh lực, hái thuốc, quặng, đồ săn yêu rơi: nay chạy bằng chính hàm của game. Đã kiểm.
+- **Auto bấm nhầm Đồng ý ở bảng đỏ:** nay đóng đúng nút. Đã kiểm.
+- **Không chen vào trận chỉ để xem** (linh thú độ kiếp, đồ đệ thi đấu): Auto dừng và nói lý do, bạn xem xong thì bấm chạy lại. Đã kiểm với trận của linh thú.
+- **Báo nhầm game đổi hàm:** khi mod khác thay hàm của game thì Tool nói đúng là do mod khác. Đã kiểm.
+- **Chữ khó đọc và chữ thô:** chữ tối ở theme tối, bảng bị ép cột khi cửa sổ hẹp, nhãn sự kiện thiếu. Đã kiểm.
 
 ## Bản 8.29.0 · Đột phá nhìn một cái, Tìm Đồ hết đơ
 ### Tính năng mới
